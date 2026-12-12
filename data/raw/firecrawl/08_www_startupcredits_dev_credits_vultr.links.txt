@@ -1,0 +1,6 @@
+https://www.vultr.com/startups/
+https://www.startupcredits.dev/credits
+https://www.startupcredits.dev/credits?category=cloud
+https://www.startupcredits.dev/credits/digitalocean
+https://www.startupcredits.dev/credits/aws
+https://www.startupcredits.dev/credits/google-cloud

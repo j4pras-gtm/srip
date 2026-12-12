@@ -1,0 +1,1688 @@
+[
+  {
+    "slug": "aws-activate-1k",
+    "url": "https://www.startupcredits.dev/products/aws-activate-1k",
+    "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+    "provider": "Amazon Web Services",
+    "category": "Cloud",
+    "faceValue": "$1,000",
+    "validity": "2 years from activation",
+    "accountType": "Global · Self-served",
+    "deliveryDays": "1–2 days",
+    "sku": "aws-activate-1k",
+    "name": "AWS Activate Founders ($1k)",
+    "summary": "Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+    "priceUSD": 199,
+    "faceValueUSD": 1000,
+    "savingsPct": 80,
+    "stock": 28,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 199,
+    "bullets": [
+      "$1,000 face value · 2-year validity",
+      "Works on every AWS service",
+      "Includes Business Support credits",
+      "Activate console + AWS Skill Builder access"
+    ],
+    "includes": [
+      "Fresh AWS root account",
+      "Activate Founders status applied",
+      "Credit balance pre-loaded",
+      "Owner email + console password",
+      "Recovery phone slot (you set yours on day 1)"
+    ],
+    "requirements": [
+      "Valid email + identity (KYC light)",
+      "You change billing + 2FA on day 1",
+      "Use only for legitimate workloads"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Amazon Web Services credit guide](https://www.startupcredits.dev/credits/amazon-web-services)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($100k)** · $13,500 — Top-tier AWS Activate Portfolio account — $100,000 in credits, normally locked behind YC / Techstars / 500 / a16z partnership.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-100k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/aws-activate-1k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "aws-activate-5k",
+    "url": "https://www.startupcredits.dev/products/aws-activate-5k",
+    "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+    "provider": "Amazon Web Services",
+    "category": "Cloud",
+    "faceValue": "$5,000",
+    "validity": "1 year from activation",
+    "accountType": "Global · Accelerator-tier",
+    "deliveryDays": "1–3 days",
+    "sku": "aws-activate-5k",
+    "name": "AWS Activate Portfolio ($5k)",
+    "summary": "AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator. Pre-approved and ready to deploy.",
+    "priceUSD": 749,
+    "faceValueUSD": 5000,
+    "savingsPct": 85,
+    "stock": 12,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 749,
+    "bullets": [
+      "$5,000 face value · 1-year validity",
+      "All AWS services + Business Support",
+      "Architecture review eligibility",
+      "AWS IQ + Marketplace credits included"
+    ],
+    "includes": [
+      "Fresh AWS root account",
+      "Activate Portfolio tier status",
+      "Pre-loaded credit balance",
+      "Owner email + console + IAM admin",
+      "30-day handover support"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 billing + 2FA reset",
+      "ToS-compliant usage only"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–3 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Amazon Web Services credit guide](https://www.startupcredits.dev/credits/amazon-web-services)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($100k)** · $13,500 — Top-tier AWS Activate Portfolio account — $100,000 in credits, normally locked behind YC / Techstars / 500 / a16z partnership.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-100k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/aws-activate-5k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "aws-activate-25k",
+    "url": "https://www.startupcredits.dev/products/aws-activate-25k",
+    "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+    "provider": "Amazon Web Services",
+    "category": "Cloud",
+    "faceValue": "$25,000",
+    "validity": "2 years from activation",
+    "accountType": "Global · VC-backed tier",
+    "deliveryDays": "2–4 days",
+    "sku": "aws-activate-25k",
+    "name": "AWS Activate Portfolio ($25k)",
+    "summary": "AWS Activate Portfolio $25k tier — usually requires VC backing. Pre-approved account ready for immediate workloads.",
+    "priceUSD": 3450,
+    "faceValueUSD": 25000,
+    "savingsPct": 86,
+    "stock": 6,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 3450,
+    "bullets": [
+      "$25,000 face value · 2-year validity",
+      "Business Support credits included",
+      "Marketplace + IQ credits",
+      "Architecture & Well-Architected reviews"
+    ],
+    "includes": [
+      "Pre-approved Activate $25k account",
+      "Root + IAM admin handover",
+      "Linked Organizations support",
+      "30-day post-sale email support"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + billing + 2FA reset",
+      "Legitimate startup workload"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 2–4 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Amazon Web Services credit guide](https://www.startupcredits.dev/credits/amazon-web-services)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($100k)** · $13,500 — Top-tier AWS Activate Portfolio account — $100,000 in credits, normally locked behind YC / Techstars / 500 / a16z partnership.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-100k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/aws-activate-25k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "aws-activate-100k",
+    "url": "https://www.startupcredits.dev/products/aws-activate-100k",
+    "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+    "provider": "Amazon Web Services",
+    "category": "Cloud",
+    "faceValue": "$100,000",
+    "validity": "2 years from activation",
+    "accountType": "Global · Top-tier accelerator",
+    "deliveryDays": "3–5 days",
+    "sku": "aws-activate-100k",
+    "name": "AWS Activate Portfolio ($100k)",
+    "summary": "Top-tier AWS Activate Portfolio account — $100,000 in credits, normally locked behind YC / Techstars / 500 / a16z partnership.",
+    "priceUSD": 13500,
+    "faceValueUSD": 100000,
+    "savingsPct": 87,
+    "stock": 3,
+    "stockLabel": "left in stock",
+    "ctaPriceUSD": 13500,
+    "bullets": [
+      "$100,000 face value · 2-year validity",
+      "Business Support credits ($5k+)",
+      "Architecture reviews + AWS IQ",
+      "Marketplace + Training credits",
+      "Dedicated startup TAM eligibility"
+    ],
+    "includes": [
+      "Pre-approved Activate $100k account",
+      "Root + IAM admin + billing handover",
+      "Organization unit ready for sub-accounts",
+      "60-day post-sale support"
+    ],
+    "requirements": [
+      "Full KYC verification",
+      "Day-1 owner email + 2FA + billing card reset",
+      "Signed usage policy (no abuse, no resale)"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 3–5 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Amazon Web Services credit guide](https://www.startupcredits.dev/credits/amazon-web-services)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/aws-activate-100k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "google-cloud-2k",
+    "url": "https://www.startupcredits.dev/products/google-cloud-2k",
+    "logo": "https://cdn.simpleicons.org/googlecloud/ffffff",
+    "provider": "Google Cloud",
+    "category": "Cloud",
+    "faceValue": "$2,000",
+    "validity": "12 months from activation",
+    "accountType": "Global · Self-served",
+    "deliveryDays": "1–2 days",
+    "sku": "google-cloud-2k",
+    "name": "Google Cloud Free Trial Plus ($2k)",
+    "summary": "Google Cloud entry-tier startup credit — $2,000 over 12 months, works on Compute Engine, Cloud Run, BigQuery, Vertex AI.",
+    "priceUSD": 299,
+    "faceValueUSD": 2000,
+    "savingsPct": 85,
+    "stock": 22,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 299,
+    "bullets": [
+      "$2,000 face value · 12-month validity",
+      "All GCP services incl. Vertex AI",
+      "BigQuery + Cloud Run included",
+      "Workspace trial bundled"
+    ],
+    "includes": [
+      "Fresh Google Cloud account",
+      "Billing pre-linked, credits applied",
+      "Console + IAM owner access"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner reset + 2FA",
+      "ToS-compliant use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Google Cloud credit guide](https://www.startupcredits.dev/credits/google-cloud)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/google-cloud-2k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "google-cloud-25k",
+    "url": "https://www.startupcredits.dev/products/google-cloud-25k",
+    "logo": "https://cdn.simpleicons.org/googlecloud/ffffff",
+    "provider": "Google Cloud",
+    "category": "Cloud",
+    "faceValue": "$25,000",
+    "validity": "1 year from activation",
+    "accountType": "Global · Cloud Start tier",
+    "deliveryDays": "2–4 days",
+    "sku": "google-cloud-25k",
+    "name": "Google for Startups Cloud Start ($25k)",
+    "summary": "Google for Startups Cloud Start ($25k) — pre-approved account. Ideal for AI-first startups using Vertex AI / Gemini.",
+    "priceUSD": 3250,
+    "faceValueUSD": 25000,
+    "savingsPct": 87,
+    "stock": 8,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 3250,
+    "bullets": [
+      "$25,000 face value · 1-year validity",
+      "Vertex AI + Gemini API credits",
+      "BigQuery, GKE, Cloud Run",
+      "Tech support included"
+    ],
+    "includes": [
+      "Pre-approved Cloud Start account",
+      "Owner + IAM admin transfer",
+      "Workspace trial",
+      "30-day post-sale support"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA reset",
+      "Legit startup use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 2–4 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Google Cloud credit guide](https://www.startupcredits.dev/credits/google-cloud)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/google-cloud-25k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "google-cloud-200k",
+    "url": "https://www.startupcredits.dev/products/google-cloud-200k",
+    "logo": "https://cdn.simpleicons.org/googlecloud/ffffff",
+    "provider": "Google Cloud",
+    "category": "Cloud",
+    "faceValue": "$200,000",
+    "validity": "2 years from activation",
+    "accountType": "Global · AI-First tier",
+    "deliveryDays": "3–7 days",
+    "sku": "google-cloud-200k",
+    "name": "Google for Startups AI-First ($200k)",
+    "summary": "Google for Startups AI-First top tier — $200,000 in GCP credits over 2 years. Normally locked to AI-first VC-backed companies.",
+    "priceUSD": 26500,
+    "faceValueUSD": 200000,
+    "savingsPct": 87,
+    "stock": 2,
+    "stockLabel": "left in stock",
+    "ctaPriceUSD": 26500,
+    "bullets": [
+      "$200,000 face value · 2-year validity",
+      "Vertex AI / Gemini at scale",
+      "TPU + GPU quota friendly",
+      "Dedicated startup partner manager",
+      "Workspace + Maps Platform credits"
+    ],
+    "includes": [
+      "Pre-approved AI-First account",
+      "Full owner + IAM admin handover",
+      "Org node + folders ready",
+      "60-day post-sale support"
+    ],
+    "requirements": [
+      "Full KYC",
+      "Day-1 owner + billing + 2FA reset",
+      "Signed no-resale usage policy"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 3–7 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Google Cloud credit guide](https://www.startupcredits.dev/credits/google-cloud)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/google-cloud-200k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "digitalocean-hatch-25k",
+    "url": "https://www.startupcredits.dev/products/digitalocean-hatch-25k",
+    "logo": "https://cdn.simpleicons.org/digitalocean/ffffff",
+    "provider": "DigitalOcean",
+    "category": "Cloud",
+    "faceValue": "$25,000",
+    "validity": "12 months",
+    "accountType": "Global · Hatch standard",
+    "deliveryDays": "1–3 days",
+    "sku": "digitalocean-hatch-25k",
+    "name": "DigitalOcean Hatch ($25k)",
+    "summary": "DigitalOcean Hatch standard tier — $25,000 over 12 months. Droplets, App Platform, Spaces, Managed DBs, Kubernetes.",
+    "priceUSD": 3000,
+    "faceValueUSD": 25000,
+    "savingsPct": 88,
+    "stock": 9,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 3000,
+    "bullets": [
+      "$25,000 face value · 12-month validity",
+      "All DO products supported",
+      "Hatch community access",
+      "Founder mentorship eligibility"
+    ],
+    "includes": [
+      "Pre-approved Hatch account",
+      "Owner email + console handover",
+      "Team membership transfer"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 reset of owner + 2FA",
+      "ToS-compliant workloads"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–3 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free DigitalOcean credit guide](https://www.startupcredits.dev/credits/digitalocean)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/digitalocean-hatch-25k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "digitalocean-hatch-100k",
+    "url": "https://www.startupcredits.dev/products/digitalocean-hatch-100k",
+    "logo": "https://cdn.simpleicons.org/digitalocean/ffffff",
+    "provider": "DigitalOcean",
+    "category": "Cloud",
+    "faceValue": "$100,000",
+    "validity": "12 months",
+    "accountType": "Global · Hatch top tier",
+    "deliveryDays": "2–4 days",
+    "sku": "digitalocean-hatch-100k",
+    "name": "DigitalOcean Hatch ($100k)",
+    "summary": "DigitalOcean Hatch top tier — $100,000 over 12 months. Indie-friendly, no VC requirement, full access to GPU Droplets.",
+    "priceUSD": 11500,
+    "faceValueUSD": 100000,
+    "savingsPct": 89,
+    "stock": 4,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 11500,
+    "bullets": [
+      "$100,000 face value · 12-month validity",
+      "GPU Droplet eligibility",
+      "Managed Kubernetes + DBs",
+      "Architecture & cost guidance"
+    ],
+    "includes": [
+      "Pre-approved Hatch top-tier account",
+      "Owner + team admin handover",
+      "30-day post-sale support"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA + payment-method reset",
+      "Legit usage only"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 2–4 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free DigitalOcean credit guide](https://www.startupcredits.dev/credits/digitalocean)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/digitalocean-hatch-100k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "vultr-startup-5k",
+    "url": "https://www.startupcredits.dev/products/vultr-startup-5k",
+    "logo": "https://cdn.simpleicons.org/vultr/ffffff",
+    "provider": "Vultr",
+    "category": "Cloud",
+    "faceValue": "$5,000",
+    "validity": "12 months",
+    "accountType": "Global · Startup standard",
+    "deliveryDays": "1–2 days",
+    "sku": "vultr-startup-5k",
+    "name": "Vultr Startup Program ($5k)",
+    "summary": "Vultr Startup Program $5k tier — pre-approved account, GPU + bare metal eligible.",
+    "priceUSD": 599,
+    "faceValueUSD": 5000,
+    "savingsPct": 88,
+    "stock": 14,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 599,
+    "bullets": [
+      "$5,000 face value · 12-month validity",
+      "GPU + Bare Metal access",
+      "32 global regions",
+      "Object storage + DBaaS"
+    ],
+    "includes": [
+      "Pre-approved Vultr account",
+      "Owner handover + API key reset on your end"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA reset",
+      "ToS-compliant use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Vultr credit guide](https://www.startupcredits.dev/credits/vultr)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/vultr-startup-5k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "vultr-startup-25k",
+    "url": "https://www.startupcredits.dev/products/vultr-startup-25k",
+    "logo": "https://cdn.simpleicons.org/vultr/ffffff",
+    "provider": "Vultr",
+    "category": "Cloud",
+    "faceValue": "$25,000",
+    "validity": "12 months",
+    "accountType": "Global · Startup top tier",
+    "deliveryDays": "2–4 days",
+    "sku": "vultr-startup-25k",
+    "name": "Vultr Startup Program ($25k)",
+    "summary": "Vultr Startup top tier — $25,000 over 12 months. Heavy GPU + Bare Metal allocations.",
+    "priceUSD": 2950,
+    "faceValueUSD": 25000,
+    "savingsPct": 88,
+    "stock": 5,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 2950,
+    "bullets": [
+      "$25,000 face value · 12-month validity",
+      "GPU H100 / A100 eligibility",
+      "Bare Metal + Kubernetes",
+      "Priority support"
+    ],
+    "includes": [
+      "Pre-approved Vultr top-tier account",
+      "Owner email + billing handover",
+      "30-day post-sale support"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA + payment reset",
+      "Legit usage only"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 2–4 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Vultr credit guide](https://www.startupcredits.dev/credits/vultr)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/vultr-startup-25k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "render-startup-50k",
+    "url": "https://www.startupcredits.dev/products/render-startup-50k",
+    "logo": "https://cdn.simpleicons.org/render/ffffff",
+    "provider": "Render",
+    "category": "Cloud",
+    "faceValue": "$50,000",
+    "validity": "12 months",
+    "accountType": "Global · Startup tier",
+    "deliveryDays": "1–3 days",
+    "sku": "render-startup-50k",
+    "name": "Render for Startups ($50k)",
+    "summary": "Render for Startups program — $50,000 over 12 months, pre-approved account. Web services, workers, cron, Postgres, Redis.",
+    "priceUSD": 6500,
+    "faceValueUSD": 50000,
+    "savingsPct": 87,
+    "stock": 7,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 6500,
+    "bullets": [
+      "$50,000 face value · 12-month validity",
+      "All Render services",
+      "Managed Postgres + Redis",
+      "Zero-downtime deploys"
+    ],
+    "includes": [
+      "Pre-approved Render team account",
+      "Owner + admin handover"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA reset",
+      "Legit usage only"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–3 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Render credit guide](https://www.startupcredits.dev/credits/render)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+      },
+      {
+        "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+        "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/render-startup-50k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "github-for-startups",
+    "url": "https://www.startupcredits.dev/products/github-for-startups",
+    "logo": "https://cdn.simpleicons.org/github/ffffff",
+    "provider": "GitHub",
+    "category": "Dev Tools",
+    "faceValue": "$30,000+",
+    "validity": "20 months free",
+    "accountType": "Global · Enterprise org",
+    "deliveryDays": "1–3 days",
+    "sku": "github-for-startups",
+    "name": "GitHub for Startups (Enterprise)",
+    "summary": "GitHub for Startups Enterprise org — pre-approved, 20 months free of GitHub Enterprise (~$30k+ value).",
+    "priceUSD": 1850,
+    "faceValueUSD": 30000,
+    "savingsPct": 94,
+    "stock": 11,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 1850,
+    "bullets": [
+      "20 months free GitHub Enterprise",
+      "SSO + SCIM + audit logs",
+      "Advanced security included",
+      "Codespaces credits",
+      "Unlimited private repos"
+    ],
+    "includes": [
+      "Pre-approved GitHub Enterprise org",
+      "Owner transfer + audit log clean handover"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA + billing reset",
+      "Legit startup use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–3 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free GitHub credit guide](https://www.startupcredits.dev/credits/github)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**GitHub Copilot for Startups ($10k)** · $1,100 — GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/github-copilot-10k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/github-for-startups",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "github-copilot-10k",
+    "url": "https://www.startupcredits.dev/products/github-copilot-10k",
+    "logo": "https://cdn.simpleicons.org/github/ffffff",
+    "provider": "GitHub",
+    "category": "AI",
+    "faceValue": "$10,000",
+    "validity": "12 months",
+    "accountType": "Global · Copilot Business",
+    "deliveryDays": "1–2 days",
+    "sku": "github-copilot-10k",
+    "name": "GitHub Copilot for Startups ($10k)",
+    "summary": "GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+    "priceUSD": 1100,
+    "faceValueUSD": 10000,
+    "savingsPct": 89,
+    "stock": 9,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 1100,
+    "bullets": [
+      "$10,000 in Copilot Business credit",
+      "Per-seat allocation",
+      "Org-wide policy controls",
+      "Audit logs"
+    ],
+    "includes": [
+      "Pre-approved Copilot Business org",
+      "Owner handover + seat-grant ready"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA reset",
+      "Legit startup use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free GitHub credit guide](https://www.startupcredits.dev/credits/github)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**GitHub for Startups (Enterprise)** · $1,850 — GitHub for Startups Enterprise org — pre-approved, 20 months free of GitHub Enterprise (~$30k+ value).",
+        "url": "https://www.startupcredits.dev/products/github-for-startups"
+      },
+      {
+        "name": "**OpenAI Startup Program ($2.5k)** · $449 — OpenAI Startup Program standard tier — $2,500 in API credits, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-2500"
+      },
+      {
+        "name": "**OpenAI Startup Program ($25k)** · $3,950 — OpenAI Startup Program top tier — $25,000 in API credits, pre-approved org with priority access.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/github-copilot-10k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "openai-startup-2500",
+    "url": "https://www.startupcredits.dev/products/openai-startup-2500",
+    "logo": "https://cdn.simpleicons.org/openai/ffffff",
+    "provider": "OpenAI",
+    "category": "AI",
+    "faceValue": "$2,500",
+    "validity": "12 months",
+    "accountType": "Global · Standard tier",
+    "deliveryDays": "1–2 days",
+    "sku": "openai-startup-2500",
+    "name": "OpenAI Startup Program ($2.5k)",
+    "summary": "OpenAI Startup Program standard tier — $2,500 in API credits, pre-approved org.",
+    "priceUSD": 449,
+    "faceValueUSD": 2500,
+    "savingsPct": 82,
+    "stock": 18,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 449,
+    "bullets": [
+      "$2,500 in OpenAI API credits",
+      "GPT-4o / GPT-4-turbo / o-series access",
+      "Embeddings, fine-tune, Assistants API",
+      "Priority over rate-limit queues"
+    ],
+    "includes": [
+      "Pre-approved OpenAI org",
+      "Owner + API key handover"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA + API-key rotate",
+      "ToS-compliant use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free OpenAI credit guide](https://www.startupcredits.dev/credits/openai)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**GitHub Copilot for Startups ($10k)** · $1,100 — GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/github-copilot-10k"
+      },
+      {
+        "name": "**OpenAI Startup Program ($25k)** · $3,950 — OpenAI Startup Program top tier — $25,000 in API credits, pre-approved org with priority access.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-25k"
+      },
+      {
+        "name": "**Vercel AI Gateway ($5k)** · $749 — Vercel AI Gateway credit — $5,000 to route LLM calls across OpenAI, Anthropic, xAI and more, with caching + observability.",
+        "url": "https://www.startupcredits.dev/products/vercel-ai-gateway-5k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/openai-startup-2500",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "openai-startup-25k",
+    "url": "https://www.startupcredits.dev/products/openai-startup-25k",
+    "logo": "https://cdn.simpleicons.org/openai/ffffff",
+    "provider": "OpenAI",
+    "category": "AI",
+    "faceValue": "$25,000",
+    "validity": "12 months",
+    "accountType": "Global · Top tier",
+    "deliveryDays": "2–4 days",
+    "sku": "openai-startup-25k",
+    "name": "OpenAI Startup Program ($25k)",
+    "summary": "OpenAI Startup Program top tier — $25,000 in API credits, pre-approved org with priority access.",
+    "priceUSD": 3950,
+    "faceValueUSD": 25000,
+    "savingsPct": 84,
+    "stock": 4,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 3950,
+    "bullets": [
+      "$25,000 in OpenAI API credits",
+      "All models incl. o-series + GPT-4o",
+      "Higher rate-limit ceilings",
+      "Fine-tune + Batch API discounts"
+    ],
+    "includes": [
+      "Pre-approved OpenAI org (top tier)",
+      "Owner + API key handover",
+      "30-day post-sale support"
+    ],
+    "requirements": [
+      "Full KYC",
+      "Day-1 owner + 2FA + key rotation",
+      "Signed no-resale policy"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 2–4 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free OpenAI credit guide](https://www.startupcredits.dev/credits/openai)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**GitHub Copilot for Startups ($10k)** · $1,100 — GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/github-copilot-10k"
+      },
+      {
+        "name": "**OpenAI Startup Program ($2.5k)** · $449 — OpenAI Startup Program standard tier — $2,500 in API credits, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-2500"
+      },
+      {
+        "name": "**Vercel AI Gateway ($5k)** · $749 — Vercel AI Gateway credit — $5,000 to route LLM calls across OpenAI, Anthropic, xAI and more, with caching + observability.",
+        "url": "https://www.startupcredits.dev/products/vercel-ai-gateway-5k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/openai-startup-25k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "vercel-ai-gateway-5k",
+    "url": "https://www.startupcredits.dev/products/vercel-ai-gateway-5k",
+    "logo": "https://cdn.simpleicons.org/vercel/ffffff",
+    "provider": "Vercel",
+    "category": "AI",
+    "faceValue": "$5,000",
+    "validity": "12 months",
+    "accountType": "Global · AI Gateway",
+    "deliveryDays": "1–2 days",
+    "sku": "vercel-ai-gateway-5k",
+    "name": "Vercel AI Gateway ($5k)",
+    "summary": "Vercel AI Gateway credit — $5,000 to route LLM calls across OpenAI, Anthropic, xAI and more, with caching + observability.",
+    "priceUSD": 749,
+    "faceValueUSD": 5000,
+    "savingsPct": 85,
+    "stock": 10,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 749,
+    "bullets": [
+      "$5,000 AI Gateway credit",
+      "Multi-provider LLM routing",
+      "Built-in caching + analytics",
+      "Edge-runtime compatible"
+    ],
+    "includes": [
+      "Pre-approved Vercel team",
+      "Gateway pre-configured + credit applied",
+      "Owner handover"
+    ],
+    "requirements": [
+      "Identity verification",
+      "Day-1 owner + 2FA reset",
+      "Legit use"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 1–2 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Vercel credit guide](https://www.startupcredits.dev/credits/vercel)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**GitHub Copilot for Startups ($10k)** · $1,100 — GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/github-copilot-10k"
+      },
+      {
+        "name": "**OpenAI Startup Program ($2.5k)** · $449 — OpenAI Startup Program standard tier — $2,500 in API credits, pre-approved org.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-2500"
+      },
+      {
+        "name": "**OpenAI Startup Program ($25k)** · $3,950 — OpenAI Startup Program top tier — $25,000 in API credits, pre-approved org with priority access.",
+        "url": "https://www.startupcredits.dev/products/openai-startup-25k"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/vercel-ai-gateway-5k",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "bundle-cloud-starter",
+    "url": "https://www.startupcredits.dev/products/bundle-cloud-starter",
+    "logo": "https://cdn.simpleicons.org/stackshare/ffffff",
+    "provider": "StartupCredits Bundle",
+    "category": "Bundle",
+    "faceValue": "$225,000",
+    "validity": "12–24 months (varies by provider)",
+    "accountType": "Global · 3 accounts",
+    "deliveryDays": "5–7 days",
+    "sku": "bundle-cloud-starter",
+    "name": "Cloud Starter Bundle (AWS + GCP + DO)",
+    "summary": "Cloud Starter bundle — AWS Activate $25k + GCP Cloud Start $25k + DigitalOcean Hatch $100k + Vultr $5k + Render $50k for serious price savings vs. buying separately.",
+    "priceUSD": 24500,
+    "faceValueUSD": 225000,
+    "savingsPct": 89,
+    "stock": 3,
+    "stockLabel": "left in stock",
+    "ctaPriceUSD": 24500,
+    "bullets": [
+      "$225,000 combined face value",
+      "AWS + GCP + DO + Vultr + Render",
+      "Save ~25% vs. individual purchase",
+      "Diversified across 5 providers"
+    ],
+    "includes": [
+      "5 pre-approved accounts handed over",
+      "Coordinated 1-week delivery",
+      "30-day post-sale support across all"
+    ],
+    "requirements": [
+      "Full KYC",
+      "Day-1 owner + 2FA reset on every account",
+      "Signed no-resale policy"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 5–7 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free StartupCredits Bundle credit guide](https://www.startupcredits.dev/credits/startupcredits-bundle)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**AI Stack Bundle (OpenAI + Copilot + Vercel)** · $5,450 — AI Stack — OpenAI $25k + GitHub Copilot $10k + Vercel AI Gateway $5k.",
+        "url": "https://www.startupcredits.dev/products/bundle-ai-stack"
+      },
+      {
+        "name": "**Full-Stack Founder Bundle ($485k)** · $52,500 — The flagship bundle — every program in our catalog at top tier: AWS $100k, GCP $200k, DigitalOcean $100k, Vultr $25k, Render $50k, GitHub Enterprise, Copilot $10k, OpenAI $25k, Vercel $5k.",
+        "url": "https://www.startupcredits.dev/products/bundle-full-stack"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/bundle-cloud-starter",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "bundle-ai-stack",
+    "url": "https://www.startupcredits.dev/products/bundle-ai-stack",
+    "logo": "https://cdn.simpleicons.org/openai/ffffff",
+    "provider": "StartupCredits Bundle",
+    "category": "Bundle",
+    "faceValue": "$40,000",
+    "validity": "12 months",
+    "accountType": "Global · 3 accounts",
+    "deliveryDays": "3–5 days",
+    "sku": "bundle-ai-stack",
+    "name": "AI Stack Bundle (OpenAI + Copilot + Vercel)",
+    "summary": "AI Stack — OpenAI $25k + GitHub Copilot $10k + Vercel AI Gateway $5k. Build AI products end-to-end with the leading toolchain.",
+    "priceUSD": 5450,
+    "faceValueUSD": 40000,
+    "savingsPct": 86,
+    "stock": 5,
+    "stockLabel": "in stock",
+    "ctaPriceUSD": 5450,
+    "bullets": [
+      "$40,000 combined face value",
+      "OpenAI + Copilot + Vercel AI Gateway",
+      "Save ~12% vs. individual purchase",
+      "Coordinated handover"
+    ],
+    "includes": [
+      "3 pre-approved accounts",
+      "Coordinated delivery within 1 week",
+      "30-day post-sale support"
+    ],
+    "requirements": [
+      "Full KYC",
+      "Day-1 owner + 2FA + key rotation",
+      "Signed no-resale policy"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 3–5 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free StartupCredits Bundle credit guide](https://www.startupcredits.dev/credits/startupcredits-bundle)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**Cloud Starter Bundle (AWS + GCP + DO)** · $24,500 — Cloud Starter bundle — AWS Activate $25k + GCP Cloud Start $25k + DigitalOcean Hatch $100k + Vultr $5k + Render $50k for serious price savings vs.",
+        "url": "https://www.startupcredits.dev/products/bundle-cloud-starter"
+      },
+      {
+        "name": "**Full-Stack Founder Bundle ($485k)** · $52,500 — The flagship bundle — every program in our catalog at top tier: AWS $100k, GCP $200k, DigitalOcean $100k, Vultr $25k, Render $50k, GitHub Enterprise, Copilot $10k, OpenAI $25k, Vercel $5k.",
+        "url": "https://www.startupcredits.dev/products/bundle-full-stack"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/bundle-ai-stack",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  },
+  {
+    "slug": "bundle-full-stack",
+    "url": "https://www.startupcredits.dev/products/bundle-full-stack",
+    "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+    "provider": "StartupCredits Bundle",
+    "category": "Bundle",
+    "faceValue": "$485,000",
+    "validity": "12–24 months (varies)",
+    "accountType": "Global · 9 accounts",
+    "deliveryDays": "7–10 days",
+    "sku": "bundle-full-stack",
+    "name": "Full-Stack Founder Bundle ($485k)",
+    "summary": "The flagship bundle — every program in our catalog at top tier: AWS $100k, GCP $200k, DigitalOcean $100k, Vultr $25k, Render $50k, GitHub Enterprise, Copilot $10k, OpenAI $25k, Vercel $5k. Total $485k+ face value.",
+    "priceUSD": 52500,
+    "faceValueUSD": 485000,
+    "savingsPct": 89,
+    "stock": 2,
+    "stockLabel": "left in stock",
+    "ctaPriceUSD": 52500,
+    "bullets": [
+      "$485,000+ combined face value",
+      "9 pre-approved accounts",
+      "Save ~30% vs. individual purchase",
+      "Coordinated 10-day handover"
+    ],
+    "includes": [
+      "9 pre-approved accounts handed over",
+      "60-day post-sale concierge support",
+      "Architecture-review introduction (where applicable)"
+    ],
+    "requirements": [
+      "Full KYC",
+      "Day-1 owner + 2FA + key rotation across all 9",
+      "Signed no-resale + acceptable-use policy"
+    ],
+    "howItWorks": [
+      "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+      "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+      "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+      "**Account handover.** We send credentials over a one-time encrypted link.",
+      "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+      "**Post-sale support.** 30–60 days of email support depending on tier."
+    ],
+    "faq": [
+      {
+        "q": "How fast is delivery?",
+        "a": "Typically 7–10 days after we verify your identity and receive payment."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+      },
+      {
+        "q": "Is reselling credit accounts allowed?",
+        "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free StartupCredits Bundle credit guide](https://www.startupcredits.dev/credits/startupcredits-bundle)."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+      },
+      {
+        "q": "Do you support custom bundles?",
+        "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+      }
+    ],
+    "related": [
+      {
+        "name": "**Cloud Starter Bundle (AWS + GCP + DO)** · $24,500 — Cloud Starter bundle — AWS Activate $25k + GCP Cloud Start $25k + DigitalOcean Hatch $100k + Vultr $5k + Render $50k for serious price savings vs.",
+        "url": "https://www.startupcredits.dev/products/bundle-cloud-starter"
+      },
+      {
+        "name": "**AI Stack Bundle (OpenAI + Copilot + Vercel)** · $5,450 — AI Stack — OpenAI $25k + GitHub Copilot $10k + Vercel AI Gateway $5k.",
+        "url": "https://www.startupcredits.dev/products/bundle-ai-stack"
+      }
+    ],
+    "status": "imported_reference",
+    "provenance": {
+      "source": "https://www.startupcredits.dev/products/bundle-full-stack",
+      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+    }
+  }
+]
