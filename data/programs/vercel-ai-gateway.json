@@ -1,0 +1,74 @@
+{
+  "slug": "vercel-ai-gateway",
+  "url": "https://www.startupcredits.dev/credits/vercel-ai-gateway",
+  "logo": "https://cdn.simpleicons.org/vercel/ffffff",
+  "name": "Vercel AI Gateway Credits",
+  "description": "Vercel for Startups includes credits redeemable on the AI Gateway — unified access to OpenAI, Anthropic, Google, xAI, and 100+ models with one API key.",
+  "creditValue": "$2,400",
+  "validity": "12 months",
+  "stage": "Pre-seed",
+  "region": "Global",
+  "category": "Ai",
+  "applyUrl": "https://vercel.com/startups",
+  "sections": [
+    {
+      "num": "01",
+      "title": "Overview",
+      "body": "The **Vercel AI Gateway** is Vercel's unified LLM proxy — one API key, one SDK, and access to 100+ models from OpenAI, Anthropic, Google, xAI, Mistral, Meta, Cohere, and more. Through **Vercel for Startups**, eligible founders receive up to **$2,400 in AI Gateway credits** alongside Vercel Pro hosting credits.\n\nIf you're building an AI product, the AI Gateway eliminates the need to manage separate accounts, billing, and rate limits across every model provider. Switch from GPT-5 to Claude Sonnet to Gemini with a one-line change. Built-in observability, automatic retries, fallback routing, and rate limiting are all included — no extra LiteLLM setup."
+    },
+    {
+      "num": "02",
+      "title": "What's included",
+      "body": "- **Up to $2,400** in Vercel AI Gateway credits\n- Unified access to 100+ models across OpenAI, Anthropic, Google, xAI, Mistral, Cohere, Meta\n- One API key, one SDK (Vercel AI SDK)\n- Built-in observability: per-request logging, latency tracking, cost analytics\n- Automatic retries, fallback routing, and per-key rate limiting\n- Bundled with Vercel Pro hosting credits for the broader Startups program"
+    },
+    {
+      "num": "03",
+      "title": "Eligibility",
+      "body": "- Startup under 2 years old\n- Less than $10M total funding raised\n- Applying via Vercel for Startups (the AI Gateway credits are part of the broader package)\n- Building a real product (not an agency or template-resale business)\n- Not currently on Vercel Enterprise"
+    },
+    {
+      "num": "04",
+      "title": "How to apply",
+      "body": "1. Visit vercel.com/startups and submit the application\n2. Provide company info, current Vercel team, and AI use case\n3. Vercel reviews applications within 1–2 weeks\n4. On approval, credits are applied to your AI Gateway and Vercel Pro accounts\n5. Set your AI Gateway API key in your application and start routing model calls"
+    },
+    {
+      "num": "05",
+      "title": "Pro tips",
+      "body": "- Use the AI Gateway even when you only call one model — observability and retries are worth it on day one\n- Set per-key budgets to prevent runaway costs in development environments\n- Configure fallback routing (e.g., GPT-5 → Claude Sonnet) so a provider outage doesn't take you down\n- Combine with the Vercel AI SDK for type-safe streaming responses across all models"
+    },
+    {
+      "num": "06",
+      "title": "FAQ",
+      "body": "How much in Vercel AI Gateway credits can a startup get?\n\nUp to $2,400 in AI Gateway credits, bundled with the broader Vercel for Startups package which also includes Vercel Pro hosting credits.\n\nWhich AI models does the Vercel AI Gateway support?\n\nOpenAI (GPT-5, o-series, GPT-4o), Anthropic (Claude Opus, Sonnet, Haiku), Google (Gemini), xAI (Grok), Mistral, Meta (Llama), Cohere, and more — over 100 models in total.\n\nDo I need to use Vercel hosting to use the AI Gateway?\n\nNo. The AI Gateway works from any environment, but Vercel for Startups bundles both products together.\n\nHow long do Vercel AI Gateway credits last?\n\nCredits are typically valid for 12 months from the date of approval."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much in Vercel AI Gateway credits can a startup get?",
+      "a": "Up to $2,400 in AI Gateway credits, bundled with the broader Vercel for Startups package which also includes Vercel Pro hosting credits."
+    },
+    {
+      "q": "Which AI models does the Vercel AI Gateway support?",
+      "a": "OpenAI (GPT-5, o-series, GPT-4o), Anthropic (Claude Opus, Sonnet, Haiku), Google (Gemini), xAI (Grok), Mistral, Meta (Llama), Cohere, and more — over 100 models in total."
+    },
+    {
+      "q": "Do I need to use Vercel hosting to use the AI Gateway?",
+      "a": "No. The AI Gateway works from any environment, but Vercel for Startups bundles both products together."
+    },
+    {
+      "q": "How long do Vercel AI Gateway credits last?",
+      "a": "Credits are typically valid for 12 months from the date of approval."
+    }
+  ],
+  "related": [
+    {
+      "name": "See all in ai →",
+      "url": "https://www.startupcredits.dev/credits?category=ai"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/credits/vercel-ai-gateway",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}

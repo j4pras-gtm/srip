@@ -1,0 +1,86 @@
+{
+  "slug": "aws-activate-25k",
+  "url": "https://www.startupcredits.dev/products/aws-activate-25k",
+  "logo": "https://cdn.simpleicons.org/amazonwebservices/ffffff",
+  "provider": "Amazon Web Services",
+  "category": "Cloud",
+  "faceValue": "$25,000",
+  "validity": "2 years from activation",
+  "accountType": "Global · VC-backed tier",
+  "deliveryDays": "2–4 days",
+  "sku": "aws-activate-25k",
+  "name": "AWS Activate Portfolio ($25k)",
+  "summary": "AWS Activate Portfolio $25k tier — usually requires VC backing. Pre-approved account ready for immediate workloads.",
+  "priceUSD": 3450,
+  "faceValueUSD": 25000,
+  "savingsPct": 86,
+  "stock": 6,
+  "stockLabel": "in stock",
+  "ctaPriceUSD": 3450,
+  "bullets": [
+    "$25,000 face value · 2-year validity",
+    "Business Support credits included",
+    "Marketplace + IQ credits",
+    "Architecture & Well-Architected reviews"
+  ],
+  "includes": [
+    "Pre-approved Activate $25k account",
+    "Root + IAM admin handover",
+    "Linked Organizations support",
+    "30-day post-sale email support"
+  ],
+  "requirements": [
+    "Identity verification",
+    "Day-1 owner + billing + 2FA reset",
+    "Legitimate startup workload"
+  ],
+  "howItWorks": [
+    "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+    "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+    "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+    "**Account handover.** We send credentials over a one-time encrypted link.",
+    "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+    "**Post-sale support.** 30–60 days of email support depending on tier."
+  ],
+  "faq": [
+    {
+      "q": "How fast is delivery?",
+      "a": "Typically 2–4 days after we verify your identity and receive payment."
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+    },
+    {
+      "q": "Is reselling credit accounts allowed?",
+      "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Amazon Web Services credit guide](https://www.startupcredits.dev/credits/amazon-web-services)."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+    },
+    {
+      "q": "Do you support custom bundles?",
+      "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+    }
+  ],
+  "related": [
+    {
+      "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+    },
+    {
+      "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+    },
+    {
+      "name": "**AWS Activate Portfolio ($100k)** · $13,500 — Top-tier AWS Activate Portfolio account — $100,000 in credits, normally locked behind YC / Techstars / 500 / a16z partnership.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-100k"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/products/aws-activate-25k",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}

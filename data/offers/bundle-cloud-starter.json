@@ -1,0 +1,81 @@
+{
+  "slug": "bundle-cloud-starter",
+  "url": "https://www.startupcredits.dev/products/bundle-cloud-starter",
+  "logo": "https://cdn.simpleicons.org/stackshare/ffffff",
+  "provider": "StartupCredits Bundle",
+  "category": "Bundle",
+  "faceValue": "$225,000",
+  "validity": "12–24 months (varies by provider)",
+  "accountType": "Global · 3 accounts",
+  "deliveryDays": "5–7 days",
+  "sku": "bundle-cloud-starter",
+  "name": "Cloud Starter Bundle (AWS + GCP + DO)",
+  "summary": "Cloud Starter bundle — AWS Activate $25k + GCP Cloud Start $25k + DigitalOcean Hatch $100k + Vultr $5k + Render $50k for serious price savings vs. buying separately.",
+  "priceUSD": 24500,
+  "faceValueUSD": 225000,
+  "savingsPct": 89,
+  "stock": 3,
+  "stockLabel": "left in stock",
+  "ctaPriceUSD": 24500,
+  "bullets": [
+    "$225,000 combined face value",
+    "AWS + GCP + DO + Vultr + Render",
+    "Save ~25% vs. individual purchase",
+    "Diversified across 5 providers"
+  ],
+  "includes": [
+    "5 pre-approved accounts handed over",
+    "Coordinated 1-week delivery",
+    "30-day post-sale support across all"
+  ],
+  "requirements": [
+    "Full KYC",
+    "Day-1 owner + 2FA reset on every account",
+    "Signed no-resale policy"
+  ],
+  "howItWorks": [
+    "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+    "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+    "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+    "**Account handover.** We send credentials over a one-time encrypted link.",
+    "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+    "**Post-sale support.** 30–60 days of email support depending on tier."
+  ],
+  "faq": [
+    {
+      "q": "How fast is delivery?",
+      "a": "Typically 5–7 days after we verify your identity and receive payment."
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+    },
+    {
+      "q": "Is reselling credit accounts allowed?",
+      "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free StartupCredits Bundle credit guide](https://www.startupcredits.dev/credits/startupcredits-bundle)."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+    },
+    {
+      "q": "Do you support custom bundles?",
+      "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+    }
+  ],
+  "related": [
+    {
+      "name": "**AI Stack Bundle (OpenAI + Copilot + Vercel)** · $5,450 — AI Stack — OpenAI $25k + GitHub Copilot $10k + Vercel AI Gateway $5k.",
+      "url": "https://www.startupcredits.dev/products/bundle-ai-stack"
+    },
+    {
+      "name": "**Full-Stack Founder Bundle ($485k)** · $52,500 — The flagship bundle — every program in our catalog at top tier: AWS $100k, GCP $200k, DigitalOcean $100k, Vultr $25k, Render $50k, GitHub Enterprise, Copilot $10k, OpenAI $25k, Vercel $5k.",
+      "url": "https://www.startupcredits.dev/products/bundle-full-stack"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/products/bundle-cloud-starter",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}

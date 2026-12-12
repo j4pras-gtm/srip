@@ -1,0 +1,84 @@
+{
+  "slug": "github-copilot-10k",
+  "url": "https://www.startupcredits.dev/products/github-copilot-10k",
+  "logo": "https://cdn.simpleicons.org/github/ffffff",
+  "provider": "GitHub",
+  "category": "AI",
+  "faceValue": "$10,000",
+  "validity": "12 months",
+  "accountType": "Global · Copilot Business",
+  "deliveryDays": "1–2 days",
+  "sku": "github-copilot-10k",
+  "name": "GitHub Copilot for Startups ($10k)",
+  "summary": "GitHub Copilot for Startups credit — $10,000 toward Copilot Business seats, pre-approved org.",
+  "priceUSD": 1100,
+  "faceValueUSD": 10000,
+  "savingsPct": 89,
+  "stock": 9,
+  "stockLabel": "in stock",
+  "ctaPriceUSD": 1100,
+  "bullets": [
+    "$10,000 in Copilot Business credit",
+    "Per-seat allocation",
+    "Org-wide policy controls",
+    "Audit logs"
+  ],
+  "includes": [
+    "Pre-approved Copilot Business org",
+    "Owner handover + seat-grant ready"
+  ],
+  "requirements": [
+    "Identity verification",
+    "Day-1 owner + 2FA reset",
+    "Legit startup use"
+  ],
+  "howItWorks": [
+    "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+    "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+    "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+    "**Account handover.** We send credentials over a one-time encrypted link.",
+    "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+    "**Post-sale support.** 30–60 days of email support depending on tier."
+  ],
+  "faq": [
+    {
+      "q": "How fast is delivery?",
+      "a": "Typically 1–2 days after we verify your identity and receive payment."
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+    },
+    {
+      "q": "Is reselling credit accounts allowed?",
+      "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free GitHub credit guide](https://www.startupcredits.dev/credits/github)."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+    },
+    {
+      "q": "Do you support custom bundles?",
+      "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+    }
+  ],
+  "related": [
+    {
+      "name": "**GitHub for Startups (Enterprise)** · $1,850 — GitHub for Startups Enterprise org — pre-approved, 20 months free of GitHub Enterprise (~$30k+ value).",
+      "url": "https://www.startupcredits.dev/products/github-for-startups"
+    },
+    {
+      "name": "**OpenAI Startup Program ($2.5k)** · $449 — OpenAI Startup Program standard tier — $2,500 in API credits, pre-approved org.",
+      "url": "https://www.startupcredits.dev/products/openai-startup-2500"
+    },
+    {
+      "name": "**OpenAI Startup Program ($25k)** · $3,950 — OpenAI Startup Program top tier — $25,000 in API credits, pre-approved org with priority access.",
+      "url": "https://www.startupcredits.dev/products/openai-startup-25k"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/products/github-copilot-10k",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "google-cloud",
+  "url": "https://www.startupcredits.dev/credits/google-cloud",
+  "logo": "https://cdn.simpleicons.org/googlecloud/ffffff",
+  "name": "Google for Startups Cloud",
+  "description": "Google for Startups Cloud Program offers up to $200,000 in Google Cloud credits over 2 years for AI startups, plus mentorship and technical support.",
+  "creditValue": "$200,000",
+  "validity": "2 years",
+  "stage": "Seed",
+  "region": "Global",
+  "category": "Cloud",
+  "applyUrl": "https://cloud.google.com/startup",
+  "sections": [
+    {
+      "num": "01",
+      "title": "Overview",
+      "body": "Google for Startups Cloud is the most generous credit program among major hyperscalers, offering up to **$200,000 in Google Cloud credits** for AI-focused startups (and $100,000 for general startups). Credits cover the full GCP stack — Compute Engine, GKE, BigQuery, Vertex AI, Gemini API, and TPU access for ML training.\n\nGoogle Cloud's AI tier is its differentiator. Vertex AI gives you direct access to Gemini Pro, Imagen, and TPUs — a serious advantage for startups training or fine-tuning their own models. The two-year window is also longer than most competing programs."
+    },
+    {
+      "num": "02",
+      "title": "What's included",
+      "body": "- **Up to $200,000** in Google Cloud credits over 2 years (AI-first tier)\n- $100,000 standard tier for non-AI startups\n- Full access to Vertex AI, Gemini API, and TPU instances for model training\n- BigQuery, Cloud Run, GKE, and Firebase included\n- Technical mentorship from Google Cloud solutions architects\n- Access to the Google for Startups community and accelerator events"
+    },
+    {
+      "num": "03",
+      "title": "Eligibility",
+      "body": "- Pre-seed to Series A funded startup\n- Less than 5 years old\n- For the $200k AI tier: building an AI-first product or using Vertex AI / Gemini in production\n- Backed by an approved investor, accelerator, or VC partner\n- Not currently a Google Cloud paying customer beyond a small spend"
+    },
+    {
+      "num": "04",
+      "title": "How to apply",
+      "body": "1. Visit the Google for Startups Cloud Program page\n2. Submit the application with company details, AI use case, and funding info\n3. For AI tier: include details on the models you plan to train, fine-tune, or call\n4. Google reviews applications within 2–4 weeks\n5. Once approved, credits are applied to your billing account — start with a small workload to validate setup"
+    },
+    {
+      "num": "05",
+      "title": "Pro tips",
+      "body": "- Apply for the AI tier ($200k) if you can credibly show AI is core to your product — the bar is reasonable\n- Use Cloud Run for stateless services to minimize idle spend\n- BigQuery is metered by data scanned — partition tables aggressively to extend credits\n- Reserve TPU quota in advance — TPU availability for startups is limited and credits are useless without quota"
+    },
+    {
+      "num": "06",
+      "title": "FAQ",
+      "body": "How do I qualify for the $200,000 Google Cloud tier?\n\nYou need to be building an AI-first product — typically using Vertex AI, Gemini API, or training custom models on Google Cloud.\n\nHow long do Google Cloud startup credits last?\n\nCredits are valid for 2 years from the date of approval.\n\nCan I use Google Cloud credits for Gemini API calls?\n\nYes. Gemini API usage via Vertex AI is fully covered by your credit balance.\n\nIs TPU access included?\n\nYes, but TPU quota must be requested separately and is subject to availability."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I qualify for the $200,000 Google Cloud tier?",
+      "a": "You need to be building an AI-first product — typically using Vertex AI, Gemini API, or training custom models on Google Cloud."
+    },
+    {
+      "q": "How long do Google Cloud startup credits last?",
+      "a": "Credits are valid for 2 years from the date of approval."
+    },
+    {
+      "q": "Can I use Google Cloud credits for Gemini API calls?",
+      "a": "Yes. Gemini API usage via Vertex AI is fully covered by your credit balance."
+    },
+    {
+      "q": "Is TPU access included?",
+      "a": "Yes, but TPU quota must be requested separately and is subject to availability."
+    }
+  ],
+  "related": [
+    {
+      "name": "See all in cloud →",
+      "url": "https://www.startupcredits.dev/credits?category=cloud"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/credits/google-cloud",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}

@@ -83,7 +83,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/aws-activate-1k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -170,7 +170,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/aws-activate-5k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -256,7 +256,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/aws-activate-25k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -343,7 +343,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/aws-activate-100k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -428,7 +428,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/google-cloud-2k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -514,7 +514,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/google-cloud-25k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -601,7 +601,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/google-cloud-200k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -686,7 +686,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/digitalocean-hatch-25k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -771,7 +771,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/digitalocean-hatch-100k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -855,7 +855,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/vultr-startup-5k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -940,7 +940,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/vultr-startup-25k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1024,7 +1024,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/render-startup-50k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1101,7 +1101,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/github-for-startups",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1185,7 +1185,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/github-copilot-10k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1269,7 +1269,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/openai-startup-2500",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1354,7 +1354,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/openai-startup-25k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1439,7 +1439,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/vercel-ai-gateway-5k",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1520,7 +1520,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/bundle-cloud-starter",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1601,7 +1601,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/bundle-ai-stack",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -1682,7 +1682,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/products/bundle-full-stack",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   }
 ]

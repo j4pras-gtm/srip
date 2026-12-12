@@ -70,7 +70,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/google-cloud",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -144,7 +144,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/digitalocean",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -218,7 +218,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/aws",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -292,7 +292,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/render",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -366,7 +366,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/vultr",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -440,7 +440,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/github-copilot",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -514,7 +514,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/openai",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -588,7 +588,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/vercel-ai-gateway",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   },
   {
@@ -662,7 +662,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/github",
-      "crawled_at": "2026-12-12T19:50:31.553056+00:00"
+      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
     }
   }
 ]

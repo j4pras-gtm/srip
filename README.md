@@ -8,9 +8,11 @@ the static site source, and the audit trail.
 ```
 data/
   raw/firecrawl/        raw Firecrawl v2 responses (markdown + link inventory) — provenance
+  offers/               ONE JSON PER OFFER PAGE: <slug>.json (+ index.json)
+  programs/             one JSON per program page: <slug>.json
   imported/
-    products.json       20 offers, normalized, status=imported_reference
-    credits.json        9 programs, normalized, status=imported_reference
+    products.json       all 20 offers combined (index/denormalized view)
+    credits.json        all 9 programs combined
     provenance.json     source URLs, crawl timestamp, counts, status policy
 scripts/
   load_data.py          Firecrawl crawl + normalize (reproducible refresh)

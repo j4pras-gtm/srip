@@ -1,0 +1,125 @@
+{
+  "count": 20,
+  "items": [
+    {
+      "slug": "aws-activate-1k",
+      "name": "AWS Activate Founders ($1k)",
+      "status": "imported_reference",
+      "file": "data/offers/aws-activate-1k.json"
+    },
+    {
+      "slug": "aws-activate-5k",
+      "name": "AWS Activate Portfolio ($5k)",
+      "status": "imported_reference",
+      "file": "data/offers/aws-activate-5k.json"
+    },
+    {
+      "slug": "aws-activate-25k",
+      "name": "AWS Activate Portfolio ($25k)",
+      "status": "imported_reference",
+      "file": "data/offers/aws-activate-25k.json"
+    },
+    {
+      "slug": "aws-activate-100k",
+      "name": "AWS Activate Portfolio ($100k)",
+      "status": "imported_reference",
+      "file": "data/offers/aws-activate-100k.json"
+    },
+    {
+      "slug": "google-cloud-2k",
+      "name": "Google Cloud Free Trial Plus ($2k)",
+      "status": "imported_reference",
+      "file": "data/offers/google-cloud-2k.json"
+    },
+    {
+      "slug": "google-cloud-25k",
+      "name": "Google for Startups Cloud Start ($25k)",
+      "status": "imported_reference",
+      "file": "data/offers/google-cloud-25k.json"
+    },
+    {
+      "slug": "google-cloud-200k",
+      "name": "Google for Startups AI-First ($200k)",
+      "status": "imported_reference",
+      "file": "data/offers/google-cloud-200k.json"
+    },
+    {
+      "slug": "digitalocean-hatch-25k",
+      "name": "DigitalOcean Hatch ($25k)",
+      "status": "imported_reference",
+      "file": "data/offers/digitalocean-hatch-25k.json"
+    },
+    {
+      "slug": "digitalocean-hatch-100k",
+      "name": "DigitalOcean Hatch ($100k)",
+      "status": "imported_reference",
+      "file": "data/offers/digitalocean-hatch-100k.json"
+    },
+    {
+      "slug": "vultr-startup-5k",
+      "name": "Vultr Startup Program ($5k)",
+      "status": "imported_reference",
+      "file": "data/offers/vultr-startup-5k.json"
+    },
+    {
+      "slug": "vultr-startup-25k",
+      "name": "Vultr Startup Program ($25k)",
+      "status": "imported_reference",
+      "file": "data/offers/vultr-startup-25k.json"
+    },
+    {
+      "slug": "render-startup-50k",
+      "name": "Render for Startups ($50k)",
+      "status": "imported_reference",
+      "file": "data/offers/render-startup-50k.json"
+    },
+    {
+      "slug": "github-for-startups",
+      "name": "GitHub for Startups (Enterprise)",
+      "status": "imported_reference",
+      "file": "data/offers/github-for-startups.json"
+    },
+    {
+      "slug": "github-copilot-10k",
+      "name": "GitHub Copilot for Startups ($10k)",
+      "status": "imported_reference",
+      "file": "data/offers/github-copilot-10k.json"
+    },
+    {
+      "slug": "openai-startup-2500",
+      "name": "OpenAI Startup Program ($2.5k)",
+      "status": "imported_reference",
+      "file": "data/offers/openai-startup-2500.json"
+    },
+    {
+      "slug": "openai-startup-25k",
+      "name": "OpenAI Startup Program ($25k)",
+      "status": "imported_reference",
+      "file": "data/offers/openai-startup-25k.json"
+    },
+    {
+      "slug": "vercel-ai-gateway-5k",
+      "name": "Vercel AI Gateway ($5k)",
+      "status": "imported_reference",
+      "file": "data/offers/vercel-ai-gateway-5k.json"
+    },
+    {
+      "slug": "bundle-cloud-starter",
+      "name": "Cloud Starter Bundle (AWS + GCP + DO)",
+      "status": "imported_reference",
+      "file": "data/offers/bundle-cloud-starter.json"
+    },
+    {
+      "slug": "bundle-ai-stack",
+      "name": "AI Stack Bundle (OpenAI + Copilot + Vercel)",
+      "status": "imported_reference",
+      "file": "data/offers/bundle-ai-stack.json"
+    },
+    {
+      "slug": "bundle-full-stack",
+      "name": "Full-Stack Founder Bundle ($485k)",
+      "status": "imported_reference",
+      "file": "data/offers/bundle-full-stack.json"
+    }
+  ]
+}

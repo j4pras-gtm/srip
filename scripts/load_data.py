@@ -31,6 +31,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw", "firecrawl")
 OUT = os.path.join(ROOT, "data", "imported")
+OFFERS = os.path.join(ROOT, "data", "offers")
+PROGRAMS = os.path.join(ROOT, "data", "programs")
 
 API = "https://api.firecrawl.dev/v2/scrape"
 REFERENCE = "https://www.startupcredits.dev"
@@ -290,6 +292,26 @@ def normalize():
         json.dump(products, f, indent=2, ensure_ascii=False)
     with open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8") as f:
         json.dump(credits, f, indent=2, ensure_ascii=False)
+
+    # one JSON file per page — canonical store, one offer page = one file
+    for d in (OFFERS, PROGRAMS):
+        os.makedirs(d, exist_ok=True)
+        for fn in os.listdir(d):
+            if fn.endswith(".json"):
+                os.remove(os.path.join(d, fn))
+    index = []
+    for r in products:
+        with open(os.path.join(OFFERS, r["slug"] + ".json"), "w", encoding="utf-8") as f:
+            json.dump(r, f, indent=2, ensure_ascii=False)
+        index.append({"slug": r["slug"], "name": r.get("name"),
+                      "status": r.get("status"), "file": f"data/offers/{r['slug']}.json"})
+    for r in credits:
+        with open(os.path.join(PROGRAMS, r["slug"] + ".json"), "w", encoding="utf-8") as f:
+            json.dump(r, f, indent=2, ensure_ascii=False)
+    for name, rows in (("offers", index),):
+        with open(os.path.join(OFFERS, "index.json"), "w", encoding="utf-8") as f:
+            json.dump({"count": len(rows), "items": rows}, f, indent=2, ensure_ascii=False)
+    print(f"offer files={len(index)} -> data/offers/<slug>.json; program files -> data/programs/<slug>.json")
     prov = {
         "imported_at": now,
         "tool": "Firecrawl v2 (/v2/scrape, markdown+links)",

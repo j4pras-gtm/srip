@@ -1,0 +1,87 @@
+{
+  "slug": "google-cloud-200k",
+  "url": "https://www.startupcredits.dev/products/google-cloud-200k",
+  "logo": "https://cdn.simpleicons.org/googlecloud/ffffff",
+  "provider": "Google Cloud",
+  "category": "Cloud",
+  "faceValue": "$200,000",
+  "validity": "2 years from activation",
+  "accountType": "Global · AI-First tier",
+  "deliveryDays": "3–7 days",
+  "sku": "google-cloud-200k",
+  "name": "Google for Startups AI-First ($200k)",
+  "summary": "Google for Startups AI-First top tier — $200,000 in GCP credits over 2 years. Normally locked to AI-first VC-backed companies.",
+  "priceUSD": 26500,
+  "faceValueUSD": 200000,
+  "savingsPct": 87,
+  "stock": 2,
+  "stockLabel": "left in stock",
+  "ctaPriceUSD": 26500,
+  "bullets": [
+    "$200,000 face value · 2-year validity",
+    "Vertex AI / Gemini at scale",
+    "TPU + GPU quota friendly",
+    "Dedicated startup partner manager",
+    "Workspace + Maps Platform credits"
+  ],
+  "includes": [
+    "Pre-approved AI-First account",
+    "Full owner + IAM admin handover",
+    "Org node + folders ready",
+    "60-day post-sale support"
+  ],
+  "requirements": [
+    "Full KYC",
+    "Day-1 owner + billing + 2FA reset",
+    "Signed no-resale usage policy"
+  ],
+  "howItWorks": [
+    "**Request to purchase.** Click \"Buy now\" and send us your contact + company info.",
+    "**Identity verification.** Light KYC (passport / company doc) — usually under 1 hour.",
+    "**Invoice + payment.** Bank transfer, USDC/USDT, Wise, or Stripe (under $5k).",
+    "**Account handover.** We send credentials over a one-time encrypted link.",
+    "**Day-1 reset.** You change owner email, 2FA, billing method, and API keys.",
+    "**Post-sale support.** 30–60 days of email support depending on tier."
+  ],
+  "faq": [
+    {
+      "q": "How fast is delivery?",
+      "a": "Typically 3–7 days after we verify your identity and receive payment."
+    },
+    {
+      "q": "What payment methods do you accept?",
+      "a": "Bank transfer (USD/EUR), USDC/USDT (TRC-20 or ERC-20), Wise, and Stripe (orders under $5,000)."
+    },
+    {
+      "q": "Is reselling credit accounts allowed?",
+      "a": "This is a marketplace listing. Buyers are responsible for compliance with the provider's terms of service. We recommend reviewing the provider ToS and applying directly when eligible. See our [free Google Cloud credit guide](https://www.startupcredits.dev/credits/google-cloud)."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Refunds available within 48 hours of handover if the credit balance is materially incorrect. After day-1 reset, sales are final."
+    },
+    {
+      "q": "Do you support custom bundles?",
+      "a": "Yes — [contact us](https://www.startupcredits.dev/contact) with your stack and we'll quote within 48 hours."
+    }
+  ],
+  "related": [
+    {
+      "name": "**AWS Activate Founders ($1k)** · $199 — Pre-approved AWS Activate Founders tier — $1,000 in AWS credits valid for 2 years, ready to use on EC2, S3, RDS, Lambda and 200+ services.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-1k"
+    },
+    {
+      "name": "**AWS Activate Portfolio ($5k)** · $749 — AWS Activate Portfolio tier ($5,000) — typically gated behind an accelerator.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-5k"
+    },
+    {
+      "name": "**AWS Activate Portfolio ($25k)** · $3,450 — AWS Activate Portfolio $25k tier — usually requires VC backing.",
+      "url": "https://www.startupcredits.dev/products/aws-activate-25k"
+    }
+  ],
+  "status": "imported_reference",
+  "provenance": {
+    "source": "https://www.startupcredits.dev/products/google-cloud-200k",
+    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+  }
+}
