@@ -9,10 +9,15 @@ formats `markdown` + `links`). v1 endpoints are removed.
 ## URL set
 
 Derived from the reference's own listing pages (`/products`, `/credits`) rather
-than a full-site crawl — 29 detail pages total:
+than a full-site crawl. **43 pages captured** — see `docs/coverage.md`:
 
-- 20 × `/products/{slug}`
-- 9 × `/credits/{slug}`
+- 20 × `/products/{slug}`, 9 × `/credits/{slug}` (the offer/program content model)
+- 5 listing/static: `/`, `/products`, `/credits`, `/categories`, `/about`
+- 7 editorial: 3 `/guides/*`, 3 `/best/*`, 2 `/vs/*`
+- 1 `/contact`
+
+Three internal links are dead on the reference itself (404):
+`/credits/amazon-web-services`, `/credits/startupcredits-bundle`, `/credits/vercel`.
 
 `python scripts/load_data.py --list` prints the exact set.
 
