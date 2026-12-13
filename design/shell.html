@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siterip — design shell (static review)</title>
+<link rel="stylesheet" href="../site/assets/css/site.css">
+<link rel="stylesheet" href="../site/assets/css/detail.css">
+<link rel="stylesheet" href="../site/assets/css/chrome.css">
+<style>
+  /* review-only chrome: page switcher + placeholder marking */
+  .shell-bar{position:sticky;top:0;z-index:999;background:#131313;color:#fff;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 20px;
+    font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+  .shell-bar b{color:var(--orange);margin-right:8px;letter-spacing:.12em}
+  .shell-bar button{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
+    color:#cfcfcf;background:#242424;border:1px solid #3a3a3a;border-radius:6px;padding:7px 11px;cursor:pointer}
+  .shell-bar button:hover{color:#fff;border-color:var(--orange)}
+  .shell-bar button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+  .shell-page{display:none}
+  .shell-page.on{display:block}
+  .ph{position:relative}
+  .ph::after{content:"placeholder";position:absolute;top:2px;right:4px;
+    font:700 8px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;
+    color:#b25c00;background:#fff4e5;border:1px solid #e8b477;border-radius:3px;padding:2px 4px}
+  .ph-band{display:inline-block;background:#fff4e5;border:1px dashed #e8b477;border-radius:4px;
+    color:#b25c00;font:600 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
+  .shell-note{max-width:760px;margin:26px auto 0;padding:14px 18px;border:1px solid var(--line);
+    border-radius:10px;background:var(--soft);color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="shell-bar">
+  <b>Design shell</b>
+  <button class="on" data-page="home">Home</button>
+  <button data-page="deals">Deals</button>
+  <button data-page="offers">Offers</button>
+  <button data-page="categories">Categories</button>
+  <button data-page="about">About</button>
+  <button data-page="community">Community</button>
+  <button data-page="detail-deal">Detail · Deal</button>
+  <button data-page="detail-offer">Detail · Offer</button>
+</div>
+
+<!-- ============================ HOME ============================ -->
+<main class="shell-page on" id="page-home">
+<header class="site-header">
+  <a class="logo" href="#"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a class="active" href="#">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+
+<section class="hero section-shell">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Curated directory <span class="eyebrow-line"></span></p>
+    <h1>Every useful deal, in<br><em>one</em> clean directory.</h1>
+    <p class="hero-lede">A neutral index of credits, discounts, and promotions across cloud, AI, software, and everyday services — organized, current, and easy to browse.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#page-deals" data-goto="deals">Browse all deals</a><a class="button button-secondary" href="#page-offers" data-goto="offers">Explore offers</a></div>
+    <p class="hero-status"><span class="status-square"></span> <span class="ph">00 deals · 00 offers · updated regularly</span></p>
+  </div>
+</section>
+
+<section class="provider-strip">
+  <div class="section-shell provider-inner">
+    <p>Deals and offers from leading providers</p>
+    <div class="provider-list ph">
+      <span class="ph-band">9 provider logos</span>
+      <span class="ph-band">monochrome</span>
+    </div>
+  </div>
+</section>
+
+<section class="featured section-shell">
+  <div class="section-kicker "><span class="section-name">Featured deals</span></div>
+  <div class="section-heading-row">
+    <div><h2>Hand-picked deals with<br><em>useful value.</em></h2></div>
+    <div class="heading-aside"><p>A curated selection of credits, discounts, and promotions worth opening first.</p><a class="arrow-link " href="#page-deals" data-goto="deals">See all deals <span>&rarr;</span></a></div>
+  </div>
+  <div class="featured-grid">
+    <article class="offer-card "><div class="offer-card-cover cloud"><span class="offer-logo">D</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span><span class="featured-chip">Featured</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">One-line neutral description of the deal value.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover ai"><span class="offer-logo">A</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span><span class="featured-chip">Featured</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">One-line neutral description of the deal value.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover growth"><span class="offer-logo">G</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span><span class="featured-chip">Featured</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">One-line neutral description of the deal value.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="categories-section">
+  <div class="section-shell">
+    <div class="section-kicker "><span class="section-name">Categories</span></div>
+    <div class="section-heading-row">
+      <div><h2>Find deals across<br>the entire <em>stack.</em></h2></div>
+      <div class="heading-aside"><p>Browse by type, use case, or the kind of value you are looking for.</p><a class="arrow-link " href="#page-categories" data-goto="categories">All categories <span>&rarr;</span></a></div>
+    </div>
+    <div class="category-grid">
+      <a class="category-card blue" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>Cloud &amp; infra</h3><p>Compute, storage, deployment, and infrastructure deals.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+      <a class="category-card green" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>AI &amp; data</h3><p>Model usage, GPU time, evaluation, and data tools.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+      <a class="category-card orange" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>Developer tools</h3><p>Source control, CI/CD, security, and product tools.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-section">
+  <div class="section-shell metrics-grid">
+    <div class="metric"><strong>00</strong><span>deals</span></div>
+    <div class="metric"><strong>00</strong><span>offers</span></div>
+    <div class="metric"><strong>00</strong><span>categories</span></div>
+    <div class="metric"><strong>01</strong><span>community loop</span></div>
+  </div>
+</section>
+
+<section class="faq-section section-shell">
+  <div class="section-kicker "><span class="section-name">Questions</span></div>
+  <div class="faq-layout">
+    <div><h2>Before you<br><em>join.</em></h2><p>Keep the useful questions close. Join when you are ready for current deal details and custom offers.</p></div>
+    <div class="faq-list">
+      <div class="faq-item open"><button aria-expanded="true"><span>What is a deal?</span><i>&minus;</i></button><p>A deal can be a credit, discount, promotion, or other time-bound value from a provider.</p></div>
+      <div class="faq-item"><button aria-expanded="false"><span>What is an offer?</span><i>+</i></button><p>An offer is a custom credit arrangement supplied by the site owner.</p></div>
+      <div class="faq-item"><button aria-expanded="false"><span>How do I get the latest details?</span><i>+</i></button><p>Each entry links to a unique landing page, and that page is where the community option for that entry appears.</p></div>
+      <div class="faq-item"><button aria-expanded="false"><span>Are deals verified?</span><i>+</i></button><p>Entries carry a status. Verified entries have been checked; placeholder entries are still being reviewed.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a class="logo" href="#"><span class="logo-word">Site<span>rip</span></span></a><p>A calmer way to find the deals and offers that make building a little lighter.</p></div>
+    <div class="footer-links">
+      <div><span class="footer-label">Browse</span><a href="#page-deals" data-goto="deals">All deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a></div>
+      <div><span class="footer-label">Community</span><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Join community</a><a href="#">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Siterip · siterip.dev</span><span>Built for people who keep moving <span class="footer-dot">&#9679;</span></span><span><a href="#page-about" data-goto="about">Privacy</a> <a href="#page-about" data-goto="about">Terms</a></span></div>
+</footer>
+</main>
+
+<!-- ============================ DEALS ============================ -->
+<main class="shell-page" id="page-deals">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a class="active" href="#">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> The deals directory</p><h1>Deals worth<br><em>opening.</em></h1></div>
+    <p class="collection-lede">Browse credits, discounts, and promotions by the category or use case you are looking for. Every entry uses the same normalized JSON structure.</p>
+  </div>
+  <div class="directory-toolbar">
+    <label class="search-box"><span>&#9935;</span><input type="search" placeholder="Search deals, providers, or uses"></label>
+    <div class="filter-row"><button class="selected">All deals</button><button>Cloud &amp; infra</button><button>AI &amp; data</button><button>Developer tools</button></div>
+  </div>
+  <div class="results-meta"><span><b>00</b> deals in view</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
+  <div class="directory-grid">
+    <article class="offer-card "><div class="offer-card-cover cloud"><span class="offer-logo">D</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover ai"><span class="offer-logo">A</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover devtools"><span class="offer-logo">G</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover cloud"><span class="offer-logo">V</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover growth"><span class="offer-logo">R</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover ai"><span class="offer-logo">O</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Deal title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> in credits</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#10003;</i> Verified</span><a class="view-label" href="#page-detail-deal" data-goto="detail-deal">View deal &#8599;</a></div>
+    </article>
+  </div>
+  <div class="empty-state" hidden><p><strong>No matches.</strong></p><p>Try a different search term or clear the category filter.</p></div>
+</section>
+</main>
+
+<!-- ============================ OFFERS ============================ -->
+<main class="shell-page" id="page-offers">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a class="active" href="#">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> The offers directory</p><h1>Offers worth<br><em>opening.</em></h1></div>
+    <p class="collection-lede">Browse custom credit offers supplied by the site owner. Offers share the deals schema, cards, and landing pages.</p>
+  </div>
+  <div class="directory-toolbar">
+    <label class="search-box"><span>&#9935;</span><input type="search" placeholder="Search offers, providers, or uses"></label>
+    <div class="filter-row"><button class="selected">All offers</button><button>Cloud &amp; infra</button><button>AI &amp; data</button><button>Developer tools</button><button>Bundles</button></div>
+  </div>
+  <div class="results-meta"><span><b>00</b> offers in view</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
+  <div class="directory-grid">
+    <article class="offer-card "><div class="offer-card-cover cloud"><span class="offer-logo">A</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span><span class="featured-chip">Featured</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Offer title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> face value</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#9679;</i> Placeholder</span><a class="view-label" href="#page-detail-offer" data-goto="detail-offer">View offer &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover ai"><span class="offer-logo">O</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Offer title</h3><p class="ph">Neutral one-line description.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$200,000</b> face value</span><span>Category</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#9679;</i> Placeholder</span><a class="view-label" href="#page-detail-offer" data-goto="detail-offer">View offer &#8599;</a></div>
+    </article>
+    <article class="offer-card "><div class="offer-card-cover cloud"><span class="offer-logo">B</span><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-top"><span class="provider-chip">Provider</span></div>
+      <div class="offer-card-main"><div><h3 class="ph">Bundle title</h3><p class="ph">Combined multi-provider offer.</p></div><span class="card-arrow">&#8599;</span></div>
+      <div class="offer-card-meta"><span><b>$485,000</b> face value</span><span>Bundles</span><span>Duration</span></div>
+      <div class="offer-card-footer"><span><i>&#9679;</i> Placeholder</span><a class="view-label" href="#page-detail-offer" data-goto="detail-offer">View offer &#8599;</a></div>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- ============================ CATEGORIES ============================ -->
+<main class="shell-page" id="page-categories">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a class="active" href="#">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> Categories</p><h1>Every category,<br><em>one place.</em></h1></div>
+    <p class="collection-lede">00 deals and 00 offers across 00 categories. Pick a category to filter the directory.</p>
+  </div>
+  <div class="category-page-grid category-grid">
+    <a class="category-card blue" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>Cloud &amp; infra</h3><p>Compute, storage, deployment, and infrastructure deals.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+    <a class="category-card green" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>AI &amp; data</h3><p>Model usage, GPU time, evaluation, and data tools.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+    <a class="category-card orange" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>Developer tools</h3><p>Source control, CI/CD, security, and product tools.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+    <a class="category-card cloud" href="#page-deals" data-goto="deals"><span class="category-arrow">&#8599;</span><h3>Bundles</h3><p>Combined multi-provider credit bundles.</p><span class="category-count">00 deals<span>&#8599;</span></span></a>
+  </div>
+</section>
+</main>
+
+<!-- ============================ ABOUT ============================ -->
+<main class="shell-page" id="page-about">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a class="active" href="#">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<section class="simple-page section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> About the directory</p>
+  <h1>A clearer way to<br><em>find value.</em></h1>
+  <div class="simple-grid">
+    <div>
+      <p class="lead-copy">This directory brings credits, discounts, promotions, and custom offers into one neutral browsing experience.</p>
+      <p>Every entry is a normalized JSON record. The same record renders as a homepage card, a catalog result, or a full landing page.</p>
+      <p><strong>Deals</strong> are provider-issued. <strong>Offers</strong> are supplied by the site owner. The directory accepts no submissions.</p>
+      <p>Entries carry a status: <strong>verified</strong> or <strong>placeholder</strong>.</p>
+    </div>
+    <div class="principles">
+      <div><span>01</span><b>Neutral by default</b><p>Useful across audiences and categories.</p></div>
+      <div><span>02</span><b>One shared structure</b><p>Deals and offers use the same schema, cards, and pages.</p></div>
+      <div><span>03</span><b>Community connected</b><p>Every landing page carries the entry-specific link.</p></div>
+      <div><span>04</span><b>Append-only content</b><p>Adding an entry means appending a JSON record.</p></div>
+    </div>
+  </div>
+  <div class="about-band"><span>Data note</span><p>Append new deal or offer JSON to the data layer. Every page updates through shared components.</p></div>
+</section>
+</main>
+
+<!-- ============================ COMMUNITY ============================ -->
+<main class="shell-page" id="page-community">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a class="active" href="#">Community</a><a href="#" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<section class="simple-page section-shell contact-page">
+  <p class="eyebrow"><span class="eyebrow-line"></span> The community loop</p>
+  <h1>Deals in the site.<br><em>Updates in WhatsApp.</em></h1>
+  <div class="contact-layout">
+    <div>
+      <p class="lead-copy">Every deal and custom offer points to the community. Every community message points back to its specific site page.</p>
+      <p>This keeps the current details close to the people who want them while leaving the directory open and easy to browse.</p>
+      <p>The entry landing page shows the exact path a community message should link back to:</p>
+      <p class="detail-community__path">/deals/&lt;slug&gt;/ &nbsp;&middot;&nbsp; /offers/&lt;slug&gt;/</p>
+      <p>General joins are available here, in the header, and in the footer.</p>
+    </div>
+    <div class="contact-success">
+      <span>&#8599;</span>
+      <h3>Join the WhatsApp community.</h3>
+      <p>The live community link is a configurable placeholder for now. Nothing is presented as a working destination until it is supplied.</p>
+      <a class="button button-primary" href="#">Open WhatsApp <span>&#8599;</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ DETAIL · DEAL ============================ -->
+<main class="shell-page" id="page-detail-deal">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<div class="detail-page__banner" style="--dc:#4285F4"></div>
+<section class="detail-page__hero">
+  <div class="container">
+    <nav class="entry-breadcrumb"><a href="#page-home" data-goto="home">Home</a> <span>/</span> <a href="#page-deals" data-goto="deals">All deals</a> <span>/</span> <span>Deal title</span></nav>
+    <div class="detail-page__lockup">
+      <div class="detail-page__logo" style="--dc:#4285F4"><span class="logo-mono" style="font-size:34px">P</span></div>
+      <div></div>
+      <div class="detail-page__amount"><span class="detail-page__amount-num">$200,000</span><span class="detail-page__amount-lbl">in credits</span></div>
+    </div>
+    <div class="detail-page__title-row">
+      <p class="detail-page__provider">Provider</p>
+      <h1 class="detail-page__title ph">Deal title</h1>
+      <p class="detail-page__summary ph">One-sentence neutral description of what this entry is and who it may fit.</p>
+      <div class="detail-page__badges"><span class="entry-tag entry-tag--kind">Deal</span><span class="entry-tag entry-tag--verified">Verified</span></div>
+      <div class="detail-page__tags"><span class="entry-tag">Tag</span><span class="entry-tag">Tag</span><span class="entry-tag">Tag</span></div>
+      <div class="detail-page__cta">
+        <a class="button button-primary" href="#">Apply on Provider &rarr;</a>
+        <a class="button button-secondary" href="#page-deals" data-goto="deals">All deals</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="detail-facts">
+  <div class="container"><ul class="detail-facts__list">
+    <li><span class="detail-facts__lbl">Value</span><span class="detail-facts__val">$200,000</span></li>
+    <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">Category</span></li>
+    <li><span class="detail-facts__lbl">Duration</span><span class="detail-facts__val">Duration</span></li>
+    <li><span class="detail-facts__lbl">Status</span><span class="detail-facts__val">Verified</span></li>
+    <li><span class="detail-facts__lbl">Type</span><span class="detail-facts__val">Deal</span></li>
+  </ul></div>
+</section>
+<div class="container">
+  <div class="detail-body">
+    <article class="detail-main">
+      <section id="overview" class="detail-section"><span class="detail-section__eyebrow">01 &mdash; Overview</span><h2 class="detail-section__title">What this deal offers</h2><p class="ph">Overview paragraph. Neutral description of the program, what it covers, and why it is useful.</p></section>
+      <section id="whats-included" class="detail-section detail-section--checks"><span class="detail-section__eyebrow">02 &mdash; What's included</span><h2 class="detail-section__title">Everything in the deal</h2><ul><li class="ph">Included item</li><li class="ph">Included item</li><li class="ph">Included item</li></ul></section>
+      <section id="eligibility" class="detail-section"><span class="detail-section__eyebrow">03 &mdash; Eligibility</span><h2 class="detail-section__title">Who qualifies</h2><ul><li class="ph">Eligibility point</li><li class="ph">Eligibility point</li></ul></section>
+      <section id="how-to-apply" class="detail-section"><span class="detail-section__eyebrow">04 &mdash; How to apply</span><h2 class="detail-section__title">The application path</h2><ol><li class="ph">Step</li><li class="ph">Step</li><li class="ph">Step</li></ol></section>
+      <section id="tips" class="detail-section"><span class="detail-section__eyebrow">05 &mdash; Tips</span><h2 class="detail-section__title">Get the most from it</h2><ul><li class="ph">Tip</li><li class="ph">Tip</li></ul></section>
+      <section id="faq" class="detail-section"><span class="detail-section__eyebrow">06 &mdash; FAQ</span><h2 class="detail-section__title">Common questions</h2>
+        <div class="detail-faq">
+          <details class="detail-faq-item" open><summary>Question?</summary><p class="ph">Answer.</p></details>
+          <details class="detail-faq-item"><summary>Question?</summary><p class="ph">Answer.</p></details>
+        </div>
+      </section>
+    </article>
+    <aside class="detail-aside">
+      <div class="detail-apply" style="--dc:#4285F4">
+        <div class="detail-apply__head"><div class="detail-apply__logo"><span class="logo-mono" style="font-size:18px">P</span></div>
+          <div><p class="detail-apply__provider">Provider</p><p class="detail-apply__amount">$200,000</p></div></div>
+        <a class="button button-primary detail-apply__btn" href="#">Apply on Provider</a>
+        <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
+      </div>
+      <div class="detail-community">
+        <p class="detail-community__title">Join the WhatsApp community</p>
+        <p class="detail-community__copy">This is the entry-specific community link. Community messages for this entry point back to this page.</p>
+        <p class="detail-community__path ph">/deals/deal-slug/</p>
+        <a class="button button-primary detail-apply__btn" href="#">Join the WhatsApp community</a>
+        <p class="detail-community__placeholder">Placeholder — live community URL not supplied.</p>
+      </div>
+      <nav class="detail-toc"><p class="detail-toc__title">On this page</p><ul>
+        <li><a href="#overview"><span>01</span>Overview</a></li>
+        <li><a href="#whats-included"><span>02</span>What's included</a></li>
+        <li><a href="#eligibility"><span>03</span>Eligibility</a></li>
+        <li><a href="#how-to-apply"><span>04</span>How to apply</a></li>
+        <li><a href="#tips"><span>05</span>Tips</a></li>
+        <li><a href="#faq"><span>06</span>FAQ</a></li>
+      </ul></nav>
+    </aside>
+  </div>
+  <div class="detail-cta">
+    <div><p class="detail-cta__title">Ready to open this deal?</p><p class="detail-cta__copy">Eligibility summary line.</p></div>
+    <a class="button button-primary" href="#">Apply on Provider &rarr;</a>
+  </div>
+  <section class="detail-related">
+    <div class="section-heading-row"><div><h2>Related deals</h2></div>
+      <div class="heading-aside"><p>More deals in this category.</p><a class="arrow-link " href="#page-deals" data-goto="deals">See all <span>&rarr;</span></a></div></div>
+    <div class="detail-related-grid">
+      <a class="related-card" href="#page-detail-deal" data-goto="detail-deal"><h3 class="ph">Related deal</h3><p>$200,000 · Duration</p></a>
+      <a class="related-card" href="#page-detail-deal" data-goto="detail-deal"><h3 class="ph">Related deal</h3><p>$200,000 · Duration</p></a>
+      <a class="related-card" href="#page-detail-deal" data-goto="detail-deal"><h3 class="ph">Related deal</h3><p>$200,000 · Duration</p></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ============================ DETAIL · OFFER ============================ -->
+<main class="shell-page" id="page-detail-offer">
+<header class="site-header">
+  <a class="logo" href="#page-home" data-goto="home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav "><a href="#page-home" data-goto="home">Home</a><a href="#page-deals" data-goto="deals">Deals</a><a href="#page-offers" data-goto="offers">Offers</a><a href="#page-categories" data-goto="categories">Categories</a><a href="#page-about" data-goto="about">About</a><a href="#page-community" data-goto="community">Community</a><a href="#page-community" data-goto="community" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu">&#8801;</button>
+</header>
+<div class="detail-page__banner" style="--dc:#131313"></div>
+<section class="detail-page__hero">
+  <div class="container">
+    <nav class="entry-breadcrumb"><a href="#page-home" data-goto="home">Home</a> <span>/</span> <a href="#page-offers" data-goto="offers">All offers</a> <span>/</span> <span>Offer title</span></nav>
+    <div class="detail-page__lockup">
+      <div class="detail-page__logo" style="--dc:#131313"><span class="logo-mono" style="font-size:34px">O</span></div>
+      <div></div>
+      <div class="detail-page__amount"><span class="detail-page__amount-num">$200,000</span><span class="detail-page__amount-lbl">face value</span></div>
+    </div>
+    <div class="detail-page__title-row">
+      <p class="detail-page__provider">Provider</p>
+      <h1 class="detail-page__title ph">Offer title</h1>
+      <p class="detail-page__summary ph">One-sentence neutral description of the custom offer.</p>
+      <div class="detail-page__badges"><span class="entry-tag entry-tag--kind">Offer</span><span class="entry-tag entry-tag--placeholder">Placeholder</span></div>
+      <div class="detail-page__tags"><span class="entry-tag">Tag</span><span class="entry-tag">Tag</span></div>
+      <div class="detail-page__cta">
+        <a class="button button-primary" href="#">Join the WhatsApp community</a>
+        <a class="button button-secondary" href="#page-offers" data-goto="offers">All offers</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="detail-facts">
+  <div class="container"><ul class="detail-facts__list">
+    <li><span class="detail-facts__lbl">Value</span><span class="detail-facts__val">$200,000</span></li>
+    <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">Category</span></li>
+    <li><span class="detail-facts__lbl">Duration</span><span class="detail-facts__val">Duration</span></li>
+    <li><span class="detail-facts__lbl">Status</span><span class="detail-facts__val">Placeholder</span></li>
+    <li><span class="detail-facts__lbl">Type</span><span class="detail-facts__val">Offer</span></li>
+  </ul></div>
+</section>
+<div class="container">
+  <div class="detail-body">
+    <article class="detail-main">
+      <section id="ov2" class="detail-section"><span class="detail-section__eyebrow">01 &mdash; Overview</span><h2 class="detail-section__title">What this offer includes</h2><p class="ph">Overview paragraph.</p></section>
+      <section id="wg2" class="detail-section detail-section--checks"><span class="detail-section__eyebrow">02 &mdash; What you get</span><h2 class="detail-section__title">What you get</h2><ul><li class="ph">Benefit</li><li class="ph">Benefit</li></ul></section>
+      <section id="in2" class="detail-section detail-section--checks"><span class="detail-section__eyebrow">03 &mdash; What's included</span><h2 class="detail-section__title">What's included with this offer</h2><ul><li class="ph">Included item</li><li class="ph">Included item</li></ul></section>
+      <section id="rq2" class="detail-section"><span class="detail-section__eyebrow">04 &mdash; Requirements</span><h2 class="detail-section__title">Who this offer fits</h2><ul><li class="ph">Requirement</li><li class="ph">Requirement</li></ul></section>
+      <section id="hw2" class="detail-section"><span class="detail-section__eyebrow">05 &mdash; How it works</span><h2 class="detail-section__title">How it works</h2><ol><li class="ph">Step</li><li class="ph">Step</li></ol></section>
+      <section id="fq2" class="detail-section"><span class="detail-section__eyebrow">06 &mdash; FAQ</span><h2 class="detail-section__title">Common questions</h2>
+        <div class="detail-faq"><details class="detail-faq-item" open><summary>Question?</summary><p class="ph">Answer.</p></details></div>
+      </section>
+    </article>
+    <aside class="detail-aside">
+      <div class="detail-apply" style="--dc:#131313">
+        <div class="detail-apply__head"><div class="detail-apply__logo"><span class="logo-mono" style="font-size:18px">O</span></div>
+          <div><p class="detail-apply__provider">Provider</p><p class="detail-apply__amount">$200,000</p></div></div>
+        <a class="button button-primary detail-apply__btn" href="#">Join the WhatsApp community</a>
+        <p class="detail-apply__note">Community is the entry-specific action for offers.</p>
+      </div>
+      <div class="detail-community">
+        <p class="detail-community__title">Join the WhatsApp community</p>
+        <p class="detail-community__copy">Entry-specific community link for this offer.</p>
+        <p class="detail-community__path ph">/offers/offer-slug/</p>
+        <a class="button button-primary detail-apply__btn" href="#">Join the WhatsApp community</a>
+        <p class="detail-community__placeholder">Placeholder — live community URL not supplied.</p>
+      </div>
+      <nav class="detail-toc"><p class="detail-toc__title">On this page</p><ul>
+        <li><a href="#ov2"><span>01</span>Overview</a></li>
+        <li><a href="#wg2"><span>02</span>What you get</a></li>
+        <li><a href="#in2"><span>03</span>What's included</a></li>
+        <li><a href="#rq2"><span>04</span>Requirements</a></li>
+        <li><a href="#hw2"><span>05</span>How it works</a></li>
+        <li><a href="#fq2"><span>06</span>FAQ</a></li>
+      </ul></nav>
+    </aside>
+  </div>
+  <div class="detail-cta">
+    <div><p class="detail-cta__title">Ready to open this offer?</p><p class="detail-cta__copy">Availability summary line.</p></div>
+    <a class="button button-primary" href="#">Join the WhatsApp community</a>
+  </div>
+  <section class="detail-related">
+    <div class="section-heading-row"><div><h2>Related offers</h2></div>
+      <div class="heading-aside"><p>More offers in this category.</p><a class="arrow-link " href="#page-offers" data-goto="offers">See all <span>&rarr;</span></a></div></div>
+    <div class="detail-related-grid">
+      <a class="related-card" href="#page-detail-offer" data-goto="detail-offer"><h3 class="ph">Related offer</h3><p>$200,000 · Duration</p></a>
+      <a class="related-card" href="#page-detail-offer" data-goto="detail-offer"><h3 class="ph">Related offer</h3><p>$200,000 · Duration</p></a>
+      <a class="related-card" href="#page-detail-offer" data-goto="detail-offer"><h3 class="ph">Related offer</h3><p>$200,000 · Duration</p></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+/* shell-only: page switcher */
+(function () {
+  var bar = document.querySelector('.shell-bar');
+  function show(id) {
+    document.querySelectorAll('.shell-page').forEach(function (p) { p.classList.remove('on'); });
+    var el = document.getElementById('page-' + id);
+    if (el) el.classList.add('on');
+    bar.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.page === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) show(b.dataset.page);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-goto]');
+    if (a) { e.preventDefault(); show(a.dataset.goto); }
+  });
+  /* faq */
+  document.querySelectorAll('.faq-item > button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement, open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var i = btn.querySelector('i');
+      if (i) i.innerHTML = open ? '&minus;' : '+';
+    });
+  });
+})();
+</script>
+</body>
+</html>
