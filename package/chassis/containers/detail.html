@@ -1,0 +1,72 @@
+<main>
+<div class="detail-page__banner" style="--dc:{{brand_color}}"></div>
+<section class="detail-page__hero">
+  <div class="container">
+    {{breadcrumb}}
+    <div class="detail-page__lockup">
+      <div class="detail-page__logo" style="--dc:{{brand_color}}">{{logo}}</div>
+      <div></div>
+      <div class="detail-page__amount">
+        <span class="detail-page__amount-num">{{value}}</span>
+        <span class="detail-page__amount-lbl">{{value_label}}</span>
+      </div>
+    </div>
+    <div class="detail-page__title-row">
+      <p class="detail-page__provider">{{provider}}</p>
+      <h1 class="detail-page__title">{{name}}</h1>
+      <p class="detail-page__summary">{{description}}</p>
+      {{badges}}
+      <div class="detail-page__tags">{{tags}}</div>
+      <div class="detail-page__cta">{{cta_primary}}<a class="button button-secondary" href="{{back_href}}">{{back_label}}</a></div>
+    </div>
+  </div>
+</section>
+<section class="detail-facts">
+  <div class="container"><ul class="detail-facts__list">{{facts}}</ul></div>
+</section>
+<div class="container">
+  <div class="detail-body">
+    <article class="detail-main">
+          {{sections}}
+    </article>
+    <aside class="detail-aside">
+      <div class="detail-apply" style="--dc:{{brand_color}}">
+        <div class="detail-apply__head">
+          <div class="detail-apply__logo">{{logo_small}}</div>
+          <div>
+            <p class="detail-apply__provider">{{provider}}</p>
+            <p class="detail-apply__amount">{{value}}</p>
+          </div>
+        </div>
+        {{cta_primary}}
+        <p class="detail-apply__note">{{apply_note}}</p>
+      </div>
+      <div class="detail-community">
+        <p class="detail-community__title">{{community_cta}}</p>
+        <p class="detail-community__copy">{{community_copy}}</p>
+        <p class="detail-community__path">{{path}}</p>
+        <a class="button button-primary detail-apply__btn" href="{{community_href}}" target="_blank" rel="noreferrer">{{community_cta}}</a>
+        <p class="detail-community__placeholder">{{community_placeholder}}</p>
+      </div>
+      <nav class="detail-toc" aria-label="On this page">
+        <p class="detail-toc__title">On this page</p>
+        <ul>{{toc}}</ul>
+      </nav>
+    </aside>
+  </div>
+  <div class="detail-cta">
+    <div>
+      <p class="detail-cta__title">{{cta_title}}</p>
+      <p class="detail-cta__copy">{{cta_copy}}</p>
+    </div>
+    {{cta_primary}}
+  </div>
+  <section class="detail-related">
+    <div class="section-heading-row">
+      <div><h2>{{related_title}}</h2></div>
+      <div class="heading-aside"><p>{{related_lede}}</p><a class="arrow-link " href="{{related_more_href}}">{{related_more}} <span>&rarr;</span></a></div>
+    </div>
+    <div class="detail-related-grid">{{related_cards}}</div>
+  </section>
+</div>
+</main>

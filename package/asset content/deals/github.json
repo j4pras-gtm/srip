@@ -1,0 +1,77 @@
+{
+  "slug": "github",
+  "provider": "GitHub",
+  "name": "GitHub for Startups",
+  "value": "20 seats free",
+  "valueLabel": "in credits",
+  "category": "devtools",
+  "categoryKey": "devtools",
+  "duration": "12 months",
+  "description": "Free GitHub Enterprise for up to 20 users for one year — advanced security, audit logs, SAML SSO, and unlimited Actions minutes for public repos.",
+  "eligibility": "- Startup under 10 years old\n- Fewer than 20 employees\n- Backed by an approved partner (accelerator, VC, or VC firm)\n- Have not previously received GitHub for Startups benefits\n- Not currently a paying GitHub Enterprise customer",
+  "tags": [
+    "Source control",
+    "CI/CD",
+    "DevOps"
+  ],
+  "status": "verified",
+  "verified": true,
+  "sections": [
+    {
+      "num": "01",
+      "title": "Overview",
+      "heading": "What GitHub offers startups",
+      "body": "**GitHub for Startups** provides eligible startups with **GitHub Enterprise free for up to 20 users for one year**. That includes everything in the Enterprise plan: SAML SSO, audit logs, advanced security (secret scanning, code scanning, dependency review), unlimited GitHub Actions minutes for public repos, and unlimited Packages.\n\nIf you're going to be enterprise-ready by Series A, you'll need SAML SSO and audit logs anyway. Starting on GitHub Enterprise from day one — for free — saves you a painful migration later and immediately positions you to sell to security-conscious customers."
+    },
+    {
+      "num": "02",
+      "title": "What's included",
+      "heading": "Everything in the program",
+      "body": "- **GitHub Enterprise free for 20 users** for 12 months\n- SAML SSO and SCIM provisioning\n- Audit logs and IP allow lists\n- Advanced security: secret scanning, code scanning (CodeQL), dependency review\n- Unlimited GitHub Actions minutes on public repos\n- GitHub Packages and GitHub Pages with private builds"
+    },
+    {
+      "num": "03",
+      "title": "Eligibility",
+      "heading": "Who qualifies",
+      "body": "- Startup under 10 years old\n- Fewer than 20 employees\n- Backed by an approved partner (accelerator, VC, or VC firm)\n- Have not previously received GitHub for Startups benefits\n- Not currently a paying GitHub Enterprise customer"
+    },
+    {
+      "num": "04",
+      "title": "How to apply",
+      "heading": "The application path",
+      "body": "1. Confirm your accelerator or VC is a GitHub for Startups partner\n2. Visit the GitHub for Startups page and apply via your partner organization\n3. Provide your GitHub organization name, team size, and company details\n4. GitHub reviews and provisions Enterprise within 2–3 weeks\n5. Migrate your existing repos and configure SSO"
+    },
+    {
+      "num": "05",
+      "title": "Pro tips",
+      "heading": "Maximize your approval odds",
+      "body": "- Set up SAML SSO immediately — it impresses security reviewers and prevents access drift later\n- Enable secret scanning and Dependabot from day one to avoid security debt\n- Use GitHub Actions self-hosted runners for heavy CI to avoid burning your minutes\n- After the free year, the cheapest path is usually GitHub Team — plan the downgrade ahead of time"
+    },
+    {
+      "num": "06",
+      "title": "FAQ",
+      "heading": "Founders ask before applying",
+      "body": "How long is GitHub Enterprise free via GitHub for Startups?\n\nEligible startups get GitHub Enterprise free for 20 users for 12 months from the date of approval.\n\nWhat happens after the free year ends?\n\nYour organization remains on GitHub Enterprise but billing starts. Most startups downgrade to GitHub Team if they don't need Enterprise security features yet.\n\nDoes GitHub for Startups include Copilot?\n\nNo — Copilot is a separate program. See GitHub Copilot for Startups for $10,000 in Copilot Business credits.\n\nCan I add more than 20 users to GitHub Enterprise?\n\nYes, but additional users beyond 20 are billed at standard Enterprise rates."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long is GitHub Enterprise free via GitHub for Startups?",
+      "a": "Eligible startups get GitHub Enterprise free for 20 users for 12 months from the date of approval."
+    },
+    {
+      "q": "What happens after the free year ends?",
+      "a": "Your organization remains on GitHub Enterprise but billing starts. Most startups downgrade to GitHub Team if they don't need Enterprise security features yet."
+    },
+    {
+      "q": "Does GitHub for Startups include Copilot?",
+      "a": "No — Copilot is a separate program. See GitHub Copilot for Startups for $10,000 in Copilot Business credits."
+    },
+    {
+      "q": "Can I add more than 20 users to GitHub Enterprise?",
+      "a": "Yes, but additional users beyond 20 are billed at standard Enterprise rates."
+    }
+  ],
+  "communityCta": "Join the WhatsApp community",
+  "communityLink": "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK"
+}

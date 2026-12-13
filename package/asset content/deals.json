@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "digitalocean",
+    "provider": "DigitalOcean",
+    "name": "DigitalOcean Hatch",
+    "value": "$100,000",
+    "valueLabel": "in credits",
+    "category": "cloud",
+    "categoryKey": "cloud",
+    "duration": "12 months",
+    "description": "Up to $100,000 in DigitalOcean credits over 12 months, plus mentorship, technical guidance, and a startup community for early-stage founders.",
+    "tags": [
+      "Cloud",
+      "Hosting",
+      "Infrastructure"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://www.digitalocean.com/hatch",
+    "logo": "digitalocean",
+    "brand": "#0080FF"
+  },
+  {
+    "slug": "aws",
+    "provider": "Amazon Web Services",
+    "name": "AWS Activate",
+    "value": "$100,000",
+    "valueLabel": "in credits",
+    "category": "cloud",
+    "categoryKey": "cloud",
+    "duration": "2 years",
+    "description": "Up to $100,000 in AWS credits, plus support, training, and architecture reviews for eligible startups.",
+    "tags": [
+      "Cloud",
+      "Infrastructure",
+      "AI"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://aws.amazon.com/activate/",
+    "logo": "amazonwebservices",
+    "brand": "#FF9900"
+  },
+  {
+    "slug": "google-cloud",
+    "provider": "Google Cloud",
+    "name": "Google for Startups Cloud",
+    "value": "$200,000",
+    "valueLabel": "in credits",
+    "category": "cloud",
+    "categoryKey": "cloud",
+    "duration": "2 years",
+    "description": "Up to $200,000 in Google Cloud credits over two years for AI-first startups, plus mentorship and technical support.",
+    "tags": [
+      "Cloud",
+      "AI",
+      "Infrastructure"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://cloud.google.com/startup",
+    "logo": "googlecloud",
+    "brand": "#4285F4"
+  },
+  {
+    "slug": "vultr",
+    "provider": "Vultr",
+    "name": "Vultr Startup Program",
+    "value": "$25,000",
+    "valueLabel": "in credits",
+    "category": "cloud",
+    "categoryKey": "cloud",
+    "duration": "12 months",
+    "description": "Up to $25,000 in Vultr cloud credits — including high-performance GPUs and global compute — for AI and infrastructure startups.",
+    "tags": [
+      "Cloud",
+      "GPU",
+      "Hosting"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://www.vultr.com/startups/",
+    "logo": "vultr",
+    "brand": "#007BFC"
+  },
+  {
+    "slug": "render",
+    "provider": "Render",
+    "name": "Render for Startups",
+    "value": "$50,000",
+    "valueLabel": "in credits",
+    "category": "cloud",
+    "categoryKey": "cloud",
+    "duration": "12 months",
+    "description": "Up to $50,000 in Render credits for startups building on a modern unified cloud platform — services, databases, and cron jobs in one place.",
+    "tags": [
+      "Hosting",
+      "Cloud",
+      "PaaS"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://render.com/startups",
+    "logo": "render",
+    "brand": "#46E3B7"
+  },
+  {
+    "slug": "github",
+    "provider": "GitHub",
+    "name": "GitHub for Startups",
+    "value": "20 seats free",
+    "valueLabel": "in credits",
+    "category": "devtools",
+    "categoryKey": "devtools",
+    "duration": "12 months",
+    "description": "Free GitHub Enterprise for up to 20 users for one year — advanced security, audit logs, SAML SSO, and unlimited Actions minutes for public repos.",
+    "tags": [
+      "Source control",
+      "CI/CD",
+      "DevOps"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://github.com/enterprise/startups",
+    "logo": "github",
+    "brand": "#181717"
+  },
+  {
+    "slug": "github-copilot",
+    "provider": "GitHub",
+    "name": "GitHub Copilot for Startups",
+    "value": "$10,000",
+    "valueLabel": "in credits",
+    "category": "ai",
+    "categoryKey": "ai",
+    "duration": "12 months",
+    "description": "Up to $10,000 in GitHub Copilot Business credits — AI pair programming with Claude, GPT-4, and Gemini models inside your editor, plus chat, code review, and agent mode.",
+    "tags": [
+      "AI",
+      "Coding",
+      "Productivity"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://github.com/enterprise/startups",
+    "logo": "githubcopilot",
+    "brand": "#181717"
+  },
+  {
+    "slug": "openai",
+    "provider": "OpenAI",
+    "name": "OpenAI Startup Program",
+    "value": "$2,500+",
+    "valueLabel": "in credits",
+    "category": "ai",
+    "categoryKey": "ai",
+    "duration": "Varies",
+    "description": "OpenAI API credits and direct access to OpenAI's product, research, and engineering teams for AI-native startups building with GPT-4, o1, and the Realtime API.",
+    "tags": [
+      "AI",
+      "LLM",
+      "API"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://openai.com/startups/",
+    "logo": "openai",
+    "brand": "#10A37F"
+  },
+  {
+    "slug": "vercel-ai-gateway",
+    "provider": "Vercel",
+    "name": "Vercel AI Gateway Credits",
+    "value": "$2,400",
+    "valueLabel": "in credits",
+    "category": "ai",
+    "categoryKey": "ai",
+    "duration": "12 months",
+    "description": "Vercel for Startups includes credits redeemable on the AI Gateway — unified access to OpenAI, Anthropic, Google, xAI, and 100+ models with one API key, observability, and rate limiting.",
+    "tags": [
+      "AI",
+      "LLM Gateway",
+      "Inference"
+    ],
+    "status": "verified",
+    "verified": true,
+    "featured": false,
+    "sourceUrl": "https://vercel.com/startups",
+    "logo": "vercel",
+    "brand": "#000000"
+  }
+]

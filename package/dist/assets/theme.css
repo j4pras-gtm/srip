@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+  /* palette */
+  --ink: #131313;
+  --muted: #666666;
+  --paper: #ffffff;
+  --soft: #fafafa;
+  --line: #e7e7e7;
+  --orange: #ff5b2f;
+  --orangesoft: #fff0ea;
+  --blue: #5489ee;
+  --green: #5a9a66;
+  --yellow: #ffb52f;
+  --accenthover: #e8491d;
+  --success: #5a9a66;
+  --warning: #b25c00;
+  --placeholderbg: #fff4e5;
+  --placeholderborder: #e8b477;
+  /* type */
+  --font-display: 'Space Grotesk','Inter',Arial,sans-serif;
+  --font-body: 'DM Sans','Inter',Arial,sans-serif;
+  --font-mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  /* radii */
+  --radius-4: 8px;
+  --radius-8: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-pill: 9999px;
+  /* layout */
+  --max: 1180px;
+  --gutter: 32px;
+  /* elevation */
+  --shadow-card: 0 1px 2px rgba(19,19,19,.04), 0 8px 24px rgba(19,19,19,.06);
+  /* motion */
+  --motion-fast: 120ms ease;
+  --motion-base: 180ms ease;
+  --motion-slow: 500ms ease;
+  /* semantic aliases used by the detail styles */
+  --color-bg: var(--paper);
+  --color-surface: var(--soft);
+  --color-border: var(--line);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-text-subtle: #707070;
+  --color-accent: var(--orange);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--green);
+  --color-link: var(--blue);
+  --font-sans: var(--body);
+  --font-display: var(--display);
+  --container: var(--max);
+}

@@ -1,0 +1,114 @@
+{
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Deals", "href": "/deals/" },
+    { "label": "Offers", "href": "/offers/" },
+    { "label": "Categories", "href": "/categories/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Community", "href": "/community/" }
+  ],
+
+  "community_label": "Join community",
+  "community_cta": "Join the WhatsApp community",
+  "community_href": "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK",
+  "community_placeholder": "Placeholder — live community URL not supplied.",
+  "community_copy": "This is the entry-specific community link. Community messages for this entry point back to this page.",
+
+  "hero": {
+    "eyebrow": "Curated directory",
+    "title": "Every useful deal, in<br><em>one</em> clean directory.",
+    "lede": "A neutral index of credits, discounts, and promotions across cloud, AI, software, and everyday services — organized, current, and easy to browse.",
+    "primary": "Browse all deals",
+    "primary_href": "/deals/",
+    "secondary": "Explore offers",
+    "secondary_href": "/offers/"
+  },
+
+  "provider_strip": {
+    "label": "Deals and offers from leading providers"
+  },
+
+  "featured": {
+    "kicker": "Featured deals",
+    "title": "Hand-picked deals with<br><em>useful value.</em>",
+    "lede": "A curated selection of credits, discounts, and promotions worth opening first.",
+    "more": "See all deals",
+    "more_href": "/deals/"
+  },
+
+  "categories": {
+    "kicker": "Categories",
+    "title": "Find deals across<br>the entire <em>stack.</em>",
+    "lede": "Browse by type, use case, or the kind of value you are looking for.",
+    "more": "All categories",
+    "more_href": "/categories/"
+  },
+
+  "metrics": [
+    { "value": "{deals}", "label": "deals" },
+    { "value": "{offers}", "label": "offers" },
+    { "value": "{categories}", "label": "categories" },
+    { "value": "01", "label": "community loop" }
+  ],
+
+  "faq": {
+    "kicker": "Questions",
+    "title": "Before you<br><em>join.</em>",
+    "lede": "Keep the useful questions close. Join when you are ready for current deal details and custom offers.",
+    "items": [
+      { "q": "What is a deal?", "a": "A deal can be a credit, discount, promotion, or other time-bound value from a provider. Each entry shows what it is, who it may fit, and what to do next." },
+      { "q": "What is an offer?", "a": "An offer is a custom credit arrangement supplied directly by the site owner, rather than issued by the provider. Offers use the same structure and pages as deals." },
+      { "q": "How do I get the latest details?", "a": "Each entry links to a unique landing page, and that page is where the community option for that entry appears. Community messages link back to the same landing page." },
+      { "q": "Are deals verified?", "a": "Entries carry a status. Verified entries have been checked against the provider's official page; placeholder entries are still being reviewed and are marked as such." },
+      { "q": "Can I use more than one deal?", "a": "Usually yes. Most provider programs are independent, but each provider sets its own terms. Check the eligibility notes on the entry you are considering." },
+      { "q": "Do I need an account to browse?", "a": "No. Browsing the directory is open. The community is optional and is presented on each entry's landing page." }
+    ]
+  },
+
+  "catalog": {
+    "search_placeholder": "Search {kind}, providers, or uses",
+    "results_label": "{kind}s in view",
+    "empty_title": "No matches.",
+    "empty_body": "Try a different search term or clear the category filter."
+  },
+
+  "detail": {
+    "apply_note": "Apply directly. No fees, no referrals.",
+    "toc_title": "On this page",
+    "back_to_deals": "All deals",
+    "back_to_offers": "All offers"
+  },
+
+  "footer": {
+    "browse_label": "Browse",
+    "browse_links": [
+      { "label": "All deals", "href": "/deals/" },
+      { "label": "Offers", "href": "/offers/" },
+      { "label": "Categories", "href": "/categories/" }
+    ],
+    "community_links": [
+      { "label": "About", "href": "/about/" },
+      { "label": "Join community", "href": "/community/" },
+      { "label": "WhatsApp", "href": "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK", "external": true }
+    ],
+    "legal_links": [
+      { "label": "Privacy", "href": "/about/" },
+      { "label": "Terms", "href": "/about/" }
+    ],
+    "copyright": "© {year} {name} · {domain}"
+  },
+
+  "static_pages": {
+    "about": {
+      "eyebrow": "About the directory",
+      "title": "A clearer way to<br><em>find value.</em>",
+      "band_label": "Data note",
+      "file": "pages/about.md"
+    },
+    "community": {
+      "eyebrow": "The community loop",
+      "title": "Deals in the site.<br><em>Updates in WhatsApp.</em>",
+      "file": "pages/community.md"
+    }
+  }
+}

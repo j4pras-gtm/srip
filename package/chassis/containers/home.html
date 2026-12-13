@@ -1,0 +1,40 @@
+<main>
+<section class="hero section-shell">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> {{hero_eyebrow}} <span class="eyebrow-line"></span></p>
+    <h1>{{hero_title}}</h1>
+    <p class="hero-lede">{{hero_lede}}</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{hero_primary_href}}">{{hero_primary}}</a><a class="button button-secondary" href="{{hero_secondary_href}}">{{hero_secondary}}</a></div>
+    <p class="hero-status"><span class="status-square"></span> {{hero_status}}</p>
+  </div>
+</section>
+{{provider_strip}}
+<section class="featured section-shell">
+  <div class="section-kicker "><span class="section-name">{{featured_kicker}}</span></div>
+  <div class="section-heading-row">
+    <div><h2>{{featured_title}}</h2></div>
+    <div class="heading-aside"><p>{{featured_lede}}</p><a class="arrow-link " href="{{featured_more_href}}">{{featured_more}} <span>&rarr;</span></a></div>
+  </div>
+  <div class="featured-grid">{{featured_cards}}</div>
+</section>
+<section class="categories-section">
+  <div class="section-shell">
+    <div class="section-kicker "><span class="section-name">{{categories_kicker}}</span></div>
+    <div class="section-heading-row">
+      <div><h2>{{categories_title}}</h2></div>
+      <div class="heading-aside"><p>{{categories_lede}}</p><a class="arrow-link " href="{{categories_more_href}}">{{categories_more}} <span>&rarr;</span></a></div>
+    </div>
+    <div class="category-grid">{{category_cards}}</div>
+  </div>
+</section>
+<section class="metrics-section">
+  <div class="section-shell metrics-grid">{{metrics}}</div>
+</section>
+<section class="faq-section section-shell">
+  <div class="section-kicker "><span class="section-name">{{faq_kicker}}</span></div>
+  <div class="faq-layout">
+    <div><h2>{{faq_title}}</h2><p>{{faq_lede}}</p></div>
+    <div class="faq-list">{{faq_items}}</div>
+  </div>
+</section>
+</main>

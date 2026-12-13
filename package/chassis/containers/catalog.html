@@ -1,0 +1,22 @@
+<main>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> {{hero_eyebrow}}</p>
+      <h1>{{hero_title}}</h1>
+    </div>
+    <p class="collection-lede">{{hero_lede}}</p>
+  </div>
+  <div class="directory-toolbar">
+    <label class="search-box"><span>&#9935;</span><input id="deal-search" type="search" placeholder="{{search_placeholder}}"></label>
+    <div class="filter-row">{{filters}}</div>
+  </div>
+  <div class="results-meta"><span><b id="result-count">{{count}}</b> {{results_label}}</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
+  <div class="directory-grid" id="directory-grid"></div>
+  <div class="empty-state" id="empty-state" hidden>
+    <p><strong>{{empty_title}}</strong></p>
+    <p>{{empty_body}}</p>
+  </div>
+</section>
+</main>
+<script>window.DIRECTORY_KIND = "{{kind}}"; window.DIRECTORY_DATA = {{data_json}};</script>
