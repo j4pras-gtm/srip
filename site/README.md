@@ -52,3 +52,29 @@ back to system sans.
   reference's "Explore categories".
 - Category filtering is applied client-side from the `?category=` param; the
   reference has no visible filter control on this page either.
+- Detail pages reproduce the reference's detail template: brand banner, white
+  breadcrumb over it, overlapping logo tile, right-aligned amount, provider /
+  title / summary / tags, apply + secondary CTAs, 5-fact strip, two-column body
+  (sections + sticky apply card and table of contents), apply banner, related
+  credits.
+- **Link correction:** the imported reference data points OpenAI at
+  `https://openai.com/forum/`, which returns 404. The site uses the official
+  program page `https://openai.com/startups/` (verified HTTP 200). The imported
+  dataset is left untouched; the substitution lives in `build.py` (`LINK_FIXES`).
+- `https://www.vultr.com/startups/` returns 403 to a plain HTTP client (bot
+  protection). The URL is the provider's official startups page; it renders in a
+  browser.
+
+## External links (all verified HTTP 200 unless noted)
+
+| Program | Link |
+|---|---|
+| AWS Activate | https://aws.amazon.com/activate/ |
+| Google for Startups Cloud | https://cloud.google.com/startup |
+| DigitalOcean Hatch | https://www.digitalocean.com/hatch |
+| Render for Startups | https://render.com/startups |
+| Vultr Startup Program | https://www.vultr.com/startups/ (403 to bots) |
+| GitHub for Startups | https://github.com/enterprise/startups |
+| GitHub Copilot for Startups | https://github.com/enterprise/startups |
+| OpenAI Startup Program | https://openai.com/startups/ (corrected) |
+| Vercel AI Gateway Credits | https://vercel.com/startups |

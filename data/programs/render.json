@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What Render offers startups",
       "body": "Render is a modern unified cloud platform — think of it as Heroku's spiritual successor with more transparent pricing and built-in support for static sites, web services, background workers, cron jobs, and managed Postgres / Redis. **Render for Startups** offers up to **$50,000 in credits** for early-stage teams that want to ship fast without managing infrastructure.\n\nRender is the right answer when you want git-push deploys, autoscaling, and managed databases without writing Kubernetes manifests. For two- or three-person teams shipping a SaaS, Render eliminates entire categories of DevOps work, and $50k of credits is enough to run a serious production stack for 12 months."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **Up to $50,000** in Render credits over 12 months\n- Web services, static sites, background workers, cron jobs, and private services\n- Managed Postgres and managed Redis\n- Free SSL, autoscaling, and zero-downtime deploys\n- Direct technical support from the Render team\n- Onboarding session and architecture guidance"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- Startup under 5 years old\n- Backed by an approved accelerator, VC, or partner program\n- Less than $10M total funding raised\n- Not currently spending more than $1k/month on Render\n- Building a real product on Render as your primary platform"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Visit the Render for Startups page\n2. Submit the application with company info and current infrastructure stack\n3. Reference your accelerator, VC, or partner program if applicable\n4. Render typically responds within 1–2 weeks\n5. Once approved, credits are applied to your team account"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Render charges by instance hour and database size — right-size your services from day one\n- Use Render Blueprints (render.yaml) to define your full stack as code and reproduce environments easily\n- Don't run preview environments 24/7 — set them to spin down to save credits\n- Render Postgres includes daily backups; you do not need a separate backup service"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How much in Render credits can my startup get?\n\nUp to $50,000 in Render credits, valid for 12 months and usable across all Render services.\n\nWhat can I use Render credits for?\n\nWeb services, static sites, background workers, cron jobs, private services, managed Postgres, and managed Redis.\n\nDoes Render for Startups include managed databases?\n\nYes. Both managed Postgres and managed Redis are included and credits apply to both.\n\nHow does Render compare to Heroku or Railway?\n\nRender offers more transparent pricing than Heroku and a broader product catalog (managed databases, cron jobs, private services) than Railway. The $50k startup credit makes it competitive on cost."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/render",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

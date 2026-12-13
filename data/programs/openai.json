@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What OpenAI offers startups",
       "body": "The **OpenAI Startup Program** provides AI-native startups with OpenAI API credits — typically **starting at $2,500 and scaling higher for fund-backed cohorts** — plus direct access to OpenAI's product, research, and engineering teams. The program is invite-based and runs through partnerships with leading accelerators and venture funds.\n\nOpenAI doesn't run a self-serve credit application like AWS or DigitalOcean. The Startup Program is exclusive — but for AI-first companies, it's the most valuable program in the industry: technical access to OpenAI engineers, advance previews of new models (GPT-5, o-series, Realtime API), and credits sized to your fund relationship."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **API credits starting at $2,500**, scaling higher via partner cohorts\n- Access to all OpenAI models: GPT-5, o1, GPT-4o, GPT-4o-realtime, embeddings, Whisper, DALL-E\n- Direct office hours with OpenAI engineers and researchers\n- Early access to upcoming models and features\n- Membership in the OpenAI Forum (founder community)\n- Co-marketing and case-study opportunities"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- AI-native startup — OpenAI must be core to your product, not a side feature\n- Backed by an approved partner accelerator or venture fund\n- Typically pre-seed to Series A\n- Building in production (not pure research)\n- Willing to share usage feedback with OpenAI"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Confirm your VC, accelerator, or fund is an OpenAI Startup Program partner (Y Combinator, a16z, etc.)\n2. Request a nomination from your partner\n3. OpenAI runs cohorts periodically — wait for the next intake window\n4. Submit your detailed product and use-case description\n5. On acceptance, credits are added to your OpenAI account and you receive forum access"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Direct application without a partner nomination has very low odds — focus on building a relationship with an OpenAI-partnered fund first\n- Use prompt caching and the Batch API to extend credits significantly for non-real-time workloads\n- Office hours with OpenAI engineers are arguably more valuable than the credits themselves — prepare specific questions\n- Demonstrate production usage in your application — pure research projects rarely get accepted"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How much in OpenAI API credits can a startup receive?\n\nCredits start at $2,500 for the standard tier and scale higher for startups in approved fund cohorts (sometimes $25,000+).\n\nHow do I apply for the OpenAI Startup Program?\n\nApplication is via partner accelerator or venture fund nomination. Direct applications without a partner relationship are rarely accepted.\n\nWhich OpenAI models are covered by startup credits?\n\nAll models: GPT-5, o1, GPT-4o, GPT-4o-realtime, Whisper, embeddings, and DALL-E.\n\nDo OpenAI startup credits expire?\n\nYes — credit validity varies by cohort, typically 6–12 months from issue."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/openai",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What Amazon Web Services offers startups",
       "body": "AWS Activate is Amazon's startup program, providing up to **$100,000 in AWS credits** across the entire AWS catalog — EC2, S3, RDS, Lambda, Bedrock, SageMaker, and 200+ other services. Credits are valid for two years and come bundled with technical support, training, and architectural guidance from AWS solutions architects.\n\nAWS is the default cloud for most VC-backed startups for a reason: the service breadth is unmatched, and Activate makes it economically viable at the earliest stages. For founders building anything from a simple API to a full ML pipeline, two years of $100k credits is enough runway to prove out architecture before optimizing for cost."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **Up to $100,000** in AWS Promotional Credits valid for 2 years\n- Access to all AWS services including Bedrock, SageMaker, and the full AI/ML stack\n- $5,000 in AWS Business Support credits\n- AWS technical training and certification access\n- 1:1 architecture reviews with AWS solutions architects\n- Networking via AWS startup events and the Activate console"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- Startup must be less than 10 years old\n- Backed by an approved accelerator, VC, or incubator (the Activate Portfolio tier)\n- Pre-seed to Series A funding stage typically\n- Have not previously received the same AWS Activate tier\n- Building a real software product (not an agency or consultancy)"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Confirm your accelerator, VC, or incubator is an approved AWS Activate Provider\n2. Request your unique Organization ID (Org ID) from your partner\n3. Apply at the AWS Activate console with your Org ID, AWS Account ID, and company details\n4. Approval is typically automatic with a valid Org ID — credits arrive within 7–10 business days\n5. Apply credits to your AWS account and begin building"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Always apply via an Activate Provider (your VC/accelerator) — the self-serve \"Founders\" tier offers far less ($1k vs $100k)\n- Move workloads to Graviton-based instances early — they cost up to 40% less and stretch your credits further\n- Set AWS Budgets alerts immediately to avoid surprise overruns once credits are exhausted\n- Bedrock model usage counts against credits — useful for AI startups testing Claude or Llama before paying for the API directly"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How much in AWS credits can I get?\n\nUp to $100,000 via the Activate Portfolio tier (requires approved partner). The self-serve Founders tier offers $1,000.\n\nHow long do AWS Activate credits last?\n\nAWS Activate Portfolio credits are valid for 2 years from the issue date.\n\nCan I use AWS credits for Bedrock and SageMaker?\n\nYes. Activate credits apply across the full AWS service catalog including Bedrock, SageMaker, and other AI/ML services.\n\nWhat if my accelerator is not an AWS Activate Provider?\n\nYou can still apply via the Founders tier ($1,000 credit) or ask your accelerator to apply for partner status — it's free."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/aws",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

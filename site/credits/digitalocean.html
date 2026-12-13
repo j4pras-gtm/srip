@@ -27,99 +27,138 @@
 </header>
 <main>
 
-    <section class="home-section detail-hero">
+    <div class="detail-page__banner" style="--dc:#0080FF"></div>
+    <section class="detail-page__hero">
       <div class="container">
-        <p class="breadcrumb"><a href="/credits/">Credits</a> / Cloud</p>
-        <div class="detail-head">
-          <div class="detail-head__main">
-            <span class="detail-head__logo" style="background-color:#0080FF">
-              <img src="/assets/icons/digitalocean.svg" alt="" width="42" height="42">
-            </span>
-            <div>
-              <h1>DigitalOcean Hatch</h1>
-              <p class="detail-head__sub">DigitalOcean Hatch gives early-stage startups up to $100,000 in cloud credits over 12 months, plus mentorship and architecture guidance. See eligibility and how to apply.</p>
-            </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/credits/">Home</a> <span>/</span>
+          <a href="/credits/">Credits</a> <span>/</span>
+          <a href="/credits/?category=cloud">Cloud</a> <span>/</span>
+          <span>DigitalOcean Hatch</span>
+        </nav>
+        <div class="detail-page__lockup">
+          <div class="detail-page__logo" style="--dc:#0080FF">
+            <img src="/assets/icons/digitalocean.svg" alt="" width="44" height="44">
           </div>
-          <div class="detail-head__cta">
-            <a class="btn btn--accent btn--block" href="https://www.digitalocean.com/hatch" rel="noopener">Apply on DigitalOcean &rarr;</a>
-            <a class="btn btn--secondary btn--block" href="/credits/">All credits</a>
+          <div></div>
+          <div class="detail-page__amount">
+            <span class="detail-page__amount-num">$100,000</span>
+            <span class="detail-page__amount-lbl">In credits</span>
           </div>
         </div>
-        <ul class="spec-list">
-          <li><span class="k">Amount</span><span class="v">$100,000</span></li>
-          <li><span class="k">Validity</span><span class="v">12 months</span></li>
-          <li><span class="k">Stage</span><span class="v">Pre-seed</span></li>
-          <li><span class="k">Region</span><span class="v">Global</span></li>
-          <li><span class="k">Category</span><span class="v">Cloud</span></li>
+        <div class="detail-page__title-row">
+          <p class="detail-page__provider">DigitalOcean</p>
+          <h1 class="detail-page__title">DigitalOcean Hatch</h1>
+          <p class="detail-page__summary">DigitalOcean Hatch gives early-stage startups up to $100,000 in cloud credits over 12 months, plus mentorship and architecture guidance. See eligibility and how to apply.</p>
+          <div class="detail-page__tags"><span class="tag">Cloud</span><span class="tag">Hosting</span><span class="tag">Infrastructure</span></div>
+          <div class="detail-page__cta">
+            <a class="btn btn--accent" href="https://www.digitalocean.com/hatch" target="_blank" rel="noopener">Apply on DigitalOcean &rarr;</a>
+            <a class="btn btn--secondary" href="/credits/">All credits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-facts">
+      <div class="container">
+        <ul class="detail-facts__list">
+          <li><span class="detail-facts__lbl">Amount</span><span class="detail-facts__val">$100,000</span></li>
+          <li><span class="detail-facts__lbl">Validity</span><span class="detail-facts__val">12 months</span></li>
+          <li><span class="detail-facts__lbl">Stage</span><span class="detail-facts__val">Pre-seed</span></li>
+          <li><span class="detail-facts__lbl">Region</span><span class="detail-facts__val">Global</span></li>
+          <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">Cloud</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <section class="detail-section">
-  <p class="detail-section__num">01 — Overview</p>
-  <h2>Overview</h2>
+    <div class="container">
+      <div class="detail-body">
+        <article class="detail-main">
+          <section id="overview" class="detail-section">
+  <span class="detail-section__eyebrow">01 — Overview</span>
+  <h2 class="detail-section__title">What DigitalOcean offers startups</h2>
   <p>DigitalOcean Hatch is the company&#x27;s flagship startup program, designed for founders who want predictable cloud pricing without the complexity of hyperscaler billing. Approved startups receive up to <strong>$100,000 in DigitalOcean credits</strong> usable across Droplets, Kubernetes, App Platform, Spaces object storage, managed databases, and GPU Droplets for AI workloads.</p>
 <p>DigitalOcean&#x27;s appeal is simplicity: flat-rate pricing, a clean dashboard, and predictable bills — a sharp contrast to AWS and GCP at the seed stage. For startups building SaaS, internal tools, or AI inference workloads on a budget, Hatch is one of the most accessible programs in the industry.</p>
-</section><section class="detail-section">
-  <p class="detail-section__num">02 — What&#x27;s included</p>
-  <h2>What&#x27;s included</h2>
-  <ul><li><strong>Up to $100,000</strong> in DigitalOcean credits, usable over 12 months</li><li>Access to all DigitalOcean services: Droplets, Kubernetes, App Platform, managed Postgres/MySQL/Redis, Spaces, and GPU Droplets</li><li>Dedicated technical guidance from DigitalOcean solutions engineers</li><li>Priority support during your build phase</li><li>1:1 mentorship sessions and access to the Hatch founder community</li><li>Co-marketing opportunities for select startups</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">03 — Eligibility</p>
-  <h2>Eligibility</h2>
-  <ul><li>Startup must be less than 5 years old</li><li>Less than $5M in total funding raised</li><li>Not currently a paying DigitalOcean customer</li><li>Building a real product (no agencies, consultancies, or resellers)</li><li>Backed by an approved accelerator, incubator, or VC partner (preferred but not always required)</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">04 — How to apply</p>
-  <h2>How to apply</h2>
-  <ol><li>Visit the DigitalOcean Hatch landing page and click &quot;Apply now&quot;</li><li>Complete the application: company description, product details, team size, and funding stage</li><li>If applying through a partner accelerator, include your partner code</li><li>DigitalOcean reviews applications on a rolling basis — most decisions arrive within 1–2 weeks</li><li>On approval, credits are applied to your billing account and you can begin deploying immediately</li></ol>
-</section><section class="detail-section">
-  <p class="detail-section__num">05 — Pro tips</p>
-  <h2>Pro tips</h2>
-  <ul><li>Apply through an accredited partner (Y Combinator, Techstars, 500, etc.) for higher approval odds</li><li>Don&#x27;t activate Hatch credits until you&#x27;re ready to scale — the 12-month clock starts on approval</li><li>Combine DigitalOcean App Platform with managed databases to minimize ops overhead while burning credits productively</li><li>GPU Droplets are now available — useful if you need to fine-tune models without committing to AWS or GCP</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">06 — FAQ</p>
-  <h2>FAQ</h2>
-  <p>How long do DigitalOcean Hatch credits last?</p>
-<p>Credits are valid for 12 months from the date of approval and cannot be extended.</p>
-<p>Can I use Hatch credits for GPU Droplets?</p>
-<p>Yes — DigitalOcean GPU Droplets (NVIDIA H100 and similar) are eligible. This makes Hatch attractive for AI startups doing inference or fine-tuning.</p>
-<p>Do I need to be venture-backed to qualify?</p>
-<p>No, but applying through an approved partner accelerator or VC significantly improves your approval odds.</p>
-<p>Can existing DigitalOcean customers apply?</p>
-<p>No. Hatch is only available to startups that are not currently paying DigitalOcean customers.</p>
 </section>
-      </div>
-    </section>
 
-    <section class="section" id="faq">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Frequently asked</p>
-          <h2>Founders ask before applying</h2>
-        </header>
-        <div class="post-faq"><details class="faq-item"><summary><h3>How long do DigitalOcean Hatch credits last?</h3></summary><p>Credits are valid for 12 months from the date of approval and cannot be extended.</p></details><details class="faq-item"><summary><h3>Can I use Hatch credits for GPU Droplets?</h3></summary><p>Yes — DigitalOcean GPU Droplets (NVIDIA H100 and similar) are eligible. This makes Hatch attractive for AI startups doing inference or fine-tuning.</p></details><details class="faq-item"><summary><h3>Do I need to be venture-backed to qualify?</h3></summary><p>No, but applying through an approved partner accelerator or VC significantly improves your approval odds.</p></details><details class="faq-item"><summary><h3>Can existing DigitalOcean customers apply?</h3></summary><p>No. Hatch is only available to startups that are not currently paying DigitalOcean customers.</p></details></div>
-      </div>
-    </section>
+          <section id="whats-included" class="detail-section detail-section--checks">
+  <span class="detail-section__eyebrow">02 — What&#x27;s included</span>
+  <h2 class="detail-section__title">Everything in the program</h2>
+  <ul><li><strong>Up to $100,000</strong> in DigitalOcean credits, usable over 12 months</li><li>Access to all DigitalOcean services: Droplets, Kubernetes, App Platform, managed Postgres/MySQL/Redis, Spaces, and GPU Droplets</li><li>Dedicated technical guidance from DigitalOcean solutions engineers</li><li>Priority support during your build phase</li><li>1:1 mentorship sessions and access to the Hatch founder community</li><li>Co-marketing opportunities for select startups</li></ul>
+</section>
 
-    <section class="detail-cta">
-      <div class="container">
-        <h2>Ready to apply for DigitalOcean Hatch?</h2>
-        <p>Applications are reviewed on a rolling basis. Apply through the official DigitalOcean page — we never charge fees or take referral cuts.</p>
-        <a class="btn btn--accent" href="https://www.digitalocean.com/hatch" rel="noopener">Apply on DigitalOcean &rarr;</a>
-      </div>
-    </section>
+          <section id="eligibility" class="detail-section">
+  <span class="detail-section__eyebrow">03 — Eligibility</span>
+  <h2 class="detail-section__title">Who qualifies</h2>
+  <ul><li>Startup must be less than 5 years old</li><li>Less than $5M in total funding raised</li><li>Not currently a paying DigitalOcean customer</li><li>Building a real product (no agencies, consultancies, or resellers)</li><li>Backed by an approved accelerator, incubator, or VC partner (preferred but not always required)</li></ul>
+</section>
 
-    <section class="section">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Related credits</p>
-          <h2>More offers in cloud</h2>
-        </header>
+          <section id="how-to-apply" class="detail-section">
+  <span class="detail-section__eyebrow">04 — How to apply</span>
+  <h2 class="detail-section__title">The application path</h2>
+  <ol><li>Visit the DigitalOcean Hatch landing page and click &quot;Apply now&quot;</li><li>Complete the application: company description, product details, team size, and funding stage</li><li>If applying through a partner accelerator, include your partner code</li><li>DigitalOcean reviews applications on a rolling basis — most decisions arrive within 1–2 weeks</li><li>On approval, credits are applied to your billing account and you can begin deploying immediately</li></ol>
+</section>
+
+          <section id="tips" class="detail-section">
+  <span class="detail-section__eyebrow">05 — Pro tips</span>
+  <h2 class="detail-section__title">Maximize your approval odds</h2>
+  <ul><li>Apply through an accredited partner (Y Combinator, Techstars, 500, etc.) for higher approval odds</li><li>Don&#x27;t activate Hatch credits until you&#x27;re ready to scale — the 12-month clock starts on approval</li><li>Combine DigitalOcean App Platform with managed databases to minimize ops overhead while burning credits productively</li><li>GPU Droplets are now available — useful if you need to fine-tune models without committing to AWS or GCP</li></ul>
+</section>
+
+          <section id="faq" class="detail-section">
+  <span class="detail-section__eyebrow">06 — FAQ</span>
+  <h2 class="detail-section__title">Founders ask before applying</h2>
+  <div class="detail-faq"><details class="faq-item" open><summary>How long do DigitalOcean Hatch credits last?</summary><p>Credits are valid for 12 months from the date of approval and cannot be extended.</p></details><details class="faq-item"><summary>Can I use Hatch credits for GPU Droplets?</summary><p>Yes — DigitalOcean GPU Droplets (NVIDIA H100 and similar) are eligible. This makes Hatch attractive for AI startups doing inference or fine-tuning.</p></details><details class="faq-item"><summary>Do I need to be venture-backed to qualify?</summary><p>No, but applying through an approved partner accelerator or VC significantly improves your approval odds.</p></details><details class="faq-item"><summary>Can existing DigitalOcean customers apply?</summary><p>No. Hatch is only available to startups that are not currently paying DigitalOcean customers.</p></details></div>
+</section>
+        </article>
+        <aside class="detail-aside">
+          <div class="detail-apply" style="--dc:#0080FF">
+            <div class="detail-apply__head">
+              <div class="detail-apply__logo">
+                <img src="/assets/icons/digitalocean.svg" alt="" width="22" height="22">
+              </div>
+              <div>
+                <p class="detail-apply__provider">DigitalOcean</p>
+                <p class="detail-apply__amount">$100,000</p>
+              </div>
+            </div>
+            <a class="btn btn--accent detail-apply__btn" href="https://www.digitalocean.com/hatch" target="_blank" rel="noopener">Apply on DigitalOcean</a>
+            <a class="btn btn--secondary detail-apply__btn" href="https://www.digitalocean.com/hatch" target="_blank" rel="noopener">Visit official page</a>
+            <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
+          </div>
+          <nav class="detail-toc" aria-label="On this page">
+            <p class="detail-toc__title">On this page</p>
+            <ul>
+              <li><a href="#overview"><span>01</span>Overview</a></li>
+<li><a href="#whats-included"><span>02</span>What&#x27;s included</a></li>
+<li><a href="#eligibility"><span>03</span>Eligibility</a></li>
+<li><a href="#how-to-apply"><span>04</span>How to apply</a></li>
+<li><a href="#tips"><span>05</span>Pro tips</a></li>
+<li><a href="#faq"><span>06</span>FAQ</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+
+      <div class="detail-cta">
+        <div>
+          <p class="detail-cta__title">Ready to apply for DigitalOcean Hatch?</p>
+          <p class="detail-cta__copy">Applications are reviewed on a rolling basis. Apply through the official DigitalOcean page — we never charge fees or take referral cuts.</p>
+        </div>
+        <a class="btn btn--accent" href="https://www.digitalocean.com/hatch" target="_blank" rel="noopener">Apply on DigitalOcean &rarr;</a>
+      </div>
+
+      <section class="detail-related">
+        <div class="section-head">
+          <div>
+            <h2>Related credits</h2>
+            <p class="section-lede">More offers in cloud.</p>
+          </div>
+          <a href="/credits/?category=cloud">See all in cloud &rarr;</a>
+        </div>
         <div class="related-grid"><a class="related-card" href="/credits/google-cloud.html"><h3>Google for Startups Cloud</h3><p>$200,000 &middot; 2 years</p></a><a class="related-card" href="/credits/aws.html"><h3>AWS Activate</h3><p>$100,000 &middot; 2 years</p></a><a class="related-card" href="/credits/render.html"><h3>Render for Startups</h3><p>$50,000 &middot; 12 months</p></a></div>
-      </div>
-    </section>
+      </section>
+    </div>
 
 </main>
 <footer class="site-footer">

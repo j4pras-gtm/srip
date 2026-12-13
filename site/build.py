@@ -19,6 +19,14 @@ SITE = os.path.join(ROOT, "site")
 DOMAIN = "siterip.dev"
 BRAND = "Siterip"
 
+# Source-data link corrections. The imported reference data pointed OpenAI at
+# https://openai.com/forum/ which returns 404; the official program page is
+# https://openai.com/startups/ (verified 200). Recorded here, not silently
+# rewritten in the imported dataset — see site/README.md.
+LINK_FIXES = {
+    "openai": "https://openai.com/startups/",
+}
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -257,85 +265,135 @@ def listing_page(cards):
 
 # ----------------------------------------------------------------- detail ---
 
+SECTION_IDS = ["overview", "whats-included", "eligibility", "how-to-apply", "tips", "faq"]
+
 def detail_page(card, prog, cards):
     slug = card["slug"]
+    brand = esc(card["brand"])
     related = [c for c in cards if c["category"] == card["category"] and c["slug"] != slug][:3]
     rel_html = "".join(
         f'<a class="related-card" href="/credits/{esc(c["slug"])}.html">'
         f'<h3>{esc(c["name"])}</h3><p>{esc(c["amount"])} &middot; {esc(c["expires"])}</p></a>'
         for c in related)
-    sections = "".join(
-        f'<section class="detail-section">\n'
-        f'  <p class="detail-section__num">{esc(s["num"])} — {esc(s["title"])}</p>\n'
-        f'  <h2>{esc(s["title"])}</h2>\n'
-        f'  {md_block(s["body"])}\n'
-        f'</section>'
-        for s in prog["sections"])
-    faq = "".join(
-        f'<details class="faq-item"><summary><h3>{esc(q["q"])}</h3></summary><p>{esc(q["a"])}</p></details>'
-        for q in prog["faq"])
+
+    blocks = []
+    toc = []
+    for n, s in enumerate(prog["sections"]):
+        sid = SECTION_IDS[n] if n < len(SECTION_IDS) else f"section-{n+1}"
+        title = esc(s["heading"] or s["title"])
+        toc.append(f'<li><a href="#{sid}"><span>{esc(s["num"])}</span>{esc(s["title"])}</a></li>')
+        if s["title"].strip().lower() == "faq":
+            inner = '<div class="detail-faq">' + "".join(
+                f'<details class="faq-item"{(" open" if i == 0 else "")}>'
+                f'<summary>{esc(q["q"])}</summary><p>{esc(q["a"])}</p></details>'
+                for i, q in enumerate(prog["faq"])) + "</div>"
+        else:
+            cls = " detail-section--checks" if n == 1 else ""
+            inner = md_block(s["body"])
+        blocks.append(
+            f'<section id="{sid}" class="detail-section{cls}">\n'
+            f'  <span class="detail-section__eyebrow">{esc(s["num"])} — {esc(s["title"])}</span>\n'
+            f'  <h2 class="detail-section__title">{title}</h2>\n'
+            f'  {inner}\n'
+            f'</section>')
+    sections = "\n\n          ".join(blocks)
+    toc_html = "\n".join(toc)
+    cat = esc(card["category"].capitalize())
+    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in card.get("tags", []))
+
     body = f"""
-    <section class="home-section detail-hero">
+    <div class="detail-page__banner" style="--dc:{brand}"></div>
+    <section class="detail-page__hero">
       <div class="container">
-        <p class="breadcrumb"><a href="/credits/">Credits</a> / {esc(card["category"].capitalize())}</p>
-        <div class="detail-head">
-          <div class="detail-head__main">
-            <span class="detail-head__logo" style="background-color:{esc(card["brand"])}">
-              <img src="/assets/icons/{esc(card["logo"])}.svg" alt="" width="42" height="42">
-            </span>
-            <div>
-              <h1>{esc(card["name"])}</h1>
-              <p class="detail-head__sub">{esc(prog["description"])}</p>
-            </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/credits/">Home</a> <span>/</span>
+          <a href="/credits/">Credits</a> <span>/</span>
+          <a href="/credits/?category={esc(card["category"])}">{cat}</a> <span>/</span>
+          <span>{esc(card["name"])}</span>
+        </nav>
+        <div class="detail-page__lockup">
+          <div class="detail-page__logo" style="--dc:{brand}">
+            <img src="/assets/icons/{esc(card["logo"])}.svg" alt="" width="44" height="44">
           </div>
-          <div class="detail-head__cta">
-            <a class="btn btn--accent btn--block" href="{esc(card["link"])}" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
-            <a class="btn btn--secondary btn--block" href="/credits/">All credits</a>
+          <div></div>
+          <div class="detail-page__amount">
+            <span class="detail-page__amount-num">{esc(card["amount"])}</span>
+            <span class="detail-page__amount-lbl">In credits</span>
           </div>
         </div>
-        <ul class="spec-list">
-          <li><span class="k">Amount</span><span class="v">{esc(card["amount"])}</span></li>
-          <li><span class="k">Validity</span><span class="v">{esc(prog["validity"])}</span></li>
-          <li><span class="k">Stage</span><span class="v">{esc(prog["stage"])}</span></li>
-          <li><span class="k">Region</span><span class="v">{esc(prog["region"])}</span></li>
-          <li><span class="k">Category</span><span class="v">{esc(card["category"].capitalize())}</span></li>
+        <div class="detail-page__title-row">
+          <p class="detail-page__provider">{esc(card["provider"])}</p>
+          <h1 class="detail-page__title">{esc(card["name"])}</h1>
+          <p class="detail-page__summary">{esc(prog["description"])}</p>
+          <div class="detail-page__tags">{tags}</div>
+          <div class="detail-page__cta">
+            <a class="btn btn--accent" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
+            <a class="btn btn--secondary" href="/credits/">All credits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-facts">
+      <div class="container">
+        <ul class="detail-facts__list">
+          <li><span class="detail-facts__lbl">Amount</span><span class="detail-facts__val">{esc(card["amount"])}</span></li>
+          <li><span class="detail-facts__lbl">Validity</span><span class="detail-facts__val">{esc(prog["validity"])}</span></li>
+          <li><span class="detail-facts__lbl">Stage</span><span class="detail-facts__val">{esc(prog["stage"])}</span></li>
+          <li><span class="detail-facts__lbl">Region</span><span class="detail-facts__val">{esc(prog["region"])}</span></li>
+          <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">{cat}</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        {sections}
+    <div class="container">
+      <div class="detail-body">
+        <article class="detail-main">
+          {sections}
+        </article>
+        <aside class="detail-aside">
+          <div class="detail-apply" style="--dc:{brand}">
+            <div class="detail-apply__head">
+              <div class="detail-apply__logo">
+                <img src="/assets/icons/{esc(card["logo"])}.svg" alt="" width="22" height="22">
+              </div>
+              <div>
+                <p class="detail-apply__provider">{esc(card["provider"])}</p>
+                <p class="detail-apply__amount">{esc(card["amount"])}</p>
+              </div>
+            </div>
+            <a class="btn btn--accent detail-apply__btn" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])}</a>
+            <a class="btn btn--secondary detail-apply__btn" href="{esc(card["link"])}" target="_blank" rel="noopener">Visit official page</a>
+            <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
+          </div>
+          <nav class="detail-toc" aria-label="On this page">
+            <p class="detail-toc__title">On this page</p>
+            <ul>
+              {toc_html}
+            </ul>
+          </nav>
+        </aside>
       </div>
-    </section>
 
-    <section class="section" id="faq">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Frequently asked</p>
-          <h2>Founders ask before applying</h2>
-        </header>
-        <div class="post-faq">{faq}</div>
+      <div class="detail-cta">
+        <div>
+          <p class="detail-cta__title">Ready to apply for {esc(card["name"])}?</p>
+          <p class="detail-cta__copy">{esc(prog.get("readyToApply", ""))}</p>
+        </div>
+        <a class="btn btn--accent" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
       </div>
-    </section>
 
-    <section class="detail-cta">
-      <div class="container">
-        <h2>Ready to apply for {esc(card["name"])}?</h2>
-        <p>{esc(prog.get("readyToApply", ""))}</p>
-        <a class="btn btn--accent" href="{esc(card["link"])}" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Related credits</p>
-          <h2>More offers in {esc(card["category"])}</h2>
-        </header>
+      <section class="detail-related">
+        <div class="section-head">
+          <div>
+            <h2>Related credits</h2>
+            <p class="section-lede">More offers in {esc(card["category"])}.</p>
+          </div>
+          <a href="/credits/?category={esc(card["category"])}">See all in {esc(card["category"])} &rarr;</a>
+        </div>
         <div class="related-grid">{rel_html}</div>
-      </div>
-    </section>
+      </section>
+    </div>
 """
     return (HEAD_TOP.format(title=f"{card['name']} — {BRAND}",
                             desc=card["summary"],
@@ -395,6 +453,7 @@ def main():
     cards = load_json(os.path.join("data", "imported", "credit-cards.json"))
     for c in cards:
         c["slug"] = c["page"].split("/")[-1]
+        c["link"] = LINK_FIXES.get(c["slug"], c["link"])
     progs = load_programs()
 
     cards.sort(key=lambda c: float(re.sub(r"[^\d.]", "", c["amount"].split("+")[0]) or 0), reverse=True)

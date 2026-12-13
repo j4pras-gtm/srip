@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What DigitalOcean offers startups",
       "body": "DigitalOcean Hatch is the company's flagship startup program, designed for founders who want predictable cloud pricing without the complexity of hyperscaler billing. Approved startups receive up to **$100,000 in DigitalOcean credits** usable across Droplets, Kubernetes, App Platform, Spaces object storage, managed databases, and GPU Droplets for AI workloads.\n\nDigitalOcean's appeal is simplicity: flat-rate pricing, a clean dashboard, and predictable bills — a sharp contrast to AWS and GCP at the seed stage. For startups building SaaS, internal tools, or AI inference workloads on a budget, Hatch is one of the most accessible programs in the industry."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **Up to $100,000** in DigitalOcean credits, usable over 12 months\n- Access to all DigitalOcean services: Droplets, Kubernetes, App Platform, managed Postgres/MySQL/Redis, Spaces, and GPU Droplets\n- Dedicated technical guidance from DigitalOcean solutions engineers\n- Priority support during your build phase\n- 1:1 mentorship sessions and access to the Hatch founder community\n- Co-marketing opportunities for select startups"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- Startup must be less than 5 years old\n- Less than $5M in total funding raised\n- Not currently a paying DigitalOcean customer\n- Building a real product (no agencies, consultancies, or resellers)\n- Backed by an approved accelerator, incubator, or VC partner (preferred but not always required)"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Visit the DigitalOcean Hatch landing page and click \"Apply now\"\n2. Complete the application: company description, product details, team size, and funding stage\n3. If applying through a partner accelerator, include your partner code\n4. DigitalOcean reviews applications on a rolling basis — most decisions arrive within 1–2 weeks\n5. On approval, credits are applied to your billing account and you can begin deploying immediately"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Apply through an accredited partner (Y Combinator, Techstars, 500, etc.) for higher approval odds\n- Don't activate Hatch credits until you're ready to scale — the 12-month clock starts on approval\n- Combine DigitalOcean App Platform with managed databases to minimize ops overhead while burning credits productively\n- GPU Droplets are now available — useful if you need to fine-tune models without committing to AWS or GCP"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How long do DigitalOcean Hatch credits last?\n\nCredits are valid for 12 months from the date of approval and cannot be extended.\n\nCan I use Hatch credits for GPU Droplets?\n\nYes — DigitalOcean GPU Droplets (NVIDIA H100 and similar) are eligible. This makes Hatch attractive for AI startups doing inference or fine-tuning.\n\nDo I need to be venture-backed to qualify?\n\nNo, but applying through an approved partner accelerator or VC significantly improves your approval odds.\n\nCan existing DigitalOcean customers apply?\n\nNo. Hatch is only available to startups that are not currently paying DigitalOcean customers."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/digitalocean",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

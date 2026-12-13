@@ -137,7 +137,7 @@ window.CREDITS_DATA = [
     ],
     "summary": "OpenAI API credits and direct access to OpenAI's product, research, and engineering teams for AI-native startups building with GPT-4, o1, and the Realtime API.",
     "expires": "Varies",
-    "link": "https://openai.com/forum/"
+    "link": "https://openai.com/startups/"
   },
   {
     "slug": "vercel-ai-gateway",

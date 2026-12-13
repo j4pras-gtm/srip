@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What GitHub offers startups",
       "body": "**GitHub Copilot for Startups** provides eligible startups with up to **$10,000 in GitHub Copilot Business credits**. That covers the entire Copilot suite: code completions, Copilot Chat, code review, and the new agent mode — across Claude (Sonnet & Opus), GPT-4 / GPT-5, and Gemini models, all inside VS Code, JetBrains IDEs, Visual Studio, Neovim, and Xcode.\n\nFor most software startups, Copilot is the highest-leverage AI tool you can give your team. Code completions alone reliably save 20–40% of typing time, and Copilot Chat with multiple frontier models means you don't need separate ChatGPT or Claude subscriptions for engineering work. $10k buys roughly 25–40 seats for a year — enough for a sizable team."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **Up to $10,000** in GitHub Copilot Business credits\n- AI code completions in VS Code, JetBrains, Visual Studio, Neovim, Xcode\n- Copilot Chat with multi-model support (Claude Sonnet/Opus, GPT-4/5, Gemini)\n- Copilot code review (PR review automation)\n- Copilot agent mode for multi-file refactors and full-task execution\n- Organization-level policy controls and audit logs"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- Must be admitted to the broader GitHub for Startups program\n- Startup under 10 years old, fewer than 20 employees\n- Backed by an approved GitHub for Startups partner\n- Not currently a paying Copilot Business customer\n- Have a valid GitHub organization (not just personal accounts)"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Apply to GitHub for Startups via your approved partner (accelerator, VC, or incubator)\n2. During the application, indicate interest in Copilot for Startups\n3. GitHub reviews and provisions Copilot seats alongside your Enterprise plan\n4. Assign Copilot seats to engineers via the organization settings\n5. Begin using Copilot in your IDE of choice"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Copilot Chat lets you switch models mid-conversation — try Claude Opus for complex refactors and GPT-5 for general questions\n- Enable Copilot code review on PRs to catch bugs before human review\n- Agent mode is best for well-scoped tasks (e.g., \"convert this component to TypeScript\") — not open-ended research\n- Use organization policies to block public-code suggestions if your customers require it for compliance"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How much in GitHub Copilot credits can my startup get?\n\nUp to $10,000 in GitHub Copilot Business credits, valid for 12 months — enough for roughly 25–40 seats for a year.\n\nWhich AI models does GitHub Copilot support?\n\nCopilot supports Claude (Sonnet and Opus), GPT-4 / GPT-5, and Gemini, switchable per-conversation in Copilot Chat.\n\nDo I need GitHub for Startups to qualify for Copilot credits?\n\nYes — Copilot for Startups is bundled with the broader GitHub for Startups program. Apply for that first.\n\nCan I use Copilot agent mode with startup credits?\n\nYes. Agent mode, code review, and Copilot Chat are all included in Copilot Business and covered by the credit allocation."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/github-copilot",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

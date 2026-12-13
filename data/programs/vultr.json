@@ -14,31 +14,37 @@
     {
       "num": "01",
       "title": "Overview",
+      "heading": "What Vultr offers startups",
       "body": "Vultr is an independent cloud provider that has become a serious challenger to the hyperscalers, particularly for AI inference workloads. The **Vultr Startup Program** offers up to **$25,000 in credits** usable across compute, block storage, object storage, managed databases, and — most notably — Vultr's competitively priced GPU instances featuring NVIDIA H100, A100, L40S, and AMD MI300X chips.\n\nVultr's pricing is consistently lower than AWS, GCP, and Azure for equivalent compute. For AI startups that need raw GPU hours without the markup, Vultr is one of the few independent providers offering H100s on-demand at a transparent price. 32 global regions also make it a strong choice for latency-sensitive products."
     },
     {
       "num": "02",
       "title": "What's included",
+      "heading": "Everything in the program",
       "body": "- **Up to $25,000** in Vultr cloud credits\n- Access to all Vultr products: Cloud Compute, Bare Metal, GPU instances, Kubernetes, Managed Databases, Object Storage\n- NVIDIA H100, A100, L40S, and AMD MI300X GPU access\n- 32 cloud regions across 6 continents\n- Direct technical support and architecture guidance\n- Co-marketing and event opportunities for select startups"
     },
     {
       "num": "03",
       "title": "Eligibility",
+      "heading": "Who qualifies",
       "body": "- Early-stage startup, less than 5 years old\n- Building production workloads (not just experimentation)\n- Have raised seed funding or are bootstrapped with revenue\n- Not currently a major Vultr customer\n- A real software product — no resellers or hosting agencies"
     },
     {
       "num": "04",
       "title": "How to apply",
+      "heading": "The application path",
       "body": "1. Visit the Vultr Startups page and submit the application form\n2. Provide company info, current monthly cloud spend, and intended Vultr use case\n3. Vultr reviews applications within 1–2 weeks\n4. On approval, credits are applied to your account immediately\n5. Begin migrating workloads or spinning up new infrastructure"
     },
     {
       "num": "05",
       "title": "Pro tips",
+      "heading": "Maximize your approval odds",
       "body": "- Reserve GPU capacity in advance — H100 availability fluctuates by region\n- Use Vultr Bare Metal for sustained workloads — even cheaper than the cloud compute tier\n- Combine Vultr Object Storage (S3-compatible) with your existing tooling for an easy migration test\n- Vultr is excellent for serving inference globally given its 32-region footprint"
     },
     {
       "num": "06",
       "title": "FAQ",
+      "heading": "Founders ask before applying",
       "body": "How much in Vultr credits can a startup get?\n\nUp to $25,000 in Vultr cloud credits, usable across all services including GPU instances.\n\nAre Vultr GPU instances eligible for startup credits?\n\nYes — H100, A100, L40S, and AMD MI300X GPU instances are all covered by program credits.\n\nHow long do Vultr Startup credits last?\n\nCredits are valid for 12 months from the date of approval.\n\nCan I migrate from AWS or GCP to Vultr using these credits?\n\nYes — many startups use Vultr credits specifically to run a parallel workload and benchmark cost savings before fully migrating."
     }
   ],
@@ -70,6 +76,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/vultr",
-    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
+    "crawled_at": "2026-12-13T13:30:41.266293+00:00"
   }
 }

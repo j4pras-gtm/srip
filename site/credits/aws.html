@@ -27,99 +27,138 @@
 </header>
 <main>
 
-    <section class="home-section detail-hero">
+    <div class="detail-page__banner" style="--dc:#FF9900"></div>
+    <section class="detail-page__hero">
       <div class="container">
-        <p class="breadcrumb"><a href="/credits/">Credits</a> / Cloud</p>
-        <div class="detail-head">
-          <div class="detail-head__main">
-            <span class="detail-head__logo" style="background-color:#FF9900">
-              <img src="/assets/icons/amazonwebservices.svg" alt="" width="42" height="42">
-            </span>
-            <div>
-              <h1>AWS Activate</h1>
-              <p class="detail-head__sub">AWS Activate offers eligible startups up to $100,000 in AWS credits over 2 years, plus technical support, training, and architecture reviews. See full eligibility.</p>
-            </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/credits/">Home</a> <span>/</span>
+          <a href="/credits/">Credits</a> <span>/</span>
+          <a href="/credits/?category=cloud">Cloud</a> <span>/</span>
+          <span>AWS Activate</span>
+        </nav>
+        <div class="detail-page__lockup">
+          <div class="detail-page__logo" style="--dc:#FF9900">
+            <img src="/assets/icons/amazonwebservices.svg" alt="" width="44" height="44">
           </div>
-          <div class="detail-head__cta">
-            <a class="btn btn--accent btn--block" href="https://aws.amazon.com/activate/" rel="noopener">Apply on Amazon Web Services &rarr;</a>
-            <a class="btn btn--secondary btn--block" href="/credits/">All credits</a>
+          <div></div>
+          <div class="detail-page__amount">
+            <span class="detail-page__amount-num">$100,000</span>
+            <span class="detail-page__amount-lbl">In credits</span>
           </div>
         </div>
-        <ul class="spec-list">
-          <li><span class="k">Amount</span><span class="v">$100,000</span></li>
-          <li><span class="k">Validity</span><span class="v">2 years</span></li>
-          <li><span class="k">Stage</span><span class="v">Seed</span></li>
-          <li><span class="k">Region</span><span class="v">Global</span></li>
-          <li><span class="k">Category</span><span class="v">Cloud</span></li>
+        <div class="detail-page__title-row">
+          <p class="detail-page__provider">Amazon Web Services</p>
+          <h1 class="detail-page__title">AWS Activate</h1>
+          <p class="detail-page__summary">AWS Activate offers eligible startups up to $100,000 in AWS credits over 2 years, plus technical support, training, and architecture reviews. See full eligibility.</p>
+          <div class="detail-page__tags"><span class="tag">Cloud</span><span class="tag">Infrastructure</span><span class="tag">AI</span></div>
+          <div class="detail-page__cta">
+            <a class="btn btn--accent" href="https://aws.amazon.com/activate/" target="_blank" rel="noopener">Apply on Amazon Web Services &rarr;</a>
+            <a class="btn btn--secondary" href="/credits/">All credits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-facts">
+      <div class="container">
+        <ul class="detail-facts__list">
+          <li><span class="detail-facts__lbl">Amount</span><span class="detail-facts__val">$100,000</span></li>
+          <li><span class="detail-facts__lbl">Validity</span><span class="detail-facts__val">2 years</span></li>
+          <li><span class="detail-facts__lbl">Stage</span><span class="detail-facts__val">Seed</span></li>
+          <li><span class="detail-facts__lbl">Region</span><span class="detail-facts__val">Global</span></li>
+          <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">Cloud</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <section class="detail-section">
-  <p class="detail-section__num">01 — Overview</p>
-  <h2>Overview</h2>
+    <div class="container">
+      <div class="detail-body">
+        <article class="detail-main">
+          <section id="overview" class="detail-section">
+  <span class="detail-section__eyebrow">01 — Overview</span>
+  <h2 class="detail-section__title">What Amazon Web Services offers startups</h2>
   <p>AWS Activate is Amazon&#x27;s startup program, providing up to <strong>$100,000 in AWS credits</strong> across the entire AWS catalog — EC2, S3, RDS, Lambda, Bedrock, SageMaker, and 200+ other services. Credits are valid for two years and come bundled with technical support, training, and architectural guidance from AWS solutions architects.</p>
 <p>AWS is the default cloud for most VC-backed startups for a reason: the service breadth is unmatched, and Activate makes it economically viable at the earliest stages. For founders building anything from a simple API to a full ML pipeline, two years of $100k credits is enough runway to prove out architecture before optimizing for cost.</p>
-</section><section class="detail-section">
-  <p class="detail-section__num">02 — What&#x27;s included</p>
-  <h2>What&#x27;s included</h2>
-  <ul><li><strong>Up to $100,000</strong> in AWS Promotional Credits valid for 2 years</li><li>Access to all AWS services including Bedrock, SageMaker, and the full AI/ML stack</li><li>$5,000 in AWS Business Support credits</li><li>AWS technical training and certification access</li><li>1:1 architecture reviews with AWS solutions architects</li><li>Networking via AWS startup events and the Activate console</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">03 — Eligibility</p>
-  <h2>Eligibility</h2>
-  <ul><li>Startup must be less than 10 years old</li><li>Backed by an approved accelerator, VC, or incubator (the Activate Portfolio tier)</li><li>Pre-seed to Series A funding stage typically</li><li>Have not previously received the same AWS Activate tier</li><li>Building a real software product (not an agency or consultancy)</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">04 — How to apply</p>
-  <h2>How to apply</h2>
-  <ol><li>Confirm your accelerator, VC, or incubator is an approved AWS Activate Provider</li><li>Request your unique Organization ID (Org ID) from your partner</li><li>Apply at the AWS Activate console with your Org ID, AWS Account ID, and company details</li><li>Approval is typically automatic with a valid Org ID — credits arrive within 7–10 business days</li><li>Apply credits to your AWS account and begin building</li></ol>
-</section><section class="detail-section">
-  <p class="detail-section__num">05 — Pro tips</p>
-  <h2>Pro tips</h2>
-  <ul><li>Always apply via an Activate Provider (your VC/accelerator) — the self-serve &quot;Founders&quot; tier offers far less ($1k vs $100k)</li><li>Move workloads to Graviton-based instances early — they cost up to 40% less and stretch your credits further</li><li>Set AWS Budgets alerts immediately to avoid surprise overruns once credits are exhausted</li><li>Bedrock model usage counts against credits — useful for AI startups testing Claude or Llama before paying for the API directly</li></ul>
-</section><section class="detail-section">
-  <p class="detail-section__num">06 — FAQ</p>
-  <h2>FAQ</h2>
-  <p>How much in AWS credits can I get?</p>
-<p>Up to $100,000 via the Activate Portfolio tier (requires approved partner). The self-serve Founders tier offers $1,000.</p>
-<p>How long do AWS Activate credits last?</p>
-<p>AWS Activate Portfolio credits are valid for 2 years from the issue date.</p>
-<p>Can I use AWS credits for Bedrock and SageMaker?</p>
-<p>Yes. Activate credits apply across the full AWS service catalog including Bedrock, SageMaker, and other AI/ML services.</p>
-<p>What if my accelerator is not an AWS Activate Provider?</p>
-<p>You can still apply via the Founders tier ($1,000 credit) or ask your accelerator to apply for partner status — it&#x27;s free.</p>
 </section>
-      </div>
-    </section>
 
-    <section class="section" id="faq">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Frequently asked</p>
-          <h2>Founders ask before applying</h2>
-        </header>
-        <div class="post-faq"><details class="faq-item"><summary><h3>How much in AWS credits can I get?</h3></summary><p>Up to $100,000 via the Activate Portfolio tier (requires approved partner). The self-serve Founders tier offers $1,000.</p></details><details class="faq-item"><summary><h3>How long do AWS Activate credits last?</h3></summary><p>AWS Activate Portfolio credits are valid for 2 years from the issue date.</p></details><details class="faq-item"><summary><h3>Can I use AWS credits for Bedrock and SageMaker?</h3></summary><p>Yes. Activate credits apply across the full AWS service catalog including Bedrock, SageMaker, and other AI/ML services.</p></details><details class="faq-item"><summary><h3>What if my accelerator is not an AWS Activate Provider?</h3></summary><p>You can still apply via the Founders tier ($1,000 credit) or ask your accelerator to apply for partner status — it&#x27;s free.</p></details></div>
-      </div>
-    </section>
+          <section id="whats-included" class="detail-section detail-section--checks">
+  <span class="detail-section__eyebrow">02 — What&#x27;s included</span>
+  <h2 class="detail-section__title">Everything in the program</h2>
+  <ul><li><strong>Up to $100,000</strong> in AWS Promotional Credits valid for 2 years</li><li>Access to all AWS services including Bedrock, SageMaker, and the full AI/ML stack</li><li>$5,000 in AWS Business Support credits</li><li>AWS technical training and certification access</li><li>1:1 architecture reviews with AWS solutions architects</li><li>Networking via AWS startup events and the Activate console</li></ul>
+</section>
 
-    <section class="detail-cta">
-      <div class="container">
-        <h2>Ready to apply for AWS Activate?</h2>
-        <p>Applications are reviewed on a rolling basis. Apply through the official Amazon Web Services page — we never charge fees or take referral cuts.</p>
-        <a class="btn btn--accent" href="https://aws.amazon.com/activate/" rel="noopener">Apply on Amazon Web Services &rarr;</a>
-      </div>
-    </section>
+          <section id="eligibility" class="detail-section">
+  <span class="detail-section__eyebrow">03 — Eligibility</span>
+  <h2 class="detail-section__title">Who qualifies</h2>
+  <ul><li>Startup must be less than 10 years old</li><li>Backed by an approved accelerator, VC, or incubator (the Activate Portfolio tier)</li><li>Pre-seed to Series A funding stage typically</li><li>Have not previously received the same AWS Activate tier</li><li>Building a real software product (not an agency or consultancy)</li></ul>
+</section>
 
-    <section class="section">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Related credits</p>
-          <h2>More offers in cloud</h2>
-        </header>
+          <section id="how-to-apply" class="detail-section">
+  <span class="detail-section__eyebrow">04 — How to apply</span>
+  <h2 class="detail-section__title">The application path</h2>
+  <ol><li>Confirm your accelerator, VC, or incubator is an approved AWS Activate Provider</li><li>Request your unique Organization ID (Org ID) from your partner</li><li>Apply at the AWS Activate console with your Org ID, AWS Account ID, and company details</li><li>Approval is typically automatic with a valid Org ID — credits arrive within 7–10 business days</li><li>Apply credits to your AWS account and begin building</li></ol>
+</section>
+
+          <section id="tips" class="detail-section">
+  <span class="detail-section__eyebrow">05 — Pro tips</span>
+  <h2 class="detail-section__title">Maximize your approval odds</h2>
+  <ul><li>Always apply via an Activate Provider (your VC/accelerator) — the self-serve &quot;Founders&quot; tier offers far less ($1k vs $100k)</li><li>Move workloads to Graviton-based instances early — they cost up to 40% less and stretch your credits further</li><li>Set AWS Budgets alerts immediately to avoid surprise overruns once credits are exhausted</li><li>Bedrock model usage counts against credits — useful for AI startups testing Claude or Llama before paying for the API directly</li></ul>
+</section>
+
+          <section id="faq" class="detail-section">
+  <span class="detail-section__eyebrow">06 — FAQ</span>
+  <h2 class="detail-section__title">Founders ask before applying</h2>
+  <div class="detail-faq"><details class="faq-item" open><summary>How much in AWS credits can I get?</summary><p>Up to $100,000 via the Activate Portfolio tier (requires approved partner). The self-serve Founders tier offers $1,000.</p></details><details class="faq-item"><summary>How long do AWS Activate credits last?</summary><p>AWS Activate Portfolio credits are valid for 2 years from the issue date.</p></details><details class="faq-item"><summary>Can I use AWS credits for Bedrock and SageMaker?</summary><p>Yes. Activate credits apply across the full AWS service catalog including Bedrock, SageMaker, and other AI/ML services.</p></details><details class="faq-item"><summary>What if my accelerator is not an AWS Activate Provider?</summary><p>You can still apply via the Founders tier ($1,000 credit) or ask your accelerator to apply for partner status — it&#x27;s free.</p></details></div>
+</section>
+        </article>
+        <aside class="detail-aside">
+          <div class="detail-apply" style="--dc:#FF9900">
+            <div class="detail-apply__head">
+              <div class="detail-apply__logo">
+                <img src="/assets/icons/amazonwebservices.svg" alt="" width="22" height="22">
+              </div>
+              <div>
+                <p class="detail-apply__provider">Amazon Web Services</p>
+                <p class="detail-apply__amount">$100,000</p>
+              </div>
+            </div>
+            <a class="btn btn--accent detail-apply__btn" href="https://aws.amazon.com/activate/" target="_blank" rel="noopener">Apply on Amazon Web Services</a>
+            <a class="btn btn--secondary detail-apply__btn" href="https://aws.amazon.com/activate/" target="_blank" rel="noopener">Visit official page</a>
+            <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
+          </div>
+          <nav class="detail-toc" aria-label="On this page">
+            <p class="detail-toc__title">On this page</p>
+            <ul>
+              <li><a href="#overview"><span>01</span>Overview</a></li>
+<li><a href="#whats-included"><span>02</span>What&#x27;s included</a></li>
+<li><a href="#eligibility"><span>03</span>Eligibility</a></li>
+<li><a href="#how-to-apply"><span>04</span>How to apply</a></li>
+<li><a href="#tips"><span>05</span>Pro tips</a></li>
+<li><a href="#faq"><span>06</span>FAQ</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+
+      <div class="detail-cta">
+        <div>
+          <p class="detail-cta__title">Ready to apply for AWS Activate?</p>
+          <p class="detail-cta__copy">Applications are reviewed on a rolling basis. Apply through the official Amazon Web Services page — we never charge fees or take referral cuts.</p>
+        </div>
+        <a class="btn btn--accent" href="https://aws.amazon.com/activate/" target="_blank" rel="noopener">Apply on Amazon Web Services &rarr;</a>
+      </div>
+
+      <section class="detail-related">
+        <div class="section-head">
+          <div>
+            <h2>Related credits</h2>
+            <p class="section-lede">More offers in cloud.</p>
+          </div>
+          <a href="/credits/?category=cloud">See all in cloud &rarr;</a>
+        </div>
         <div class="related-grid"><a class="related-card" href="/credits/google-cloud.html"><h3>Google for Startups Cloud</h3><p>$200,000 &middot; 2 years</p></a><a class="related-card" href="/credits/digitalocean.html"><h3>DigitalOcean Hatch</h3><p>$100,000 &middot; 12 months</p></a><a class="related-card" href="/credits/render.html"><h3>Render for Startups</h3><p>$50,000 &middot; 12 months</p></a></div>
-      </div>
-    </section>
+      </section>
+    </div>
 
 </main>
 <footer class="site-footer">

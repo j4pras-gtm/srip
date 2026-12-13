@@ -242,17 +242,18 @@ def parse_credit(md, url):
         end = idx[n + 1][0] if n + 1 < len(idx) else len(L)
         title = l.split("—", 1)[1].strip()
         seg = L[i + 1:end]
+        heading = ""
         while seg and not seg[0].startswith("## "):
             seg.pop(0)
         if seg:
-            seg.pop(0)
+            heading = seg.pop(0).lstrip("#").strip()
         cut = len(seg)
         for k, x in enumerate(seg):
             if x.startswith("## ") or x.startswith("Ready to apply"):
                 cut = k
                 break
         body = "\n".join(seg[:cut]).strip()
-        sections.append({"num": l[:2], "title": title, "body": body})
+        sections.append({"num": l[:2], "title": title, "heading": heading, "body": body})
     d["sections"] = sections
     for s in sections:
         if s["title"].lower() == "faq":
