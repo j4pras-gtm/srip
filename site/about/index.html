@@ -16,18 +16,24 @@
   <nav class="main-nav " aria-label="Primary navigation"><a href="/">Home</a><a href="/deals/">Deals</a><a href="/offers/">Offers</a><a href="/categories/">Categories</a><a href="/about/" class="active">About</a><a href="/community/">Community</a><a href="https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK" target="_blank" rel="noreferrer" class="nav-contact">Join community</a></nav>
   <button class="menu-button" aria-label="Open menu" aria-expanded="false">&#8801;</button>
 </header>
-<main>
-<section class="simple-page section-shell">
-  <p class="eyebrow"><span class="eyebrow-line"></span> About</p>
-  <h1>A directory, not a<br><em>submission box.</em></h1>
-  <div class="guide-body">
-    <p>Siterip is a curated directory of <strong>deals</strong> and <strong>offers</strong>. It does not accept submissions and it is not a marketplace where anyone can list.</p>
-    <p><strong>Deals</strong> are provider-issued credits, discounts, and promotions. <strong>Offers</strong> are custom credit arrangements supplied by the site owner. Both use the same normalized JSON record, the same cards, and the same landing-page layout.</p>
-    <p>Entries carry a status: <strong>verified</strong> means the entry has been checked against the provider's official page; <strong>placeholder</strong> means it is still being reviewed and nothing on it should be treated as final.</p>
-    <p>The directory is content-agnostic and open to any reader. New entries are added by appending normalized JSON records &mdash; no component or route changes are needed.</p>
-    <p>Community: each entry's landing page is the canonical place to join the community for that entry, and community messages link back to that same page.</p>
+<main class="simple-page section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> About the directory</p>
+  <h1>A clearer way to<br><em>find value.</em></h1>
+  <div class="simple-grid">
+    <div>
+      <p class="lead-copy">This directory brings credits, discounts, promotions, and custom offers into one neutral browsing experience.</p>
+      <p>Every entry is a normalized JSON record. The same record renders as a homepage card, a catalog result, or a full landing page without changing the content model.</p>
+      <p><strong>Deals</strong> are provider-issued credits, discounts, and promotions. <strong>Offers</strong> are custom credit arrangements supplied by the site owner. The directory accepts no submissions.</p>
+      <p>Entries carry a status: <strong>verified</strong> means the entry has been checked against the provider's official page; <strong>placeholder</strong> means it is still being reviewed and nothing on it should be treated as final.</p>
+    </div>
+    <div class="principles">
+      <div><span>01</span><b>Neutral by default</b><p>Useful across audiences and categories, not framed for one kind of reader.</p></div>
+      <div><span>02</span><b>One shared structure</b><p>Deals and offers use the same schema, cards, and landing pages.</p></div>
+      <div><span>03</span><b>Community connected</b><p>Every entry landing page carries the entry-specific community link.</p></div>
+      <div><span>04</span><b>Append-only content</b><p>Adding an entry means appending a JSON record, not editing components.</p></div>
+    </div>
   </div>
-</section>
+  <div class="about-band"><span>Data note</span><p>Append new deal or offer JSON to the data layer. The homepage, catalogs, cards, and landing pages update through shared components. Nothing on this page is hardcoded per entry.</p></div>
 </main>
 <footer class="site-footer">
   <div class="footer-top">

@@ -584,18 +584,18 @@ def catalog(kind, entries, active):
     <div>
       <p class="eyebrow"><span class="eyebrow-line"></span> The {label.lower()} directory</p>
       <h1>{label} worth<br><em>opening.</em></h1>
-      <p class="collection-lede">Browse {blurb} by the category or use case you are looking for. Every entry uses the same normalized JSON structure.</p>
     </div>
-    <div class="directory-toolbar">
-      <label class="search-box"><span>&#9935;</span><input id="deal-search" type="search" placeholder="Search {label.lower()}, providers, or uses"></label>
-      <div class="filter-row"><button class="selected" data-cat="all">All {label.lower()}</button>{cats}</div>
-    </div>
-    <div class="results-meta"><span><b id="result-count">{len(entries)}</b> {label.lower()} in view</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
-    <div class="directory-grid" id="directory-grid"></div>
-    <div class="empty-state" id="empty-state" hidden>
-      <p><strong>No matches.</strong></p>
-      <p>Try a different search term or clear the category filter.</p>
-    </div>
+    <p class="collection-lede">Browse {blurb} by the category or use case you are looking for. Every entry uses the same normalized JSON structure.</p>
+  </div>
+  <div class="directory-toolbar">
+    <label class="search-box"><span>&#9935;</span><input id="deal-search" type="search" placeholder="Search {label.lower()}, providers, or uses"></label>
+    <div class="filter-row"><button class="selected" data-cat="all">All {label.lower()}</button>{cats}</div>
+  </div>
+  <div class="results-meta"><span><b id="result-count">{len(entries)}</b> {label.lower()} in view</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
+  <div class="directory-grid" id="directory-grid"></div>
+  <div class="empty-state" id="empty-state" hidden>
+    <p><strong>No matches.</strong></p>
+    <p>Try a different search term or clear the category filter.</p>
   </div>
 </section>
 </main>
@@ -611,8 +611,8 @@ def categories_page(deals, offers):
     <div>
       <p class="eyebrow"><span class="eyebrow-line"></span> Categories</p>
       <h1>Every category,<br><em>one place.</em></h1>
-      <p class="collection-lede">{len(deals)} deals and {len(offers)} offers across {ncat} categories. Pick a category to filter the directory.</p>
     </div>
+    <p class="collection-lede">{len(deals)} deals and {len(offers)} offers across {ncat} categories. Pick a category to filter the directory.</p>
   </div>
   <div class="category-page-grid category-grid">{cats}</div>
 </section>
@@ -621,35 +621,47 @@ def categories_page(deals, offers):
 
 
 def about_page(deals, offers):
-    body = f"""<main>
-<section class="simple-page section-shell">
-  <p class="eyebrow"><span class="eyebrow-line"></span> About</p>
-  <h1>A directory, not a<br><em>submission box.</em></h1>
-  <div class="guide-body">
-    <p>{BRAND} is a curated directory of <strong>deals</strong> and <strong>offers</strong>. It does not accept submissions and it is not a marketplace where anyone can list.</p>
-    <p><strong>Deals</strong> are provider-issued credits, discounts, and promotions. <strong>Offers</strong> are custom credit arrangements supplied by the site owner. Both use the same normalized JSON record, the same cards, and the same landing-page layout.</p>
-    <p>Entries carry a status: <strong>verified</strong> means the entry has been checked against the provider's official page; <strong>placeholder</strong> means it is still being reviewed and nothing on it should be treated as final.</p>
-    <p>The directory is content-agnostic and open to any reader. New entries are added by appending normalized JSON records &mdash; no component or route changes are needed.</p>
-    <p>Community: each entry's landing page is the canonical place to join the community for that entry, and community messages link back to that same page.</p>
+    body = f"""<main class="simple-page section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> About the directory</p>
+  <h1>A clearer way to<br><em>find value.</em></h1>
+  <div class="simple-grid">
+    <div>
+      <p class="lead-copy">This directory brings credits, discounts, promotions, and custom offers into one neutral browsing experience.</p>
+      <p>Every entry is a normalized JSON record. The same record renders as a homepage card, a catalog result, or a full landing page without changing the content model.</p>
+      <p><strong>Deals</strong> are provider-issued credits, discounts, and promotions. <strong>Offers</strong> are custom credit arrangements supplied by the site owner. The directory accepts no submissions.</p>
+      <p>Entries carry a status: <strong>verified</strong> means the entry has been checked against the provider's official page; <strong>placeholder</strong> means it is still being reviewed and nothing on it should be treated as final.</p>
+    </div>
+    <div class="principles">
+      <div><span>01</span><b>Neutral by default</b><p>Useful across audiences and categories, not framed for one kind of reader.</p></div>
+      <div><span>02</span><b>One shared structure</b><p>Deals and offers use the same schema, cards, and landing pages.</p></div>
+      <div><span>03</span><b>Community connected</b><p>Every entry landing page carries the entry-specific community link.</p></div>
+      <div><span>04</span><b>Append-only content</b><p>Adding an entry means appending a JSON record, not editing components.</p></div>
+    </div>
   </div>
-</section>
+  <div class="about-band"><span>Data note</span><p>Append new deal or offer JSON to the data layer. The homepage, catalogs, cards, and landing pages update through shared components. Nothing on this page is hardcoded per entry.</p></div>
 </main>"""
     return page(f"About — {BRAND}", "What this directory is and how entries are added.", body, "/about/")
 
 
 def community_page():
-    body = f"""<main>
-<section class="simple-page section-shell">
-  <p class="eyebrow"><span class="eyebrow-line"></span> Community</p>
-  <h1>One community,<br><em>every entry.</em></h1>
-  <div class="guide-body">
-    <p>The site-wide action is to join the community. General joins are here, in the header, and in the footer.</p>
-    <p>For a specific entry, the entry's own landing page is the canonical place to join. A community message for that entry links straight back to its landing page, so the loop is closed:</p>
-    <p class="detail-community__path">landing page &rarr; community &rarr; the same landing page</p>
-    <p><a class="button button-primary" href="{COMMUNITY}" target="_blank" rel="noreferrer">Join the WhatsApp community</a></p>
-    <p class="detail-community__placeholder">Placeholder: the live WhatsApp community URL has not been supplied. This link is intentionally not a real destination yet.</p>
+    body = f"""<main class="simple-page section-shell contact-page">
+  <p class="eyebrow"><span class="eyebrow-line"></span> The community loop</p>
+  <h1>Deals in the site.<br><em>Updates in WhatsApp.</em></h1>
+  <div class="contact-layout">
+    <div>
+      <p class="lead-copy">Every deal and custom offer points to the community. Every community message points back to its specific site page.</p>
+      <p>This keeps the current details close to the people who want them while leaving the directory open and easy to browse.</p>
+      <p>For a specific entry, the entry's own landing page is the canonical join point, and it shows the exact path that community messages should link back to:</p>
+      <p class="detail-community__path">/deals/&lt;slug&gt;/ &nbsp;&middot;&nbsp; /offers/&lt;slug&gt;/</p>
+      <p>General joins are available here, in the header, and in the footer.</p>
+    </div>
+    <div class="contact-success">
+      <span>&#8599;</span>
+      <h3>Join the WhatsApp community.</h3>
+      <p>The live community link is a configurable placeholder for now. Nothing is presented as a working destination until the owner supplies it.</p>
+      <a class="button button-primary" href="{COMMUNITY}" target="_blank" rel="noreferrer">Open WhatsApp <span>&#8599;</span></a>
+    </div>
   </div>
-</section>
 </main>"""
     return page(f"Community — {BRAND}",
                 "Join the community; entry landing pages carry the entry-specific link.",
