@@ -257,6 +257,14 @@ def parse_credit(md, url):
     for s in sections:
         if s["title"].lower() == "faq":
             d["faq"] = parse_faq(lines(s["body"]))
+    # closing CTA copy lives after the last numbered section
+    for i, l in enumerate(L):
+        if l.startswith("Ready to apply"):
+            for j in range(i + 1, min(i + 4, len(L))):
+                if L[j].strip():
+                    d["readyToApply"] = L[j].strip()
+                    break
+            break
     d["related"] = []
     for l in section(L, "Related credits"):
         m = re.search(r"\[([^\]]+)\]\(([^)]+)\)", l)

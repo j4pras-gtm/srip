@@ -61,6 +61,7 @@
         "a": "Yes, but TPU quota must be requested separately and is subject to availability."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Google Cloud page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in cloud →",
@@ -70,7 +71,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/google-cloud",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -135,6 +136,7 @@
         "a": "No. Hatch is only available to startups that are not currently paying DigitalOcean customers."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official DigitalOcean page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in cloud →",
@@ -144,7 +146,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/digitalocean",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -209,6 +211,7 @@
         "a": "You can still apply via the Founders tier ($1,000 credit) or ask your accelerator to apply for partner status — it's free."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Amazon Web Services page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in cloud →",
@@ -218,7 +221,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/aws",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -283,6 +286,7 @@
         "a": "Render offers more transparent pricing than Heroku and a broader product catalog (managed databases, cron jobs, private services) than Railway. The $50k startup credit makes it competitive on cost."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Render page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in cloud →",
@@ -292,7 +296,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/render",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -357,6 +361,7 @@
         "a": "Yes — many startups use Vultr credits specifically to run a parallel workload and benchmark cost savings before fully migrating."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Vultr page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in cloud →",
@@ -366,7 +371,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/vultr",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -431,6 +436,7 @@
         "a": "Yes. Agent mode, code review, and Copilot Chat are all included in Copilot Business and covered by the credit allocation."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official GitHub page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in ai →",
@@ -440,7 +446,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/github-copilot",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -505,6 +511,7 @@
         "a": "Yes — credit validity varies by cohort, typically 6–12 months from issue."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official OpenAI page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in ai →",
@@ -514,7 +521,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/openai",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -579,6 +586,7 @@
         "a": "Credits are typically valid for 12 months from the date of approval."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Vercel page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in ai →",
@@ -588,7 +596,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/vercel-ai-gateway",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   },
   {
@@ -653,6 +661,7 @@
         "a": "Yes, but additional users beyond 20 are billed at standard Enterprise rates."
       }
     ],
+    "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official GitHub page — we never charge fees or take referral cuts.",
     "related": [
       {
         "name": "See all in devtools →",
@@ -662,7 +671,7 @@
     "status": "imported_reference",
     "provenance": {
       "source": "https://www.startupcredits.dev/credits/github",
-      "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+      "crawled_at": "2026-12-13T12:44:22.449011+00:00"
     }
   }
 ]

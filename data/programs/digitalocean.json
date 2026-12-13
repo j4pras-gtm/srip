@@ -60,6 +60,7 @@
       "a": "No. Hatch is only available to startups that are not currently paying DigitalOcean customers."
     }
   ],
+  "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official DigitalOcean page — we never charge fees or take referral cuts.",
   "related": [
     {
       "name": "See all in cloud →",
@@ -69,6 +70,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/digitalocean",
-    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
   }
 }

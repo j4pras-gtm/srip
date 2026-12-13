@@ -60,6 +60,7 @@
       "a": "Yes — many startups use Vultr credits specifically to run a parallel workload and benchmark cost savings before fully migrating."
     }
   ],
+  "readyToApply": "Applications are reviewed on a rolling basis. Apply through the official Vultr page — we never charge fees or take referral cuts.",
   "related": [
     {
       "name": "See all in cloud →",
@@ -69,6 +70,6 @@
   "status": "imported_reference",
   "provenance": {
     "source": "https://www.startupcredits.dev/credits/vultr",
-    "crawled_at": "2026-12-12T20:20:39.403027+00:00"
+    "crawled_at": "2026-12-13T12:44:22.449011+00:00"
   }
 }
