@@ -36,7 +36,7 @@
     var shown = 0;
 
     function card(c) {
-      var url = 'credits/' + c.slug + '.html';
+      var url = '/credits/' + c.slug + '.html';
       var logo = c.logo
         ? '<img src="/assets/icons/' + c.logo + '.svg" alt="" loading="lazy" width="30" height="30">'
         : '';
