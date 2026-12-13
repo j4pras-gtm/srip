@@ -19,8 +19,24 @@ scripts/
 docs/
   recon-report.md       Phase 0/1 reconnaissance + blueprint
   data-loading.md       how the data is sourced and refreshed
-site/                   the static site (theme + components + content)
+site/                   the Deals & Offers static site — see site/README.md
 ```
+
+## Site
+
+`siterip.dev` — a neutral directory of **Deals** (provider credits/discounts/
+promotions) and **Offers** (owner-supplied custom credit offers), sharing one
+normalized schema, card system and landing-page layout.
+
+```bash
+cd site
+python build.py                 # regenerate every page from data/
+python -m http.server 8077      # serve
+```
+
+Routes: `/`, `/deals/`, `/offers/`, `/categories/`, `/about/`, `/community/`,
+`/deals/<slug>/`, `/offers/<slug>/`; aliases `/credits/`, `/products/`,
+`/products/<slug>/`, `/contact/`. Full architecture in `site/README.md`.
 
 ## Data loading
 

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-build.py — generate the local Siterip credits site.
+build.py — Siterip Deals & Offers directory generator.
 
-Reads:  data/imported/credit-cards.json  (card-level fields)
-        data/programs/*.json             (long-form page content)
-Writes: site/index.html, site/credits/index.html, site/credits/<slug>.html,
-        site/assets/data/credits.js, site/assets/img/logo.svg
+Reads   data/imported/credit-cards.json   (deal card fields)
+        data/programs/*.json              (deal long-form content)
+        data/offers/*.json               (offer records)
+Writes  a complete static site: home, /deals, /offers, /categories, /about,
+        /community, /deals/<slug>, /offers/<slug>, plus compatibility aliases.
+
+One normalized schema drives both content kinds; appending a JSON record needs
+no component or route change.
 
 Brand/domain: siterip.dev. No reference-site strings appear in the output.
 """
@@ -19,386 +23,161 @@ SITE = os.path.join(ROOT, "site")
 DOMAIN = "siterip.dev"
 BRAND = "Siterip"
 
-# Source-data link corrections. The imported reference data pointed OpenAI at
-# https://openai.com/forum/ which returns 404; the official program page is
-# https://openai.com/startups/ (verified 200). Recorded here, not silently
-# rewritten in the imported dataset — see site/README.md.
-LINK_FIXES = {
+# Owner-supplied WhatsApp community URL has NOT been provided. Kept as an
+# explicit placeholder — never presented as a working link.
+COMMUNITY = "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK"
+
+CATEGORIES = {
+    "cloud":    ("Cloud & infra",     "Compute, storage, deployment, and infrastructure deals.", "blue"),
+    "ai":       ("AI & data",         "Model usage, GPU time, evaluation, and data tools.",       "green"),
+    "devtools": ("Developer tools",   "Source control, CI/CD, security, and product tools.",      "orange"),
+    "growth":   ("Growth & ops",      "Analytics, activation, and go-to-market tooling.",         "growth"),
+    "bundle":   ("Bundles",           "Combined multi-provider credit bundles.",                 "cloud"),
+}
+CAT_TONE = {"cloud": "cloud", "ai": "ai", "devtools": "dark", "growth": "growth", "bundle": "cloud"}
+CAT_KEY = {"cloud": "cloud", "ai": "ai", "devtools": "devtools",
+           "dev tools": "devtools", "growth": "growth", "bundle": "bundle", "bundles": "bundle"}
+
+SECTION_IDS = ["overview", "whats-included", "eligibility", "how-to-apply", "tips", "faq"]
+
+DEAL_LINK_FIXES = {
+    # imported source pointed OpenAI at openai.com/forum/ (404); official page is /startups/
     "openai": "https://openai.com/startups/",
 }
+
+# populated by main() before normalization, so reference links can be validated
+VALID_DEAL_SLUGS = set()
+VALID_OFFER_SLUGS = set()
+
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
-def load_json(p):
+
+def load(p):
     with open(os.path.join(ROOT, p), encoding="utf-8") as f:
         return json.load(f)
 
-def load_programs():
-    d = {}
-    pdir = os.path.join(ROOT, "data", "programs")
-    for fn in sorted(os.listdir(pdir)):
-        if fn.endswith(".json"):
-            r = load_json(os.path.join("data", "programs", fn))
-            d[r["slug"]] = r
-    return d
 
-# ------------------------------------------------------------------ assets --
+def load_dir(p):
+    out = []
+    d = os.path.join(ROOT, p)
+    for fn in sorted(os.listdir(d)):
+        if fn.endswith(".json") and fn != "index.json":
+            out.append(load(os.path.join(p, fn)))
+    return out
 
-LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Siterip">
-  <rect width="64" height="64" rx="16" fill="#ff5722"/>
-  <path d="M42 22c-2.6-2.6-6.6-4-10.6-4-5.6 0-9.4 2.8-9.4 7 0 4.6 4 6.4 9.2 7.6l2.4.5c3.2.7 4.6 1.7 4.6 3.6 0 2.2-2.2 3.7-5.6 3.7-3.2 0-6.1-1.3-8-3.4"
-        fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
-</svg>
-"""
 
-def write(path, content):
-    full = os.path.join(SITE, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
-        f.write(content)
-    print("wrote", path, len(content))
+def local_path(path):
+    """Map a reference-site path onto this site's routes."""
+    p = path.split("#")[0].split("?")[0]
+    q = ""
+    if "?" in path:
+        q = "?" + path.split("?", 1)[1]
+    if p in ("", "/"):
+        return "/" + q
+    if p == "/credits":
+        return "/deals/" + q
+    if p.startswith("/credits/"):
+        slug = p[len("/credits/"):].strip("/")
+        return (f"/deals/{slug}/" if slug in VALID_DEAL_SLUGS else "/deals/") + q
+    if p == "/products":
+        return "/offers/" + q
+    if p.startswith("/products/"):
+        slug = p[len("/products/"):].strip("/")
+        return (f"/offers/{slug}/" if slug in VALID_OFFER_SLUGS else "/offers/") + q
+    if p == "/contact":
+        return "/community/"
+    if p == "/categories":
+        return "/categories/"
+    if p.startswith(("/deals/", "/offers/", "/about", "/community")):
+        return path
+    return "/"
 
-# ------------------------------------------------------------------ shells --
 
-HEAD_TOP = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://{domain}{canonical}">
-<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="container nav">
-    <a href="/credits/" class="nav__logo">Site<span>rip</span></a>
-    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">&#8801;</button>
-    <ul class="nav__links">
-      <li><a href="/credits/">Credits</a></li>
-      <li><a href="/credits/#methodology">Methodology</a></li>
-      <li><a href="/credits/#faq">FAQ</a></li>
-      <li><a class="nav__cta" href="/credits/">Browse credits</a></li>
-    </ul>
-  </div>
-</header>
-<main>
-"""
+def fix_ref_links(s):
+    """Replace reference-site links with this site's routes.
 
-FOOTER = """
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-brand">
-      <div class="footer-brand__lead">
-        <a href="/credits/" class="nav__logo">Site<span>rip</span></a>
-        <p>A curated, founder-first directory of $485k+ in credits and perks for early-stage
-        startups. We track {n} verified programs across cloud, AI, and developer tools &mdash;
-        so you can extend runway and ship faster.</p>
-      </div>
-      <div class="footer-brand__stats" aria-label="Site stats">
-        <div><strong>{n}</strong><span>Programs</span></div>
-        <div><strong>$485k+</strong><span>In credits</span></div>
-        <div><strong>3</strong><span>Categories</span></div>
-      </div>
-    </div>
-    <div class="footer-grid">
-      <div>
-        <h5>Top credits</h5>
-        <ul>{top} </ul>
-      </div>
-      <div>
-        <h5>Categories</h5>
-        <ul>
-          <li><a href="/credits/?category=cloud">Cloud &amp; Infra</a></li>
-          <li><a href="/credits/?category=ai">AI &amp; Dev Intelligence</a></li>
-          <li><a href="/credits/?category=devtools">Developer Tools</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Directory</h5>
-        <ul>
-          <li><a href="/credits/">All credits</a></li>
-          <li><a href="/credits/#methodology">How we verify</a></li>
-          <li><a href="/credits/#faq">Common questions</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> {brand} &middot; {domain}</span>
-      <span>Independent local recreation. Not affiliated with any provider.</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/data/credits.js"></script>
-<script src="/assets/js/app.js"></script>
-</body>
-</html>
-"""
+    The output must not reference the reference domain.
+    """
+    def repl(m):
+        text, url = m.group(1), m.group(2)
+        if not re.match(r"^https?://(?:www\.)?startupcredits\.dev(?:/|$)", url):
+            return m.group(0)
+        path = re.sub(r"^https?://(?:www\.)?startupcredits\.dev", "", url) or "/"
+        return f"[{text}]({local_path(path)})"
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, s or "")
 
-def footer(cards):
-    top = "".join(
-        f'\n            <li><a href="/credits/{esc(c["slug"])}.html">{esc(c["name"])}'
-        f'<span class="footer-amount">{esc(c["amount"])}</span></a></li>'
-        for c in sorted(cards, key=lambda x: float(re.sub(r"[^\d.]", "", x["amount"].split("+")[0]) or 0), reverse=True))
-    return FOOTER.format(n=len(cards), top=top, brand=BRAND, domain=DOMAIN)
 
-# ----------------------------------------------------------------- listing --
+ICON_DIR = os.path.join(SITE, "assets", "icons")
+ICONS = {fn[:-4] for fn in os.listdir(ICON_DIR) if fn.endswith(".svg")} if os.path.isdir(ICON_DIR) else set()
 
-def listing_page(cards):
-    body = """
-    <section class="home-section home-hero">
-      <div class="container">
-        <div class="home-hero__grid">
-          <p class="home-hero__eyebrow">Directory &middot; {n} verified programs</p>
-          <h1>Every startup credit, in <em>one</em> place.</h1>
-          <p class="home-hero__lede">
-            A curated directory of $485,000+ in verified credits and perks for early-stage founders &mdash;
-            cloud, AI, and developer tools. Apply directly on the official program page.
-            No fees, no referrals, no email gates.
-          </p>
-          <div class="home-hero__actions">
-            <a href="#credits-grid" class="btn btn--accent">Browse all credits</a>
-            <a href="#methodology" class="btn btn--secondary">How we verify</a>
-          </div>
-          <div class="home-hero__meta">
-            <span class="dot" aria-hidden="true"></span>
-            <span>{n} active programs &middot; $485k+ total &middot; last reviewed this week</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">All programs</p>
-          <h2>Every verified startup credit, ranked by face value</h2>
-          <p class="section-lede">
-            We track {n} active credit programs from the largest cloud, AI, and developer-tool providers.
-            Every program below is currently accepting applications, verified by our team within the last 7 days,
-            and links directly to the official application page &mdash; no middlemen, no email gates.
-          </p>
-        </header>
-        <div id="listing-active" class="listing-active" hidden></div>
-        <p id="listing-meta" class="section-eyebrow"></p>
-        <div class="listing-grid" id="credits-grid"></div>
-      </div>
-    </section>
+def resolve_icon(logo):
+    """Reduce a logo reference to a vendored icon slug ('' if unavailable)."""
+    if not logo:
+        return ""
+    if str(logo).startswith("http"):
+        parts = str(logo).rstrip("/").split("/")
+        slug = parts[-2] if parts[-1].lower() in ("ffffff", "white") else parts[-1]
+    else:
+        slug = str(logo)
+    slug = slug.strip()
+    return slug if slug in ICONS else ""
 
-    <section class="section" id="methodology">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Methodology</p>
-          <h2>How we verify every startup credit program</h2>
-        </header>
-        <div class="how-we-verify">
-          <article class="how-step">
-            <p class="how-step__num">01</p>
-            <h3>Direct provider sources</h3>
-            <p>Every credit value, eligibility rule, and validity period is read directly from the provider's official application page or partner portal &mdash; never from third-party blogs.</p>
-          </article>
-          <article class="how-step">
-            <p class="how-step__num">02</p>
-            <h3>Weekly re-checks</h3>
-            <p>We re-validate every active link, credit amount, and eligibility list weekly. Programs that pause or change tier sizes are updated within 7 days.</p>
-          </article>
-          <article class="how-step">
-            <p class="how-step__num">03</p>
-            <h3>Founder-tested</h3>
-            <p>Where possible we cross-check approval notes from real founders we've worked with, so the "ease of approval" signal on each card reflects real-world experience.</p>
-          </article>
-          <article class="how-step">
-            <p class="how-step__num">04</p>
-            <h3>No referral kickbacks</h3>
-            <p>We don't take referral cuts on any free credit program. Rankings are based purely on dollar value, validity period, and approval rate &mdash; never on commercial relationships.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="faq">
-      <div class="container">
-        <header class="section-head">
-          <p class="section-eyebrow">Frequently asked</p>
-          <h2>Common questions about startup credits</h2>
-        </header>
-        <div class="post-faq">
-          <details class="faq-item" open>
-            <summary><h3>What are startup credits?</h3></summary>
-            <p>Startup credits are free service vouchers given by cloud, AI, and developer-tool providers to early-stage companies. They typically range from $1,000 to $200,000 in face value, are valid for 1&ndash;2 years, and cover services like AWS EC2, Google Cloud Run, OpenAI API calls, GitHub Enterprise seats, and more.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>Are these credits really free?</h3></summary>
-            <p>Yes &mdash; every program in this directory is 100% free for eligible startups. There are no application fees, no email gates on our side, and no kickbacks taken from providers. You apply directly on the provider's official page.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>Can I stack multiple credit programs?</h3></summary>
-            <p>Yes. Most credits are independent of each other &mdash; for example, you can hold AWS Activate, Google for Startups Cloud, GitHub Copilot, and OpenAI credits simultaneously. Sequencing guidance lives in our stacking overview.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>What's the typical eligibility?</h3></summary>
-            <p>Most programs require: a registered legal entity, less than $5M raised (or pre-seed/seed stage), founded within the last 5&ndash;10 years, and a working product or website. AWS Activate Founders has the loosest requirements; Google for Startups AI-First has the strictest.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>How long does approval take?</h3></summary>
-            <p>Self-served programs (AWS Activate Founders, Vultr) approve within 24&ndash;72 hours. Reviewed programs (Google for Startups, GitHub for Startups) take 1&ndash;4 weeks. We list typical timelines on each program's detail page.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>What if I'm not approved?</h3></summary>
-            <p>If you're declined, the most common reasons are: missing legal entity, no working product/website, or already over the funding cap. You can usually re-apply 90 days later after addressing the issue. Try a smaller-tier program first to build a track record.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-""".format(n=len(cards))
-    return (HEAD_TOP.format(title=f"{BRAND} — Every startup credit, in one place",
-                            desc=f"{len(cards)} verified startup credit programs, ranked by face value. Free to apply, no fees, no email gates.",
-                            domain=DOMAIN, canonical="/credits/")
-            + body + footer(cards))
+def logo_inner(e, size):
+    slug = e.get("logo") or ""
+    if slug:
+        return f'<img src="/assets/icons/{esc(slug)}.svg" alt="" width="{size}" height="{size}">'
+    return (f'<span class="logo-mono" style="font-size:{max(14, int(size * 0.45))}px">'
+            f'{esc((e.get("name") or "?")[0])}</span>')
 
-# ----------------------------------------------------------------- detail ---
 
-SECTION_IDS = ["overview", "whats-included", "eligibility", "how-to-apply", "tips", "faq"]
+def scrub_brand(s):
+    """Remove the reference brand from structured fields (provider, tags, name-ish)."""
+    return re.sub(r"Startup\s*Credits?", "Siterip", s or "")
 
-def detail_page(card, prog, cards):
-    slug = card["slug"]
-    brand = esc(card["brand"])
-    related = [c for c in cards if c["category"] == card["category"] and c["slug"] != slug][:3]
-    rel_html = "".join(
-        f'<a class="related-card" href="/credits/{esc(c["slug"])}.html">'
-        f'<h3>{esc(c["name"])}</h3><p>{esc(c["amount"])} &middot; {esc(c["expires"])}</p></a>'
-        for c in related)
 
-    blocks = []
-    toc = []
-    for n, s in enumerate(prog["sections"]):
-        sid = SECTION_IDS[n] if n < len(SECTION_IDS) else f"section-{n+1}"
-        title = esc(s["heading"] or s["title"])
-        toc.append(f'<li><a href="#{sid}"><span>{esc(s["num"])}</span>{esc(s["title"])}</a></li>')
-        if s["title"].strip().lower() == "faq":
-            inner = '<div class="detail-faq">' + "".join(
-                f'<details class="faq-item"{(" open" if i == 0 else "")}>'
-                f'<summary>{esc(q["q"])}</summary><p>{esc(q["a"])}</p></details>'
-                for i, q in enumerate(prog["faq"])) + "</div>"
-        else:
-            cls = " detail-section--checks" if n == 1 else ""
-            inner = md_block(s["body"])
-        blocks.append(
-            f'<section id="{sid}" class="detail-section{cls}">\n'
-            f'  <span class="detail-section__eyebrow">{esc(s["num"])} — {esc(s["title"])}</span>\n'
-            f'  <h2 class="detail-section__title">{title}</h2>\n'
-            f'  {inner}\n'
-            f'</section>')
-    sections = "\n\n          ".join(blocks)
-    toc_html = "\n".join(toc)
-    cat = esc(card["category"].capitalize())
-    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in card.get("tags", []))
+NEUTRAL_PHRASES = [
+    ("for early-stage founders", "for early-stage teams"),
+    ("for early-stage Founders", "for early-stage teams"),
+    ("early-stage founders", "early-stage teams"),
+    ("early-stage Founders", "early-stage teams"),
+    ("founders who", "teams who"),
+    ("Founders who", "Teams who"),
+    ("founder community", "team community"),
+    ("Founder community", "Team community"),
+    ("founder-first", "team-first"),
+    ("for founders", "for teams"),
+    ("for Founders", "for Teams"),
+    ("For founders", "For teams"),
+    ("eligible founders", "eligible teams"),
+    ("Eligible founders", "Eligible teams"),
+    ("founders receive", "teams receive"),
+    ("Founder mentorship", "Mentorship"),
+    ("founder mentorship", "mentorship"),
+]
 
-    body = f"""
-    <div class="detail-page__banner" style="--dc:{brand}"></div>
-    <section class="detail-page__hero">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/credits/">Home</a> <span>/</span>
-          <a href="/credits/">Credits</a> <span>/</span>
-          <a href="/credits/?category={esc(card["category"])}">{cat}</a> <span>/</span>
-          <span>{esc(card["name"])}</span>
-        </nav>
-        <div class="detail-page__lockup">
-          <div class="detail-page__logo" style="--dc:{brand}">
-            <img src="/assets/icons/{esc(card["logo"])}.svg" alt="" width="44" height="44">
-          </div>
-          <div></div>
-          <div class="detail-page__amount">
-            <span class="detail-page__amount-num">{esc(card["amount"])}</span>
-            <span class="detail-page__amount-lbl">In credits</span>
-          </div>
-        </div>
-        <div class="detail-page__title-row">
-          <p class="detail-page__provider">{esc(card["provider"])}</p>
-          <h1 class="detail-page__title">{esc(card["name"])}</h1>
-          <p class="detail-page__summary">{esc(prog["description"])}</p>
-          <div class="detail-page__tags">{tags}</div>
-          <div class="detail-page__cta">
-            <a class="btn btn--accent" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
-            <a class="btn btn--secondary" href="/credits/">All credits</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="detail-facts">
-      <div class="container">
-        <ul class="detail-facts__list">
-          <li><span class="detail-facts__lbl">Amount</span><span class="detail-facts__val">{esc(card["amount"])}</span></li>
-          <li><span class="detail-facts__lbl">Validity</span><span class="detail-facts__val">{esc(prog["validity"])}</span></li>
-          <li><span class="detail-facts__lbl">Stage</span><span class="detail-facts__val">{esc(prog["stage"])}</span></li>
-          <li><span class="detail-facts__lbl">Region</span><span class="detail-facts__val">{esc(prog["region"])}</span></li>
-          <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">{cat}</span></li>
-        </ul>
-      </div>
-    </section>
+def neutralize(s):
+    """Audience-neutral prose and brand scrub.
 
-    <div class="container">
-      <div class="detail-body">
-        <article class="detail-main">
-          {sections}
-        </article>
-        <aside class="detail-aside">
-          <div class="detail-apply" style="--dc:{brand}">
-            <div class="detail-apply__head">
-              <div class="detail-apply__logo">
-                <img src="/assets/icons/{esc(card["logo"])}.svg" alt="" width="22" height="22">
-              </div>
-              <div>
-                <p class="detail-apply__provider">{esc(card["provider"])}</p>
-                <p class="detail-apply__amount">{esc(card["amount"])}</p>
-              </div>
-            </div>
-            <a class="btn btn--accent detail-apply__btn" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])}</a>
-            <a class="btn btn--secondary detail-apply__btn" href="{esc(card["link"])}" target="_blank" rel="noopener">Visit official page</a>
-            <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
-          </div>
-          <nav class="detail-toc" aria-label="On this page">
-            <p class="detail-toc__title">On this page</p>
-            <ul>
-              {toc_html}
-            </ul>
-          </nav>
-        </aside>
-      </div>
+    Phrase-level only: provider programme names such as "AWS Activate Founders"
+    are proper nouns and are left intact. Applied at build time so the raw
+    imported JSON keeps the original wording.
+    """
+    s = re.sub(r"Startup\s*Credits?", "Siterip", s or "")
+    for a, b in NEUTRAL_PHRASES:
+        s = s.replace(a, b)
+    return s
 
-      <div class="detail-cta">
-        <div>
-          <p class="detail-cta__title">Ready to apply for {esc(card["name"])}?</p>
-          <p class="detail-cta__copy">{esc(prog.get("readyToApply", ""))}</p>
-        </div>
-        <a class="btn btn--accent" href="{esc(card["link"])}" target="_blank" rel="noopener">Apply on {esc(card["provider"])} &rarr;</a>
-      </div>
 
-      <section class="detail-related">
-        <div class="section-head">
-          <div>
-            <h2>Related credits</h2>
-            <p class="section-lede">More offers in {esc(card["category"])}.</p>
-          </div>
-          <a href="/credits/?category={esc(card["category"])}">See all in {esc(card["category"])} &rarr;</a>
-        </div>
-        <div class="related-grid">{rel_html}</div>
-      </section>
-    </div>
-"""
-    return (HEAD_TOP.format(title=f"{card['name']} — {BRAND}",
-                            desc=card["summary"],
-                            domain=DOMAIN, canonical=f"/credits/{slug}.html")
-            + body + footer(cards))
+def md_text(s):
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s or "")
+    s = s.replace("**", "").replace("*", "")
+    return re.sub(r"\s+", " ", s).strip()
+
 
 def md_inline(s):
     s = esc(s)
@@ -407,9 +186,8 @@ def md_inline(s):
     s = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<em>\1</em>', s)
     return s
 
+
 def md_block(text):
-    """Section bodies are markdown-ish: paragraphs, bulleted/numbered lists,
-    **bold**, *italic*, [links](url)."""
     out, para, ul, ol = [], [], [], []
 
     def flush_para():
@@ -443,43 +221,621 @@ def md_block(text):
             flush_lists()
             para.append(st)
         else:
-            flush_para(); flush_lists()
-    flush_para(); flush_lists()
+            flush_para()
+            flush_lists()
+    flush_para()
+    flush_lists()
     return "\n".join(out)
 
-# ------------------------------------------------------------------- main ---
+
+# ------------------------------------------------------------------ data -----
+
+def normalize_deals(cards, progs):
+    out = []
+    for c in cards:
+        slug = c["page"].split("/")[-1]
+        p = progs.get(slug, {})
+        secs = {s["title"].strip().lower(): s for s in p.get("sections", [])}
+        eligibility = md_text(secs.get("eligibility", {}).get("body", ""))
+        out.append({
+            "kind": "deal",
+            "slug": slug,
+            "provider": scrub_brand(c["provider"]),
+            "name": c["name"],
+            "value": c["amount"],
+            "valueLabel": "in credits",
+            "category": CATEGORIES.get(CAT_KEY.get(str(c["category"]).strip().lower(), "cloud"),
+                                       (c["category"], "", "cloud"))[0],
+            "categoryKey": CAT_KEY.get(str(c["category"]).strip().lower(), "cloud"),
+            "duration": c.get("expires", ""),
+            "description": c["summary"],
+            "eligibility": eligibility,
+            "tags": [scrub_brand(t) for t in c.get("tags", [])],
+            "featured": False,
+            "tone": CAT_TONE.get(c["category"], "dark"),
+            "verified": True,
+            "status": "verified",
+            "sourceUrl": DEAL_LINK_FIXES.get(slug, c["link"]),
+            "communityCta": "Join the WhatsApp community",
+            "communityLink": COMMUNITY,
+            "logo": resolve_icon(c["logo"]),
+            "brand": c["brand"],
+            "handle": c.get("handle", ""),
+            "sections": p.get("sections", []),
+            "faq": p.get("faq", []),
+            "path": f"/deals/{slug}/",
+        })
+    for d in out:
+        d["description"] = neutralize(d["description"])
+        d["eligibility"] = neutralize(d["eligibility"])
+        for s in d["sections"]:
+            s["heading"] = neutralize(s["heading"])
+            s["body"] = neutralize(fix_ref_links(s["body"]))
+        for q in d["faq"]:
+            q["q"] = neutralize(q["q"])
+            q["a"] = neutralize(fix_ref_links(q["a"]))
+        d["eligibilityShort"] = d["eligibility"][:220] or "See the provider's official program page for current eligibility."
+    return out
+
+
+def normalize_offers(offers):
+    out = []
+    for o in offers:
+        cat = CAT_KEY.get(str(o.get("category", "cloud")).strip().lower(), "cloud")
+        catname = CATEGORIES.get(cat, (cat.title(), "", "cloud"))[0]
+        sections = [
+            {"num": "01", "title": "Overview", "heading": f"What {o['name']} includes",
+             "body": o.get("summary", "")},
+            {"num": "02", "title": "What you get", "heading": "What you get",
+             "body": "\n".join("- " + b for b in o.get("bullets", []))},
+            {"num": "03", "title": "What's included", "heading": "What's included with this offer",
+             "body": "\n".join("- " + b for b in o.get("includes", []))},
+            {"num": "04", "title": "Requirements", "heading": "Who this offer fits",
+             "body": "\n".join("- " + b for b in o.get("requirements", []))},
+            {"num": "05", "title": "How it works", "heading": "How it works",
+             "body": "\n".join(f"{i+1}. {s}" for i, s in enumerate(o.get("howItWorks", [])))},
+        ]
+        eligibility = " ".join(o.get("requirements", []))
+        out.append({
+            "kind": "offer",
+            "slug": o["slug"],
+            "provider": scrub_brand(o.get("provider", "")),
+            "name": o["name"],
+            "value": o.get("faceValue", "Custom"),
+            "valueLabel": "face value",
+            "category": catname,
+            "categoryKey": cat,
+            "duration": o.get("validity", ""),
+            "description": o.get("summary", ""),
+            "eligibility": eligibility,
+            "tags": [scrub_brand(t) for t in [catname, o.get("deliveryDays", ""), o.get("accountType", "")] if t][:3],
+            "featured": False,
+            "tone": CAT_TONE.get(cat, "dark"),
+            "verified": False,
+            "status": "placeholder",
+            "sourceUrl": o.get("url", ""),
+            "communityCta": "Join the WhatsApp community",
+            "communityLink": COMMUNITY,
+            "logo": resolve_icon(o.get("logo", "")),
+            "brand": "#131313",
+            "handle": "",
+            "sections": sections,
+            "faq": o.get("faq", []),
+            "path": f"/offers/{o['slug']}/",
+            "priceUSD": o.get("priceUSD"),
+            "stock": o.get("stock"),
+            "deliveryDays": o.get("deliveryDays", ""),
+            "sku": o.get("sku", ""),
+        })
+    for e in out:
+        e["description"] = neutralize(e["description"])
+        e["eligibility"] = neutralize(e["eligibility"])
+        e["sourceUrl"] = ""   # provenance lives in data/offers/<slug>.json, not in the site output
+        for s in e["sections"]:
+            s["heading"] = neutralize(s["heading"])
+            s["body"] = neutralize(fix_ref_links(s["body"]))
+        for q in e["faq"]:
+            q["q"] = neutralize(q["q"])
+            q["a"] = neutralize(fix_ref_links(q["a"]))
+        e["eligibilityShort"] = e["eligibility"][:220] or "See the entry details for current availability and fit."
+    return out
+
+
+def mark_featured(entries, n=3):
+    for e in entries:
+        e["featured"] = False
+
+    def val(e):
+        m = re.sub(r"[^\d.]", "", str(e["value"]).split("+")[0])
+        try:
+            return float(m)
+        except ValueError:
+            return 0.0
+    for e in sorted(entries, key=val, reverse=True)[:n]:
+        e["featured"] = True
+
+
+# --------------------------------------------------------------- chrome ------
+
+def header(active):
+    def link(href, label):
+        cls = ' class="active"' if href == active else ""
+        return f'<a href="{href}"{cls}>{label}</a>'
+    nav = "".join([
+        link("/", "Home"),
+        link("/deals/", "Deals"),
+        link("/offers/", "Offers"),
+        link("/categories/", "Categories"),
+        link("/about/", "About"),
+        link("/community/", "Community"),
+    ])
+    return f"""<header class="site-header">
+  <a class="logo" href="/" aria-label="{BRAND} home"><span class="logo-word">Site<span>rip</span></span></a>
+  <nav class="main-nav " aria-label="Primary navigation">{nav}<a href="{COMMUNITY}" target="_blank" rel="noreferrer" class="nav-contact">Join community</a></nav>
+  <button class="menu-button" aria-label="Open menu" aria-expanded="false">&#8801;</button>
+</header>"""
+
+
+def footer():
+    return f"""<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="/" aria-label="{BRAND} home"><span class="logo-word">Site<span>rip</span></span></a>
+      <p>A calmer way to find the deals and offers that make building a little lighter.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <span class="footer-label">Browse</span>
+        <a href="/deals/">All deals</a>
+        <a href="/offers/">Offers</a>
+        <a href="/categories/">Categories</a>
+      </div>
+      <div>
+        <span class="footer-label">Community</span>
+        <a href="/about/">About</a>
+        <a href="/community/">Join community</a>
+        <a href="{COMMUNITY}" target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span data-year>2026</span> {BRAND} &middot; {DOMAIN}</span>
+    <span>Built for people who keep moving <span class="footer-dot">&#9679;</span></span>
+    <span><a href="/about/">Privacy</a> <a href="/about/">Terms</a></span>
+  </div>
+</footer>"""
+
+
+def page(title, desc, body, active, extra_css=""):
+    css = '<link rel="stylesheet" href="/assets/css/site.css">'
+    if extra_css:
+        css += f'\n<link rel="stylesheet" href="/assets/css/{extra_css}">'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="https://{DOMAIN}{active}">
+<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+{css}
+<link rel="stylesheet" href="/assets/css/chrome.css">
+</head>
+<body>
+{header(active)}
+{body}
+{footer()}
+<script src="/assets/js/site.js"></script>
+</body>
+</html>
+"""
+
+
+def redirect(target):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={target}">
+<title>{BRAND}</title></head>
+<body><p>Redirecting to <a href="{target}">{esc(target)}</a></p></body></html>"""
+
+
+def write(path, content):
+    full = os.path.join(SITE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+# ------------------------------------------------------------- components ----
+
+def provider_strip(deals):
+    imgs = "".join(
+        f'<img src="/assets/icons/{esc(d["logo"])}.svg" alt="{esc(d["provider"])}" loading="lazy">'
+        for d in deals)
+    return f"""<section class="provider-strip">
+  <div class="section-shell provider-inner">
+    <p>Deals and offers from leading providers</p>
+    <div class="provider-list">{imgs}</div>
+  </div>
+</section>"""
+
+
+def offer_card(e):
+    status = ('<span><i>&#10003;</i> Verified</span>' if e["verified"]
+              else '<span><i>&#9679;</i> Placeholder</span>')
+    return f"""<article class="offer-card " tabindex="0" data-slug="{esc(e['slug'])}" onclick="location.href='{e['path']}'">
+  <div class="offer-card-cover {esc(e['tone'])}"><span class="offer-logo">{esc(e['name'][0])}</span><span class="card-arrow">&#8599;</span></div>
+  <div class="offer-card-top"><span class="provider-chip">{esc(e['provider'])}</span>{'<span class="featured-chip">Featured</span>' if e['featured'] else ''}</div>
+  <div class="offer-card-main"><div><h3>{esc(e['name'])}</h3><p>{esc(e['description'])}</p></div><span class="card-arrow">&#8599;</span></div>
+  <div class="offer-card-meta"><span><b>{esc(e['value'])}</b> {esc(e['valueLabel'])}</span><span>{esc(e['category'])}</span><span>{esc(e['duration'])}</span></div>
+  <div class="offer-card-footer">{status}<a class="view-label" href="{e['path']}">View {e['kind']} &#8599;</a></div>
+</article>"""
+
+
+def category_cards(deals, offers):
+    counts = {}
+    for e in deals + offers:
+        counts[e["categoryKey"]] = counts.get(e["categoryKey"], 0) + 1
+    cards = []
+    for key, (name, blurb, color) in CATEGORIES.items():
+        if key not in counts:
+            continue
+        n = counts[key]
+        cards.append(f"""<a class="category-card {color}" href="/deals/?category={key}">
+  <span class="category-arrow">&#8599;</span>
+  <h3>{esc(name)}</h3><p>{esc(blurb)}</p>
+  <span class="category-count">{n} {('deal' if n == 1 else 'deals')}<span>&#8599;</span></span>
+</a>""")
+    return "".join(cards), len(counts)
+
+
+FAQ_HOME = [
+    ("What is a deal?",
+     "A deal can be a credit, discount, promotion, or other time-bound value from a provider. Each entry shows what it is, who it may fit, and what to do next."),
+    ("What is an offer?",
+     "An offer is a custom credit arrangement supplied directly by the site owner, rather than issued by the provider. Offers use the same structure and pages as deals."),
+    ("How do I get the latest details?",
+     "Each entry links to a unique landing page, and that page is where the community option for that entry appears. Community messages link back to the same landing page."),
+    ("Are deals verified?",
+     "Entries carry a status. Verified entries have been checked against the provider's official page; placeholder entries are still being reviewed and are marked as such."),
+    ("Can I use more than one deal?",
+     "Usually yes. Most provider programs are independent, but each provider sets its own terms. Check the eligibility notes on the entry you are considering."),
+    ("Do I need an account to browse?",
+     "No. Browsing the directory is open. The community is optional and is presented on each entry's landing page."),
+]
+
+
+def faq_block(items, start_open=True):
+    out = []
+    for i, (q, a) in enumerate(items):
+        open_ = (i == 0 and start_open)
+        out.append(
+            f'<div class="faq-item{" open" if open_ else ""}">'
+            f'<button aria-expanded="{"true" if open_ else "false"}"><span>{esc(q)}</span>'
+            f'<i>{"&minus;" if open_ else "+"}</i></button><p>{esc(a)}</p></div>')
+    return "".join(out)
+
+
+# ------------------------------------------------------------------ pages ----
+
+def home(deals, offers):
+    cats, ncat = category_cards(deals, offers)
+    feat = [d for d in deals if d["featured"]]
+    body = f"""<main>
+<section class="hero section-shell">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Curated directory <span class="eyebrow-line"></span></p>
+    <h1>Every useful deal, in<br><em>one</em> clean directory.</h1>
+    <p class="hero-lede">A neutral index of credits, discounts, and promotions across cloud, AI, software, and everyday services &mdash; organized, current, and easy to browse.</p>
+    <div class="hero-actions"><a class="button button-primary" href="/deals/">Browse all deals</a><a class="button button-secondary" href="/offers/">Explore offers</a></div>
+    <p class="hero-status"><span class="status-square"></span> {len(deals)} deals &middot; {len(offers)} offers &middot; updated regularly</p>
+  </div>
+</section>
+{provider_strip(deals)}
+<section class="featured section-shell">
+  <div class="section-kicker "><span class="section-name">Featured deals</span></div>
+  <div class="section-heading-row">
+    <div><h2>Hand-picked deals with<br><em>useful value.</em></h2></div>
+    <div class="heading-aside"><p>A curated selection of credits, discounts, and promotions worth opening first.</p><a class="arrow-link " href="/deals/">See all deals <span>&rarr;</span></a></div>
+  </div>
+  <div class="featured-grid">{''.join(offer_card(d) for d in feat)}</div>
+</section>
+<section class="categories-section">
+  <div class="section-shell">
+    <div class="section-kicker "><span class="section-name">Categories</span></div>
+    <div class="section-heading-row">
+      <div><h2>Find deals across<br>the entire <em>stack.</em></h2></div>
+      <div class="heading-aside"><p>Browse by type, use case, or the kind of value you are looking for.</p><a class="arrow-link " href="/categories/">All categories <span>&rarr;</span></a></div>
+    </div>
+    <div class="category-grid">{cats}</div>
+  </div>
+</section>
+<section class="metrics-section">
+  <div class="section-shell metrics-grid">
+    <div class="metric"><strong>{len(deals):02d}</strong><span>deals</span></div>
+    <div class="metric"><strong>{len(offers):02d}</strong><span>offers</span></div>
+    <div class="metric"><strong>{ncat:02d}</strong><span>categories</span></div>
+    <div class="metric"><strong>01</strong><span>community loop</span></div>
+  </div>
+</section>
+<section class="faq-section section-shell">
+  <div class="section-kicker "><span class="section-name">Questions</span></div>
+  <div class="faq-layout">
+    <div><h2>Before you<br><em>join.</em></h2><p>Keep the useful questions close. Join when you are ready for current deal details and custom offers.</p></div>
+    <div class="faq-list">{faq_block(FAQ_HOME)}</div>
+  </div>
+</section>
+</main>"""
+    return page(f"{BRAND} — Deals, offers and credits in one directory",
+                "A neutral directory of deals (credits, discounts, promotions) and owner-supplied offers.",
+                body, "/")
+
+
+def catalog(kind, entries, active):
+    label = "Deals" if kind == "deal" else "Offers"
+    blurb = ("credits, discounts, and promotions" if kind == "deal" else "custom offers")
+    cats = "".join(
+        f'<button data-cat="{k}">{esc(v[0])}</button>'
+        for k, v in CATEGORIES.items() if any(e["categoryKey"] == k for e in entries))
+    body = f"""<main>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> The {label.lower()} directory</p>
+      <h1>{label} worth<br><em>opening.</em></h1>
+      <p class="collection-lede">Browse {blurb} by the category or use case you are looking for. Every entry uses the same normalized JSON structure.</p>
+    </div>
+    <div class="directory-toolbar">
+      <label class="search-box"><span>&#9935;</span><input id="deal-search" type="search" placeholder="Search {label.lower()}, providers, or uses"></label>
+      <div class="filter-row"><button class="selected" data-cat="all">All {label.lower()}</button>{cats}</div>
+    </div>
+    <div class="results-meta"><span><b id="result-count">{len(entries)}</b> {label.lower()} in view</span><span>Normalized JSON <i class="tiny-dot"></i></span></div>
+    <div class="directory-grid" id="directory-grid"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p><strong>No matches.</strong></p>
+      <p>Try a different search term or clear the category filter.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>window.DIRECTORY_KIND = "{kind}"; window.DIRECTORY_DATA = {json.dumps(entries, ensure_ascii=False)};</script>"""
+    return page(f"{label} — {BRAND}", f"{label} worth opening: {blurb}.", body, active)
+
+
+def categories_page(deals, offers):
+    cats, ncat = category_cards(deals, offers)
+    body = f"""<main>
+<section class="collection-page section-shell">
+  <div class="collection-hero">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> Categories</p>
+      <h1>Every category,<br><em>one place.</em></h1>
+      <p class="collection-lede">{len(deals)} deals and {len(offers)} offers across {ncat} categories. Pick a category to filter the directory.</p>
+    </div>
+  </div>
+  <div class="category-page-grid category-grid">{cats}</div>
+</section>
+</main>"""
+    return page(f"Categories — {BRAND}", "Browse deals and offers by category.", body, "/categories/")
+
+
+def about_page(deals, offers):
+    body = f"""<main>
+<section class="simple-page section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> About</p>
+  <h1>A directory, not a<br><em>submission box.</em></h1>
+  <div class="guide-body">
+    <p>{BRAND} is a curated directory of <strong>deals</strong> and <strong>offers</strong>. It does not accept submissions and it is not a marketplace where anyone can list.</p>
+    <p><strong>Deals</strong> are provider-issued credits, discounts, and promotions. <strong>Offers</strong> are custom credit arrangements supplied by the site owner. Both use the same normalized JSON record, the same cards, and the same landing-page layout.</p>
+    <p>Entries carry a status: <strong>verified</strong> means the entry has been checked against the provider's official page; <strong>placeholder</strong> means it is still being reviewed and nothing on it should be treated as final.</p>
+    <p>The directory is content-agnostic and open to any reader. New entries are added by appending normalized JSON records &mdash; no component or route changes are needed.</p>
+    <p>Community: each entry's landing page is the canonical place to join the community for that entry, and community messages link back to that same page.</p>
+  </div>
+</section>
+</main>"""
+    return page(f"About — {BRAND}", "What this directory is and how entries are added.", body, "/about/")
+
+
+def community_page():
+    body = f"""<main>
+<section class="simple-page section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> Community</p>
+  <h1>One community,<br><em>every entry.</em></h1>
+  <div class="guide-body">
+    <p>The site-wide action is to join the community. General joins are here, in the header, and in the footer.</p>
+    <p>For a specific entry, the entry's own landing page is the canonical place to join. A community message for that entry links straight back to its landing page, so the loop is closed:</p>
+    <p class="detail-community__path">landing page &rarr; community &rarr; the same landing page</p>
+    <p><a class="button button-primary" href="{COMMUNITY}" target="_blank" rel="noreferrer">Join the WhatsApp community</a></p>
+    <p class="detail-community__placeholder">Placeholder: the live WhatsApp community URL has not been supplied. This link is intentionally not a real destination yet.</p>
+  </div>
+</section>
+</main>"""
+    return page(f"Community — {BRAND}",
+                "Join the community; entry landing pages carry the entry-specific link.",
+                body, "/community/")
+
+
+def detail_page(e, related):
+    brand = esc(e["brand"])
+    secs = list(e["sections"])
+    if e["faq"] and not any(s["title"].strip().lower() == "faq" for s in secs):
+        secs.append({"num": f"{len(secs) + 1:02d}", "title": "FAQ",
+                     "heading": "Common questions", "body": ""})
+    blocks, toc = [], []
+    for n, s in enumerate(secs):
+        sid = SECTION_IDS[n] if n < len(SECTION_IDS) else f"section-{n+1}"
+        is_faq = s["title"].strip().lower() == "faq"
+        title = "Common questions" if is_faq else esc(s.get("heading") or s["title"])
+        toc.append(f'<li><a href="#{sid}"><span>{esc(s["num"])}</span>{esc(s["title"])}</a></li>')
+        if is_faq:
+            inner = '<div class="detail-faq">' + "".join(
+                f'<details class="detail-faq-item"{(" open" if i == 0 else "")}>'
+                f'<summary>{esc(q["q"])}</summary><p>{esc(q["a"])}</p></details>'
+                for i, q in enumerate(e["faq"])) + "</div>"
+        else:
+            cls = " detail-section--checks" if n == 1 else ""
+            inner = md_block(s["body"])
+        blocks.append(
+            f'<section id="{sid}" class="detail-section{cls}">\n'
+            f'  <span class="detail-section__eyebrow">{esc(s["num"])} &mdash; {esc(s["title"])}</span>\n'
+            f'  <h2 class="detail-section__title">{title}</h2>\n  {inner}\n</section>')
+    sections = "\n\n".join(blocks)
+    toc_html = "\n".join(toc)
+    rel_html = "".join(
+        f'<a class="related-card" href="{r["path"]}"><h3>{esc(r["name"])}</h3>'
+        f'<p>{esc(r["value"])} &middot; {esc(r["duration"])}</p></a>' for r in related)
+    status_tag = ('<span class="entry-tag entry-tag--verified">Verified</span>' if e["verified"]
+                  else '<span class="entry-tag entry-tag--placeholder">Placeholder</span>')
+    kind_tag = f'<span class="entry-tag entry-tag--kind">{esc(e["kind"].capitalize())}</span>'
+    tags = "".join(f'<span class="entry-tag">{esc(t)}</span>' for t in e["tags"])
+    if e["kind"] == "deal" and e["sourceUrl"]:
+        cta_primary = (f'<a class="button button-primary" href="{esc(e["sourceUrl"])}" '
+                       f'target="_blank" rel="noopener">Apply on {esc(e["provider"])} &rarr;</a>')
+    else:
+        cta_primary = (f'<a class="button button-primary" href="{COMMUNITY}" target="_blank" '
+                       f'rel="noreferrer">{esc(e["communityCta"])}</a>')
+    back = "/deals/" if e["kind"] == "deal" else "/offers/"
+    backlabel = "All deals" if e["kind"] == "deal" else "All offers"
+
+    body = f"""<main>
+<div class="detail-page__banner" style="--dc:{brand}"></div>
+<section class="detail-page__hero">
+  <div class="container">
+    <nav class="entry-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span>
+      <a href="{back}">{backlabel}</a> <span>/</span>
+      <span>{esc(e["name"])}</span>
+    </nav>
+    <div class="detail-page__lockup">
+      <div class="detail-page__logo" style="--dc:{brand}">
+        {logo_inner(e, 44)}
+      </div>
+      <div></div>
+      <div class="detail-page__amount">
+        <span class="detail-page__amount-num">{esc(e["value"])}</span>
+        <span class="detail-page__amount-lbl">{esc(e["valueLabel"])}</span>
+      </div>
+    </div>
+    <div class="detail-page__title-row">
+      <p class="detail-page__provider">{esc(e["provider"])}</p>
+      <h1 class="detail-page__title">{esc(e["name"])}</h1>
+      <p class="detail-page__summary">{esc(e["description"])}</p>
+      <div class="detail-page__badges">{kind_tag}{status_tag}</div>
+      <div class="detail-page__tags">{tags}</div>
+      <div class="detail-page__cta">
+        {cta_primary}
+        <a class="button button-secondary" href="{back}">{backlabel}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-facts">
+  <div class="container">
+    <ul class="detail-facts__list">
+      <li><span class="detail-facts__lbl">Value</span><span class="detail-facts__val">{esc(e["value"])}</span></li>
+      <li><span class="detail-facts__lbl">Category</span><span class="detail-facts__val">{esc(e["category"])}</span></li>
+      <li><span class="detail-facts__lbl">Duration</span><span class="detail-facts__val">{esc(e["duration"])}</span></li>
+      <li><span class="detail-facts__lbl">Status</span><span class="detail-facts__val">{'Verified' if e['verified'] else 'Placeholder'}</span></li>
+      <li><span class="detail-facts__lbl">Type</span><span class="detail-facts__val">{esc(e["kind"].capitalize())}</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <div class="detail-body">
+    <article class="detail-main">
+          {sections}
+    </article>
+    <aside class="detail-aside">
+      <div class="detail-apply" style="--dc:{brand}">
+        <div class="detail-apply__head">
+          <div class="detail-apply__logo">{logo_inner(e, 22)}</div>
+          <div>
+            <p class="detail-apply__provider">{esc(e["provider"])}</p>
+            <p class="detail-apply__amount">{esc(e["value"])}</p>
+          </div>
+        </div>
+        {cta_primary}
+        <p class="detail-apply__note">Apply directly. No fees, no referrals.</p>
+      </div>
+      <div class="detail-community">
+        <p class="detail-community__title">{esc(e["communityCta"])}</p>
+        <p class="detail-community__copy">This is the entry-specific community link for {esc(e["name"])}. Community messages for this entry point back to the page you are on now.</p>
+        <p class="detail-community__path">{esc(e["path"])}</p>
+        <a class="button button-primary detail-apply__btn" href="{COMMUNITY}" target="_blank" rel="noreferrer">{esc(e["communityCta"])}</a>
+        <p class="detail-community__placeholder">Placeholder &mdash; live community URL not supplied.</p>
+      </div>
+      <nav class="detail-toc" aria-label="On this page">
+        <p class="detail-toc__title">On this page</p>
+        <ul>{toc_html}</ul>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="detail-cta">
+    <div>
+      <p class="detail-cta__title">Ready to open {esc(e["name"])}?</p>
+      <p class="detail-cta__copy">{esc(e["eligibilityShort"])}</p>
+    </div>
+    {cta_primary}
+  </div>
+
+  <section class="detail-related">
+    <div class="section-heading-row">
+      <div><h2>Related {esc(e['kind'])}s</h2></div>
+      <div class="heading-aside"><p>More {esc(e['kind'])}s in {esc(e['category'])}.</p><a class="arrow-link " href="{back}?category={esc(e['categoryKey'])}">See all <span>&rarr;</span></a></div>
+    </div>
+    <div class="detail-related-grid">{rel_html}</div>
+  </section>
+</div>
+</main>"""
+    return page(f"{e['name']} — {BRAND}", e["description"], body, e["path"], extra_css="detail.css")
+
+
+# ------------------------------------------------------------------- main ----
 
 def main():
-    cards = load_json(os.path.join("data", "imported", "credit-cards.json"))
-    for c in cards:
-        c["slug"] = c["page"].split("/")[-1]
-        c["link"] = LINK_FIXES.get(c["slug"], c["link"])
-    progs = load_programs()
+    cards = load(os.path.join("data", "imported", "credit-cards.json"))
+    progs = {p["slug"]: p for p in load_dir(os.path.join("data", "programs"))}
+    offers_raw = load_dir(os.path.join("data", "offers"))
 
-    cards.sort(key=lambda c: float(re.sub(r"[^\d.]", "", c["amount"].split("+")[0]) or 0), reverse=True)
+    VALID_DEAL_SLUGS.clear()
+    VALID_DEAL_SLUGS.update(c["page"].split("/")[-1] for c in cards)
+    VALID_OFFER_SLUGS.clear()
+    VALID_OFFER_SLUGS.update(o["slug"] for o in offers_raw)
 
-    write("assets/img/logo.svg", LOGO)
-    write("index.html",
-          '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-          '<meta http-equiv="refresh" content="0; url=/credits/">'
-          '<title>Siterip</title></head><body><p>Redirecting to '
-          '<a href="/credits/">siterip.dev/credits</a></p></body></html>')
-    write("credits/index.html", listing_page(cards))
+    deals = normalize_deals(cards, progs)
+    offers = normalize_offers(offers_raw)
+    mark_featured(deals, 3)
+    mark_featured(offers, 3)
 
-    js = "window.CREDITS_DATA = " + json.dumps(
-        [{k: c.get(k) for k in ("slug", "name", "provider", "logo", "handle", "brand",
-                                "amount", "category", "stage", "region", "tags",
-                                "summary", "expires", "link")} for c in cards],
-        ensure_ascii=False, indent=2) + ";\n"
-    write("assets/data/credits.js", js)
+    write("index.html", home(deals, offers))
+    write("deals/index.html", catalog("deal", deals, "/deals/"))
+    write("offers/index.html", catalog("offer", offers, "/offers/"))
+    write("categories/index.html", categories_page(deals, offers))
+    write("about/index.html", about_page(deals, offers))
+    write("community/index.html", community_page())
 
-    for c in cards:
-        p = progs.get(c["slug"])
-        if not p:
-            print("MISSING program content for", c["slug"])
-            continue
-        write(f"credits/{c['slug']}.html", detail_page(c, p, cards))
-    print(f"brand={BRAND} domain={DOMAIN} cards={len(cards)}")
+    for e in deals:
+        rel = [d for d in deals if d["categoryKey"] == e["categoryKey"] and d["slug"] != e["slug"]][:3]
+        write(f"deals/{e['slug']}/index.html", detail_page(e, rel))
+    for e in offers:
+        rel = [o for o in offers if o["categoryKey"] == e["categoryKey"] and o["slug"] != e["slug"]][:3]
+        write(f"offers/{e['slug']}/index.html", detail_page(e, rel))
+
+    write("credits/index.html", redirect("/deals/"))
+    write("products/index.html", redirect("/offers/"))
+    write("contact/index.html", redirect("/community/"))
+    for e in offers:
+        write(f"products/{e['slug']}/index.html", redirect(f"/offers/{e['slug']}/"))
+
+    write("assets/data/deals.js", "window.DEALS_DATA = " + json.dumps(deals, ensure_ascii=False, indent=1) + ";\n")
+    write("assets/data/offers.js", "window.OFFERS_DATA = " + json.dumps(offers, ensure_ascii=False, indent=1) + ";\n")
+
+    print(f"deals={len(deals)} offers={len(offers)} featured_deals={sum(1 for d in deals if d['featured'])}")
+
 
 if __name__ == "__main__":
     main()
