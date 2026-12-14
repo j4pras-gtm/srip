@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM Plays Collection — Siterip</title>
+<meta name="description" content="Catalog of signal-triggered, engagement-triggered, and expansion GTM plays for standardized outbound execution. Free and open-source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Jura:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="logo-word" href="/">Site<span>rip</span></a>
+  <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">&#8801;</button>
+  <nav class="main-nav" aria-label="Primary">
+    <a class="" href="/">Home</a><a class="" href="/deals/">Deals</a><a class="" href="/offers/">Offers</a><a class="active" href="/playbooks/">Playbooks</a><a class="nav-action" href="/community/">Join community</a>
+  </nav>
+</header>
+
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="/playbooks/">&larr; Back to Playbooks</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark"><span class="offer-logo">G</span></span>
+        <span>Workflow</span>
+      </div>
+      <h1>GTM Plays Collection</h1>
+      <p class="detail-sub">Catalog of signal-triggered, engagement-triggered, and expansion GTM plays for standardized outbound execution. Free and open-source.</p>
+      <div class="detail-tags"><span class="tag">plays</span><span class="tag">outbound</span></div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Overview</p>
+      <p>A comprehensive catalog of signal-triggered, engagement-triggered, and expansion Go-To-Market plays. Stop guessing how to run outbound and start executing standardized, mathematically proven plays.</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Install</p>
+      <pre class="code-block"><code>git clone https://github.com/forma-norden/gtm-plays-collection.git</code></pre>
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">Source repository: https://github.com/forma-norden/gtm-plays-collection.git<br>Imported page: https://formanorden.com/open-source/gtm-plays-collection/</p>
+          <a class="button button-primary" href="https://github.com/forma-norden/gtm-plays-collection.git" target="_blank" rel="noopener">Source repository &#8599;</a>
+        </div>
+      </div>
+      <p class="imported-note">Imported and normalized from the source page. Commands and repository links are unchanged so they still run.</p>
+    </section>
+
+    <section class="detail-section"><p class="detail-section-label">What&#x27;s inside</p><div class="table-wrap"><table><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody><tr><td>.agents/skills/SKILL.md</td><td>Orchestrator and routing logic</td></tr><tr><td>.agents/skills/play-selector-and-scoring.md</td><td>Framework to choose the right play by signal</td></tr><tr><td>.agents/skills/signal-triggered-plays.md</td><td>Execution steps for specific buying events</td></tr><tr><td>.agents/skills/outbound-sequence-plays.md</td><td>Cold outbound plays across channels</td></tr><tr><td>.agents/skills/engagement-triggered-plays.md</td><td>Intercepting content and webinar engagement</td></tr><tr><td>.agents/skills/account-expansion-plays.md</td><td>Growing footprint inside existing customer accounts</td></tr><tr><td>.agents/skills/play-measurement-iteration.md</td><td>Measuring play performance and iteration cadence</td></tr></tbody></table></div></section><section class="detail-section"><p class="detail-section-label">Prerequisites</p><ul><li>Outbound sequencer (Outreach, SalesLoft, Apollo)</li><li>AI IDE (Claude Code, Cursor, Windsurf)</li></ul></section><section class="detail-section"><p class="detail-section-label">Installation</p></section><section class="detail-section"><p class="detail-section-label">Cursor, Windsurf, or Generic AI IDE</p><ol><li>Clone the repo: git clone https://github.com/forma-norden/gtm-plays-collection</li><li>Copy the .agents/skills/ directory into your project's .agents/skills/ folder.</li></ol></section><section class="detail-section"><p class="detail-section-label">Claude Code</p><ol><li>Clone the repo: git clone https://github.com/forma-norden/gtm-plays-collection</li><li>Copy the .agents/skills/ directory into your project's .claude/skills/ folder.</li></ol></section><section class="detail-section"><p class="detail-section-label">Usage</p><p>Load the orchestrator in your IDE and state your goal. For example: What play should I run for a target account that just hired a new VP of Sales?</p></section><section class="detail-section"><p class="detail-section-label">Running tests</p><p>Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment.</p><ul><li>tests/README.md in gtm-plays-collection</li><li>Load each skill and run the corresponding test prompt</li><li>Compare output against the validation checklist before rollout</li></ul></section><section class="detail-section"><p class="detail-section-label">Who this is for</p><p>GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems.</p></section><section class="detail-section"><p class="detail-section-label">Ecosystem connections</p><p>This repository is designed to work as part of the Siterip open-source GTM ecosystem.</p></section><section class="detail-section"><p class="detail-section-label">Works with</p><div class="table-wrap"><table><thead><tr><th>Repo</th><th>Relationship</th><th>When to use together</th></tr></thead><tbody><tr><td>cold-email-copy-playbook</td><td>Downstream</td><td>Once a play is selected, use the copy frameworks to write the actual emails.</td></tr><tr><td>buying-window-signal-workflow</td><td>Upstream</td><td>Signals scored in that workflow trigger the "Signal-Triggered Plays" defined here.</td></tr><tr><td>outbound-personalization-playbook</td><td>Parallel</td><td>Strategy applies here: Tier 1 plays get manual deep personalization; Tier 3 get segmentation.</td></tr><tr><td>n8n-gtm-workflow-pack</td><td>Downstream</td><td>Automation routes leads into the correct CRM sequence based on the play selected.</td></tr></tbody></table></div></section><section class="detail-section"><p class="detail-section-label">Suggested skill chains</p><ol><li>Reacting to Intent: signal-scoring-router > signal-triggered-plays > n8n-node-patterns</li><li>Building Outbound Sequences: play-selector-and-scoring > outbound-sequence-plays > writing-frameworks > email-template-library</li></ol></section><section class="detail-section"><p class="detail-section-label">Related resources</p><ul><li>Open-source workflows</li><li>Job change outbound workflow</li><li>State of B2B outbound report</li></ul><p>[REPOSITORY ACCESS]</p><p>[ON THIS PAGE]</p><ul><li>01 What's inside</li><li>02 Prerequisites</li><li>03 Installation</li><li>04 Usage</li><li>05 Running tests</li><li>06 Who this is for</li><li>07 Ecosystem connections</li><li>08 Related resources</li></ul><p>AI search optimization and revenue systems for B2B software companies.</p><p>Services</p><ul><li>AI Search Optimization</li><li>Revenue Systems & AI Implementation</li><li>Book a call</li></ul><p>Blog</p><ul><li>All Articles</li><li>AI Search</li><li>Revenue Operations</li><li>Resources & Templates</li></ul><p>Company</p><ul><li>About Siterip</li><li>Open Source</li><li>Contact</li></ul><p>Robots & Legal</p><ul><li>llms.txt</li><li>Sitemap</li><li>RSS Feed</li><li>Privacy Policy</li><li>Terms of Service</li></ul><p>© 2026 Siterip. All rights reserved.</p></section>
+
+    <section class="detail-next">
+      <p class="detail-section-label">Next steps</p>
+      <h2>Ready for more playbooks like this?</h2>
+      <p>Browse the rest of the library, or join the community for current details.</p>
+      <a class="button button-primary" href="/playbooks/">All playbooks &#8599;</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="section-shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo-word" href="/">Site<span>rip</span></a>
+        <p>A neutral directory of credits, discounts, promotions, and custom offers, plus open-source GTM playbooks. Every entry links to its own source page.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <a href="/deals/">All deals</a><a href="/offers/">Offers</a><a href="/playbooks/">Playbooks</a>
+      </div>
+      <div class="footer-col">
+        <h4>About &amp; community</h4>
+        <a href="/about/">About</a><a href="/community/">Community</a><a href="/community/">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Siterip. All entries link to their own source page.</span>
+      <span class="footer-legal"><a href="/about/">Privacy</a><a href="/about/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -408,7 +408,8 @@
   padding:14px 18px;border-bottom:1px solid var(--border);
   font-family:var(--font-body);font-size:14px;color:var(--secondary);vertical-align:middle;
 }
-.catalog-table td:nth-child(3),.catalog-table td:nth-child(4){white-space:nowrap}
+.catalog-table td:nth-child(2),.catalog-table td:nth-child(3),.catalog-table td:nth-child(4),.catalog-table td:nth-child(5){white-space:nowrap}
+.catalog-table td:nth-child(3){white-space:normal;min-width:120px}
 .catalog-table tbody tr{cursor:pointer;transition:background-color var(--motion-fast)}
 .catalog-table tbody tr:last-child td{border-bottom:0}
 .catalog-table tbody tr:hover{background:var(--accent-soft)}
@@ -643,3 +644,32 @@
 /* long-string safety + iOS text stability */
 body{-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
 .offer-card,.detail-section p,.catalog-table td{overflow-wrap:anywhere}
+
+/* playbooks */
+.playbooks-section .catalog-table{margin-top:0}
+.source-link{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--secondary);white-space:nowrap}
+.source-link:hover{color:var(--strong)}
+.code-block{
+  margin:0 0 18px;padding:14px 16px;overflow-x:auto;
+  background:var(--on-surface);color:var(--accent-soft);
+  border-radius:var(--radius-md);
+  font-family:var(--font-body);font-size:12px;line-height:18px;
+}
+.code-block code{font-family:inherit;white-space:pre}
+.table-wrap{overflow-x:auto;margin:0 0 16px}
+.table-wrap table{width:100%;border-collapse:collapse;font-family:var(--font-body);font-size:13px}
+.table-wrap th,.table-wrap td{
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--secondary)
+}
+.table-wrap th{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--border);white-space:nowrap}
+.detail-section ul,.detail-section ol{
+  margin:0 0 14px;padding-left:22px;
+  font-family:var(--font-body);font-size:14px;line-height:20px;color:var(--secondary);
+  display:flex;flex-direction:column;gap:8px;
+}
+.detail-section ul li,.detail-section ol li{padding-left:4px}
+.imported-note{
+  margin:14px 0 0;font-family:var(--font-body);font-size:11px;line-height:16px;color:var(--muted)
+}

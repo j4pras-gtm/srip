@@ -1,0 +1,293 @@
+{
+ "slug": "claude-code-gtm-operator-workflow",
+ "name": "Claude Code GTM Operator Workflow",
+ "type": "Workflow",
+ "tags": [
+  "operator",
+  "claude-code"
+ ],
+ "description": "Claude Code workflow standards for GTM teams running safe, multi-session, MCP-enabled execution. Free and open-source.",
+ "intro": "Operational workflow standards for teams using Claude Code to run GTM engineering execution across outbound, RevOps, and signal-routing systems. This package solves the core reliability problem, teams can run many sessions, connect data tools, and ship outputs fast, but without strict setup, permission policy, and verification loops, quality drifts and risk rises.",
+ "sections": [
+  {
+   "title": "What's inside",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "File",
+       "What it does"
+      ],
+      [
+       ".agents/skills/SKILL.md",
+       "Orchestrator and routing logic"
+      ],
+      [
+       ".agents/skills/remote-operator-setup.md",
+       "Standard setup for stable local and remote AI operation."
+      ],
+      [
+       ".agents/skills/parallel-session-orchestrator.md",
+       "Runs multi-session execution lanes with role separation."
+      ],
+      [
+       ".agents/skills/safe-permissions-policy.md",
+       "Enforces permission mode policy by environment (read, write, bash)."
+      ],
+      [
+       ".agents/skills/mcp-integration-patterns.md",
+       "Defines safe MCP server patterns for GTM systems, handling APIs."
+      ],
+      [
+       ".agents/skills/verification-loop-enforcer.md",
+       "Applies deterministic verification loops before output handoff."
+      ],
+      [
+       ".agents/skills/gtm-strategy-foundation-prompt.md",
+       "Generates a concrete 90-day GTM foundation plan from inputs."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prerequisites",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Claude Code installed and authenticated",
+      "Access to the project repository where you will run sessions",
+      ".claude/ folder in your project root",
+      "MCP servers configured for your GTM stack if using the MCP skill",
+      "Operator with authority to approve sensitive write actions"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Installation",
+   "blocks": []
+  },
+  {
+   "title": "Cursor, Windsurf, or Generic AI IDE",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/claude-code-gtm-operator-workflow",
+      "Copy the .agents/skills/ directory into your project's .agents/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Claude Code",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/claude-code-gtm-operator-workflow",
+      "Copy the .agents/skills/ directory into your project's .claude/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Usage",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Start by loading the setup skill:"
+    },
+    {
+     "t": "code",
+     "x": "Read .agents/skills/remote-operator-setup.md Context: - project path: ./gtm-pipeline-core - environment: staging - remote check-ins required: yes Return: 1) startup sequence 2) remote-control sequence 3) failure and recovery path"
+    },
+    {
+     "t": "p",
+     "x": "Expected output:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "exact startup command sequence",
+      "safe session limits and monitoring method",
+      "explicit recovery path for dropped remote sessions"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Running tests",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "tests/README.md in claude-code-gtm-operator-workflow",
+      "Load each skill and run the corresponding test prompt",
+      "Compare output against the validation checklist before rollout"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who this is for",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems."
+    }
+   ]
+  },
+  {
+   "title": "Ecosystem connections",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This repository is designed to work as part of the Siterip open-source GTM ecosystem."
+    }
+   ]
+  },
+  {
+   "title": "Works with",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Repo",
+       "Relationship",
+       "When to use together"
+      ],
+      [
+       "All repos",
+       "Foundation",
+       "Operator governance applies to all skill execution"
+      ],
+      [
+       "gtm-tool-database-framework",
+       "Parallel",
+       "Tool evaluation uses operator patterns for systematic analysis"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Suggested skill chains",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "New operator setup: remote-setup > permissions > mcp-patterns > verification > parallel-sessions",
+      "90-day foundation: strategy-foundation > [select domain-specific repos]"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Related resources",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Open-source workflows",
+      "GTM engineering complete guide",
+      "GTM engineering playbook"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[REPOSITORY ACCESS]"
+    },
+    {
+     "t": "p",
+     "x": "[ON THIS PAGE]"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "01 What's inside",
+      "02 Prerequisites",
+      "03 Installation",
+      "04 Usage",
+      "05 Running tests",
+      "06 Who this is for",
+      "07 Ecosystem connections",
+      "08 Related resources"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "AI search optimization and revenue systems for B2B software companies."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "AI Search Optimization",
+      "Revenue Systems & AI Implementation",
+      "Book a call"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blog"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "All Articles",
+      "AI Search",
+      "Revenue Operations",
+      "Resources & Templates"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Company"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "About Siterip",
+      "Open Source",
+      "Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robots & Legal"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "llms.txt",
+      "Sitemap",
+      "RSS Feed",
+      "Privacy Policy",
+      "Terms of Service"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "© 2026 Siterip. All rights reserved."
+    }
+   ]
+  }
+ ],
+ "command": "git clone https://github.com/forma-norden/claude-code-gtm-operator-workflow.git",
+ "repoUrl": "https://github.com/forma-norden/claude-code-gtm-operator-workflow.git",
+ "sourceUrl": "https://formanorden.com/open-source/claude-code-gtm-operator-workflow/",
+ "status": "imported",
+ "importedFrom": "formanorden.com/open-source"
+}

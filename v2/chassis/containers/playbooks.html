@@ -1,0 +1,26 @@
+<main class="collection-page section-shell">
+  <div class="collection-hero">
+    <p class="eyebrow"><span class="eyebrow-line"></span> {{hero_eyebrow}}</p>
+    <h1>{{hero_title}}</h1>
+    <p class="collection-lede">{{hero_lede}}</p>
+  </div>
+
+  <div class="directory-toolbar">
+    <label class="search-box"><span>&#8981;</span><input id="playbook-search" type="search" placeholder="{{search_placeholder}}" aria-label="Search playbooks"></label>
+    <div class="filter-row" role="group" aria-label="Type filter">{{filters}}</div>
+  </div>
+
+  <div class="result-bar">
+    <span class="result-count"><span id="result-count">{{count}}</span> {{results_label}}</span>
+    <span class="normalized-tag"><span class="status-square"></span> Open source</span>
+  </div>
+
+  <div class="catalog-table-wrap">
+    <table class="catalog-table catalog-table-static">
+      <thead><tr><th>Playbook</th><th>Type</th><th>Tags</th><th>Source</th><th></th></tr></thead>
+      <tbody id="directory-grid" data-static="1">{{rows}}</tbody>
+    </table>
+  </div>
+  <div class="empty-state" id="empty-state" hidden><b>{{empty_title}}</b>{{empty_body}}</div>
+</main>
+{{community_cta}}

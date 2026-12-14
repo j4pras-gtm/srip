@@ -1,0 +1,303 @@
+{
+ "slug": "buying-window-signal-workflow",
+ "name": "Buying Window Signal Workflow",
+ "type": "Workflow",
+ "tags": [
+  "signals",
+  "routing"
+ ],
+ "description": "Signal-routing workflow for B2B SaaS buying-window signals with scoring, route logic, and first-action plays. Free and open-source.",
+ "intro": "This repository packages a signal-routing workflow for B2B SaaS teams that want better timing across outbound, ABM, LinkedIn warming, and monitor states. It turns buying-window signals into operational decisions with clear scoring, routing, and first-action rules.",
+ "sections": [
+  {
+   "title": "What's inside",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "File",
+       "What it does"
+      ],
+      [
+       ".agents/skills/SKILL.md",
+       "Orchestrator and routing logic"
+      ],
+      [
+       ".agents/skills/signal-scoring-router.md",
+       "Scores signals using a fixed decision model and assigns route by confidence and fit."
+      ],
+      [
+       ".agents/skills/champion-job-change-play.md",
+       "Runs the champion move workflow and outputs the first action path by account state."
+      ],
+      [
+       ".agents/skills/new-executive-reset-play.md",
+       "Qualifies executive-hire signals and routes execution based on support context."
+      ],
+      [
+       ".agents/skills/intent-signal-play.md",
+       "Handles first-party and third-party intent events with route logic and message angles."
+      ],
+      [
+       ".agents/skills/minimal-stack-operator.md",
+       "Defines the minimum stack to run the workflow before adding extra tooling."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prerequisites",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Claude Code installed and running",
+      "CRM access (HubSpot or Salesforce)",
+      "Enrichment layer access (Clay or equivalent)",
+      "At least one signal source (Sales Navigator, visitor ID, or intent provider)",
+      "Sequencer access for outbound routing"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Installation",
+   "blocks": []
+  },
+  {
+   "title": "Cursor, Windsurf, or Generic AI IDE",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/buying-window-signal-workflow",
+      "Copy the .agents/skills/ directory into your project's .agents/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Claude Code",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/buying-window-signal-workflow",
+      "Copy the .agents/skills/ directory into your project's .claude/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Usage",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Load the scoring and routing skill before evaluating any signal:"
+    },
+    {
+     "t": "code",
+     "x": "Read .agents/skills/signal-scoring-router.md Signal type: New Executive Hire Account context: [firmographic data] Supporting context: [hiring, traffic, stack change, or none] Return route: outbound, ABM, LinkedIn warm, or monitor."
+    },
+    {
+     "t": "p",
+     "x": "Expected output:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "signal score with reason",
+      "route decision with owner",
+      "first move and message angle"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Running tests",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "tests/README.md in buying-window-signal-workflow",
+      "Load each skill and run the corresponding test prompt",
+      "Compare output against the validation checklist before rollout"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who this is for",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems."
+    }
+   ]
+  },
+  {
+   "title": "Ecosystem connections",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This repository is designed to work as part of the Siterip open-source GTM ecosystem."
+    }
+   ]
+  },
+  {
+   "title": "Works with",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Repo",
+       "Relationship",
+       "When to use together"
+      ],
+      [
+       "signal-based-list-building-workflow",
+       "Upstream",
+       "Signals feeds produce the events this repo scores and routes"
+      ],
+      [
+       "cold-email-copy-playbook",
+       "Downstream",
+       "Signal type and timing determine email copy angle"
+      ],
+      [
+       "clay-claude-code-skill-pack",
+       "Downstream",
+       "Scored signals feed into Clay for enrichment"
+      ],
+      [
+       "n8n-gtm-workflow-pack",
+       "Parallel",
+       "n8n automates signal capture and routing"
+      ],
+      [
+       "linkedin-claude-code-workflow",
+       "Downstream",
+       "LinkedIn engagement signals route through this system"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Suggested skill chains",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Signal detection to outreach: signal-based-list-building-workflow (capture) > buying-window-signal-workflow (score and route) > clay-claude-code-skill-pack (enrich) > cold-email-copy-playbook (write)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Related resources",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Open-source workflows",
+      "Signal-based prospecting",
+      "Signal-based outbound playbook"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[REPOSITORY ACCESS]"
+    },
+    {
+     "t": "p",
+     "x": "[ON THIS PAGE]"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "01 What's inside",
+      "02 Prerequisites",
+      "03 Installation",
+      "04 Usage",
+      "05 Running tests",
+      "06 Who this is for",
+      "07 Ecosystem connections",
+      "08 Related resources"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "AI search optimization and revenue systems for B2B software companies."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "AI Search Optimization",
+      "Revenue Systems & AI Implementation",
+      "Book a call"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blog"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "All Articles",
+      "AI Search",
+      "Revenue Operations",
+      "Resources & Templates"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Company"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "About Siterip",
+      "Open Source",
+      "Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robots & Legal"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "llms.txt",
+      "Sitemap",
+      "RSS Feed",
+      "Privacy Policy",
+      "Terms of Service"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "© 2026 Siterip. All rights reserved."
+    }
+   ]
+  }
+ ],
+ "command": "git clone https://github.com/forma-norden/buying-window-signal-workflow.git",
+ "repoUrl": "https://github.com/forma-norden/buying-window-signal-workflow.git",
+ "sourceUrl": "https://formanorden.com/open-source/buying-window-signal-workflow/",
+ "status": "imported",
+ "importedFrom": "formanorden.com/open-source"
+}

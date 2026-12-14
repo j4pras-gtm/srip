@@ -1,0 +1,41 @@
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="/playbooks/">&larr; {{back}}</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark"><span class="offer-logo">{{initial}}</span></span>
+        <span>{{type}}</span>
+      </div>
+      <h1>{{name}}</h1>
+      <p class="detail-sub">{{description}}</p>
+      <div class="detail-tags">{{tags}}</div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">{{intro_label}}</p>
+      <p>{{intro}}</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">{{install_label}}</p>
+      <pre class="code-block"><code>{{command}}</code></pre>
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">{{source_label}}: {{repo}}<br>{{page_label}}: {{page}}</p>
+          <a class="button button-primary" href="{{repo_url}}" target="_blank" rel="noopener">{{source_label}} &#8599;</a>
+        </div>
+      </div>
+      <p class="imported-note">{{imported_note}}</p>
+    </section>
+
+    {{sections}}
+
+    <section class="detail-next">
+      <p class="detail-section-label">Next steps</p>
+      <h2>Ready for more playbooks like this?</h2>
+      <p>Browse the rest of the library, or join the community for current details.</p>
+      <a class="button button-primary" href="/playbooks/">All playbooks &#8599;</a>
+    </section>
+  </div>
+</main>

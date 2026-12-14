@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Email Copy Playbook — Siterip</title>
+<meta name="description" content="Cold email copy workflow system for segment-first messaging, low-friction CTAs, and deliverability-safe follow-ups. Free and open-source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Jura:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="logo-word" href="/">Site<span>rip</span></a>
+  <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">&#8801;</button>
+  <nav class="main-nav" aria-label="Primary">
+    <a class="" href="/">Home</a><a class="" href="/deals/">Deals</a><a class="" href="/offers/">Offers</a><a class="active" href="/playbooks/">Playbooks</a><a class="nav-action" href="/community/">Join community</a>
+  </nav>
+</header>
+
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="/playbooks/">&larr; Back to Playbooks</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark"><span class="offer-logo">C</span></span>
+        <span>Workflow</span>
+      </div>
+      <h1>Cold Email Copy Playbook</h1>
+      <p class="detail-sub">Cold email copy workflow system for segment-first messaging, low-friction CTAs, and deliverability-safe follow-ups. Free and open-source.</p>
+      <div class="detail-tags"><span class="tag">copy</span><span class="tag">outbound</span></div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Overview</p>
+      <p>Production copy workflow for cold outbound teams that need segment-specific, reply-focused messaging without sacrificing deliverability or compliance. This repo turns copy writing into an operating system with deterministic structure, CTA policy, follow-up logic, and prelaunch QA gates.</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Install</p>
+      <pre class="code-block"><code>git clone https://github.com/forma-norden/cold-email-copy-playbook.git</code></pre>
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">Source repository: https://github.com/forma-norden/cold-email-copy-playbook.git<br>Imported page: https://formanorden.com/open-source/cold-email-copy-playbook/</p>
+          <a class="button button-primary" href="https://github.com/forma-norden/cold-email-copy-playbook.git" target="_blank" rel="noopener">Source repository &#8599;</a>
+        </div>
+      </div>
+      <p class="imported-note">Imported and normalized from the source page. Commands and repository links are unchanged so they still run.</p>
+    </section>
+
+    <section class="detail-section"><p class="detail-section-label">What&#x27;s inside</p><div class="table-wrap"><table><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody><tr><td>.agents/skills/SKILL.md</td><td>Orchestrator and routing logic</td></tr><tr><td>.agents/skills/copy-atl-executive-messaging.md</td><td>Strategic messaging targeting the C-Suite and VPs (Above the Line).</td></tr><tr><td>.agents/skills/copy-btl-practitioner-messaging.md</td><td>Tactical messaging targeting managers and practitioners (Below the Line).</td></tr><tr><td>.agents/skills/copy-segmentation-system.md</td><td>How to split outbound lists into executable copy segments.</td></tr><tr><td>.agents/skills/copy-message-architecture.md</td><td>Building first-touch emails with a constrained 4-block structure.</td></tr><tr><td>.agents/skills/copy-subject-opener-engine.md</td><td>Generating subject and opener variants with anti-spam controls.</td></tr><tr><td>.agents/skills/copy-cta-friction-design.md</td><td>Selecting CTA style by touch stage and buyer readiness.</td></tr><tr><td>.agents/skills/copy-follow-up-sequence.md</td><td>Designing touches 2-5 with new value and close logic.</td></tr><tr><td>.agents/skills/copy-quality-compliance-review.md</td><td>Quality, deliverability, and compliance checks before launch.</td></tr></tbody></table></div></section><section class="detail-section"><p class="detail-section-label">Prerequisites</p><ul><li>Clear ICP and segment definitions</li><li>Source-backed trigger data for personalization</li><li>Proof assets (case outcomes, teardown, or process evidence)</li><li>Sequencer with suppression and opt-out handling</li><li>Deliverability baseline already configured</li></ul></section><section class="detail-section"><p class="detail-section-label">Installation</p></section><section class="detail-section"><p class="detail-section-label">Cursor, Windsurf, or Generic AI IDE</p><ol><li>Clone the repo: git clone https://github.com/forma-norden/cold-email-copy-playbook</li><li>Copy the .agents/skills/ directory into your project's .agents/skills/ folder.</li></ol></section><section class="detail-section"><p class="detail-section-label">Claude Code</p><ol><li>Clone the repo: git clone https://github.com/forma-norden/cold-email-copy-playbook</li><li>Copy the .agents/skills/ directory into your project's .claude/skills/ folder.</li></ol></section><section class="detail-section"><p class="detail-section-label">Usage</p><pre class="code-block"><code>Read .agents/skills/copy-message-architecture.md Inputs: - segment: VP Sales at 50-300 employee B2B SaaS firms - trigger: hiring outbound reps this month - pain hypothesis: response lag and poor qualification - proof: similar team improved qualified reply rate by 2.4x - CTA type: low friction yes/no Return: 1) three first-touch variants 2) risk notes for each 3) selected primary variant and rationale</code></pre><p>Expected output:</p><ul><li>three testable first-touch messages</li><li>one selected production variant with reasoning</li><li>risk flags to fix before launch</li></ul></section><section class="detail-section"><p class="detail-section-label">Running tests</p><p>Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment.</p><ul><li>tests/README.md in cold-email-copy-playbook</li><li>Load each skill and run the corresponding test prompt</li><li>Compare output against the validation checklist before rollout</li></ul></section><section class="detail-section"><p class="detail-section-label">Who this is for</p><p>GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems.</p></section><section class="detail-section"><p class="detail-section-label">Ecosystem connections</p><p>This repository is designed to work as part of the Siterip open-source GTM ecosystem.</p></section><section class="detail-section"><p class="detail-section-label">Works with</p><div class="table-wrap"><table><thead><tr><th>Repo</th><th>Relationship</th><th>When to use together</th></tr></thead><tbody><tr><td>cold-email-deliverability-playbook</td><td>Parallel</td><td>After writing copy, run deliverability checks before launch. Copy structure affects filter risk.</td></tr><tr><td>clay-claude-code-skill-pack</td><td>Upstream</td><td>Use Clay to build enrichment for personalization data that feeds copy segments.</td></tr><tr><td>signal-based-list-building-workflow</td><td>Upstream</td><td>Signal-qualified lists determine which triggers and personas the copy targets.</td></tr><tr><td>buying-window-signal-workflow</td><td>Upstream</td><td>Signal routing determines timing and message angle for each outreach.</td></tr><tr><td>linkedin-claude-code-workflow</td><td>Parallel</td><td>Multi-channel campaigns: email copy here, LinkedIn engagement routing there.</td></tr><tr><td>n8n-gtm-workflow-pack</td><td>Downstream</td><td>Automate sequence enrollment and send logic after copy is approved.</td></tr><tr><td>outbound-personalization-playbook</td><td>Upstream (planned)</td><td>Research and personalization framework feeds the opener and pain framing in each email.</td></tr><tr><td>sdr-operations-playbook</td><td>Parallel (planned)</td><td>SDR daily workflow references these copy skills for outbound execution.</td></tr></tbody></table></div></section><section class="detail-section"><p class="detail-section-label">Suggested skill chains</p><ol><li>Full campaign build : signal-based-list-building-workflow (qualify leads) > clay-claude-code-skill-pack (enrich) > cold-email-copy-playbook (write) > cold-email-deliverability-playbook (verify) > n8n-gtm-workflow-pack (automate)</li><li>Signal-triggered outreach : buying-window-signal-workflow (score and route signal) > cold-email-copy-playbook/copy-atl-executive-messaging or copy-btl-practitioner-messaging (write for persona) > cold-email-deliverability-playbook (check before send)</li><li>Multi-channel sequence : cold-email-copy-playbook (email copy) + linkedin-profile-dm-conversion-playbook (DM copy) > synchronize timing and messaging across channels</li></ol></section><section class="detail-section"><p class="detail-section-label">Related resources</p><ul><li>Open-source workflows</li><li>Cold email benchmarks</li><li>2026 outbound benchmark report</li></ul><p>[REPOSITORY ACCESS]</p><p>[ON THIS PAGE]</p><ul><li>01 What's inside</li><li>02 Prerequisites</li><li>03 Installation</li><li>04 Usage</li><li>05 Running tests</li><li>06 Who this is for</li><li>07 Ecosystem connections</li><li>08 Related resources</li></ul><p>AI search optimization and revenue systems for B2B software companies.</p><p>Services</p><ul><li>AI Search Optimization</li><li>Revenue Systems & AI Implementation</li><li>Book a call</li></ul><p>Blog</p><ul><li>All Articles</li><li>AI Search</li><li>Revenue Operations</li><li>Resources & Templates</li></ul><p>Company</p><ul><li>About Siterip</li><li>Open Source</li><li>Contact</li></ul><p>Robots & Legal</p><ul><li>llms.txt</li><li>Sitemap</li><li>RSS Feed</li><li>Privacy Policy</li><li>Terms of Service</li></ul><p>© 2026 Siterip. All rights reserved.</p></section>
+
+    <section class="detail-next">
+      <p class="detail-section-label">Next steps</p>
+      <h2>Ready for more playbooks like this?</h2>
+      <p>Browse the rest of the library, or join the community for current details.</p>
+      <a class="button button-primary" href="/playbooks/">All playbooks &#8599;</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="section-shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo-word" href="/">Site<span>rip</span></a>
+        <p>A neutral directory of credits, discounts, promotions, and custom offers, plus open-source GTM playbooks. Every entry links to its own source page.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <a href="/deals/">All deals</a><a href="/offers/">Offers</a><a href="/playbooks/">Playbooks</a>
+      </div>
+      <div class="footer-col">
+        <h4>About &amp; community</h4>
+        <a href="/about/">About</a><a href="/community/">Community</a><a href="/community/">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Siterip. All entries link to their own source page.</span>
+      <span class="footer-legal"><a href="/about/">Privacy</a><a href="/about/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

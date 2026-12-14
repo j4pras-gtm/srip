@@ -1,0 +1,331 @@
+{
+ "slug": "linkedin-profile-dm-conversion-playbook",
+ "name": "LinkedIn Profile DM Conversion Playbook",
+ "type": "Workflow",
+ "tags": [
+  "linkedin",
+  "dm-conversion"
+ ],
+ "description": "LinkedIn profile, content, and DM conversion system for turning organic engagement into qualified pipeline conversations. Free and open-source.",
+ "intro": "Merged LinkedIn systems package for profile conversion and DM pipeline execution. This repo adapts full Wave 3 assets into one operator workflow: ICP positioning, profile architecture, lead-magnet capture, DM sequencing, AI-assisted postcraft, content planning, distribution loops, and authority positioning.",
+ "sections": [
+  {
+   "title": "What's inside",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "File",
+       "What it does"
+      ],
+      [
+       ".agents/skills/SKILL.md",
+       "Orchestrator and routing logic"
+      ],
+      [
+       ".agents/skills/linkedin-icp-and-positioning.md",
+       "Defines target segments and positioning language for LinkedIn execution."
+      ],
+      [
+       ".agents/skills/linkedin-profile-conversion-architecture.md",
+       "Builds conversion-oriented profile structure and CTA placement."
+      ],
+      [
+       ".agents/skills/linkedin-lead-magnet-post-system.md",
+       "Designs lead-magnet post workflow and comment-to-DM response trees."
+      ],
+      [
+       ".agents/skills/linkedin-dm-sequence-operator.md",
+       "Runs trigger-based DM sequences with value-led follow-up logic."
+      ],
+      [
+       ".agents/skills/linkedin-conversation-qualification.md",
+       "Scores and routes conversations into call, nurture, or disqualify paths."
+      ],
+      [
+       ".agents/skills/linkedin-pipeline-governance.md",
+       "Enforces quality, safety, and measurement controls before launch."
+      ],
+      [
+       ".agents/skills/linkedin-ai-postcraft-workflow.md",
+       "Generates AI-assisted post drafts with brand verification controls."
+      ],
+      [
+       ".agents/skills/linkedin-content-bucket-planner.md",
+       "Plans weekly publishing across proof, education, and belief buckets."
+      ],
+      [
+       ".agents/skills/linkedin-post-type-composer.md",
+       "Composes posts using five reusable post-type frameworks."
+      ],
+      [
+       ".agents/skills/linkedin-distribution-loop-operator.md",
+       "Runs a daily distribution rhythm and routes engagement signals."
+      ],
+      [
+       ".agents/skills/linkedin-content-team-ops.md",
+       "Defines team structure, SLAs, and workflow operations."
+      ],
+      [
+       ".agents/skills/linkedin-authority-channel-flywheel.md",
+       "Builds authority positioning and channel flywheel execution."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prerequisites",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Clear ICP and offer definition",
+      "LinkedIn operator capacity for response SLA",
+      "Proof assets for profile and DM credibility",
+      "Destination workflow for qualified conversations",
+      "Tracking method for acceptance, response, and qualification rates",
+      "Content operating capacity for weekly planning and distribution"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Installation",
+   "blocks": []
+  },
+  {
+   "title": "Cursor, Windsurf, or Generic AI IDE",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/linkedin-profile-dm-conversion-playbook",
+      "Copy the .agents/skills/ directory into your project's .agents/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Claude Code",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/linkedin-profile-dm-conversion-playbook",
+      "Copy the .agents/skills/ directory into your project's .claude/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Usage",
+   "blocks": [
+    {
+     "t": "code",
+     "x": "Read .agents/skills/linkedin-profile-conversion-architecture.md Inputs: - segment: VP Sales at 50-300 employee B2B SaaS firms - offer: signal-based outbound workflow implementation - proof: 2 case snapshots + 1 teardown asset - CTA destination: DM keyword \"ROUTE\" Return: 1) headline options 2) about section draft 3) featured section and CTA placement map 4) profile audit score"
+    },
+    {
+     "t": "p",
+     "x": "Expected output:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "profile copy variants and placement map",
+      "conversion-safe CTA structure",
+      "audit checklist for go-live readiness"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "For content operations, run:"
+    },
+    {
+     "t": "code",
+     "x": "Read .agents/skills/linkedin-content-bucket-planner.md Read .agents/skills/linkedin-post-type-composer.md Read .agents/skills/linkedin-distribution-loop-operator.md"
+    }
+   ]
+  },
+  {
+   "title": "Running tests",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "tests/README.md in linkedin-profile-dm-conversion-playbook",
+      "Load each skill and run the corresponding test prompt",
+      "Compare output against the validation checklist before rollout"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who this is for",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems."
+    }
+   ]
+  },
+  {
+   "title": "Ecosystem connections",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This repository is designed to work as part of the Siterip open-source GTM ecosystem."
+    }
+   ]
+  },
+  {
+   "title": "Works with",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Repo",
+       "Relationship",
+       "When to use together"
+      ],
+      [
+       "linkedin-claude-code-workflow",
+       "Parallel",
+       "This repo handles organic and DM, that repo handles ads and signal processing"
+      ],
+      [
+       "cold-email-copy-playbook",
+       "Parallel",
+       "Multi-channel: email copy here, LinkedIn messaging there"
+      ],
+      [
+       "signal-based-list-building-workflow",
+       "Upstream",
+       "LinkedIn engagement signals feed list building"
+      ],
+      [
+       "buying-window-signal-workflow",
+       "Upstream",
+       "Signal scoring determines DM timing and approach"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Suggested skill chains",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Content to pipeline: content-bucket-planner > post-type-composer > lead-magnet > dm-sequence > conversation-qualification > pipeline-governance"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Related resources",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Open-source workflows",
+      "LinkedIn GTM strategy",
+      "LinkedIn GTM playbook"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[REPOSITORY ACCESS]"
+    },
+    {
+     "t": "p",
+     "x": "[ON THIS PAGE]"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "01 What's inside",
+      "02 Prerequisites",
+      "03 Installation",
+      "04 Usage",
+      "05 Running tests",
+      "06 Who this is for",
+      "07 Ecosystem connections",
+      "08 Related resources"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "AI search optimization and revenue systems for B2B software companies."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "AI Search Optimization",
+      "Revenue Systems & AI Implementation",
+      "Book a call"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blog"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "All Articles",
+      "AI Search",
+      "Revenue Operations",
+      "Resources & Templates"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Company"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "About Siterip",
+      "Open Source",
+      "Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robots & Legal"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "llms.txt",
+      "Sitemap",
+      "RSS Feed",
+      "Privacy Policy",
+      "Terms of Service"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "© 2026 Siterip. All rights reserved."
+    }
+   ]
+  }
+ ],
+ "command": "git clone https://github.com/forma-norden/linkedin-profile-dm-conversion-playbook.git",
+ "repoUrl": "https://github.com/forma-norden/linkedin-profile-dm-conversion-playbook.git",
+ "sourceUrl": "https://formanorden.com/open-source/linkedin-profile-dm-conversion-playbook/",
+ "status": "imported",
+ "importedFrom": "formanorden.com/open-source"
+}

@@ -3,7 +3,7 @@
     { "label": "Home", "href": "/" },
     { "label": "Deals", "href": "/deals/" },
     { "label": "Offers", "href": "/offers/" },
-    { "label": "Categories", "href": "/categories/" },
+    { "label": "Playbooks", "href": "/playbooks/" },
     { "label": "Join community", "href": "/community/", "action": true }
   ],
 
@@ -29,20 +29,18 @@
     "more_href": "/deals/"
   },
 
-  "categories": {
-    "kicker": "Categories",
-    "title": "Choose the constraint<br><em>you want to remove.</em>",
-    "lede": "Start with the thing slowing you down — infrastructure, AI, developer workflow, or growth — and browse the useful value around it.",
-    "more": "Browse all categories",
-    "more_href": "/categories/",
-    "note": "{n} practical starting points",
-    "note_sub": "Every card links to a filtered deal view"
+  "playbooks_section": {
+    "kicker": "Playbooks",
+    "title": "Open-source GTM systems,<br><em>ready to run.</em>",
+    "lede": "Skill packs, automation workflows, and standalone tools for signal-based outbound, list building, and GTM operations — published as open source.",
+    "more": "All playbooks",
+    "more_href": "/playbooks/"
   },
 
   "metrics": [
     { "value": "{deals}", "label": "deals in the directory" },
     { "value": "{offers}", "label": "custom offers" },
-    { "value": "{categories}", "label": "deal categories" },
+    { "value": "{playbooks}", "label": "open-source playbooks" },
     { "value": "{providers}", "label": "providers tracked" }
   ],
 
@@ -55,6 +53,8 @@
         "a": "A deal can be a credit, discount, promotion, or other time-bound value from a provider. Each entry shows what it is, who it may fit, and what to do next." },
       { "q": "What is an offer?",
         "a": "An offer is a custom credit arrangement supplied by the site owner. Offers share the same normalized record, the same cards, and the same landing-page structure as deals." },
+      { "q": "What is a playbook?",
+        "a": "A playbook is an open-source GTM system — a skill pack, automation workflow, or standalone tool. Each one ships with an install command and a source repository." },
       { "q": "How do I get the latest details?",
         "a": "Join the community. Entry pages link to the community for that specific deal or offer, so the details you get match the page you came from." },
       { "q": "Are deals verified?",
@@ -100,22 +100,32 @@
     "not_specified": "Not specified"
   },
 
-  "category_page": {
-    "eyebrow": "Browse by category",
-    "title": "Choose the constraint<br><em>you want to remove.</em>",
-    "lede": "Start with the part of your work that needs more runway, then browse the useful value around it.",
-    "note": "{n} practical starting points",
-    "more": "See all deals",
-    "more_href": "/deals/"
+  "playbooks_page": {
+    "hero_eyebrow": "The playbook library",
+    "hero_title": "Open-source GTM systems,<br><em>ready to run.</em>",
+    "hero_lede": "Skill packs, automation workflows, and standalone tools. Every playbook lists its install command and its source repository.",
+    "search_placeholder": "Search playbooks, tags, or types",
+    "results_label": "playbooks in view",
+    "empty_title": "No matches.",
+    "empty_body": "Try a different search term or clear the type filter."
+  },
+
+  "playbook_detail": {
+    "back": "Back to Playbooks",
+    "imported_note": "Imported and normalized from the source page. Commands and repository links are unchanged so they still run.",
+    "sections_title": "Contents",
+    "source_label": "Source repository",
+    "page_label": "Imported page",
+    "install_label": "Install"
   },
 
   "footer": {
-    "description": "A neutral directory of credits, discounts, promotions, and custom offers. Every entry links to the provider's own page.",
+    "description": "A neutral directory of credits, discounts, promotions, and custom offers, plus open-source GTM playbooks. Every entry links to its own source page.",
     "browse_title": "Browse",
     "browse": [
       { "label": "All deals", "href": "/deals/" },
       { "label": "Offers", "href": "/offers/" },
-      { "label": "Categories", "href": "/categories/" }
+      { "label": "Playbooks", "href": "/playbooks/" }
     ],
     "about_title": "About & community",
     "about": [
@@ -127,7 +137,7 @@
       { "label": "Privacy", "href": "/about/" },
       { "label": "Terms", "href": "/about/" }
     ],
-    "copyright": "&copy; {year} Siterip. All entries link to the provider's own page."
+    "copyright": "&copy; {year} Siterip. All entries link to their own source page."
   },
 
   "placeholder": {

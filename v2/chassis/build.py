@@ -280,6 +280,7 @@ def build():
     content = load_json(CONTENT / "content.json")
     deals = load_entries("deals")
     offers = load_entries("offers")
+    playbooks = load_json(ASSETS / "playbooks.json", [])
 
     if DIST.exists():
         shutil.rmtree(DIST, ignore_errors=True)
@@ -316,12 +317,11 @@ def build():
     h = content["hero"]
     top = [d for d in deals[:10]]
     counts = {"deals": str(len(deals)), "offers": str(len(offers)),
-              "categories": str(len({d["categoryKey"] for d in deals})),
+              "playbooks": str(len(playbooks)),
               "providers": str(len({d["provider"] for d in deals + offers}))}
     metrics = "".join(
         f'<div class="metric"><strong>{fill(m["value"], counts)}</strong>'
         f'<span>{esc(m["label"])}</span></div>' for m in content["metrics"])
-    cats_html, n_categories = category_cards_html(deals, offers)
     cta = community_cta_html(content, brand)
     strip = (
         f'<section class="provider-strip"><div class="section-shell provider-inner">'
@@ -329,16 +329,18 @@ def build():
         + "".join(f'<img src="/assets/icons/{esc(d["logo"])}.svg" alt="{esc(d["provider"])}" loading="lazy">'
                   for d in {d["provider"]: d for d in deals + offers if d.get("logo")}.values())
         + "</div></div></section>")
-    cats_section = (
-        f'<section class="categories-section section-shell"><div class="section-head">'
-        f'<p class="eyebrow"><span class="eyebrow-line"></span> {esc(content["categories"]["kicker"])}</p>'
-        f'<div class="section-heading-row"><div><h2>{content["categories"]["title"]}</h2></div>'
-        f'<div class="heading-aside"><p>{esc(content["categories"]["lede"])}</p>'
-        f'<a class="arrow-link" href="{esc(content["categories"]["more_href"])}">'
-        f'{esc(content["categories"]["more"])} <span>&rarr;</span></a></div></div>'
-        f'{cats_html}</div>'
-        f'<p class="categories-note"><b>{esc(fill(content["categories"]["note"], {"n": n_categories}))}</b> '
-        f'{esc(content["categories"]["note_sub"])}</p></section>')
+    pb = content["playbooks_section"]
+    pb_rows = "".join(playbook_row(p) for p in playbooks[:6])
+    playbooks_section = (
+        f'<section class="playbooks-section section-shell"><div class="section-head">'
+        f'<p class="eyebrow"><span class="eyebrow-line"></span> {esc(pb["kicker"])}</p>'
+        f'<div class="section-heading-row"><div><h2>{pb["title"]}</h2></div>'
+        f'<div class="heading-aside"><p>{esc(pb["lede"])}</p>'
+        f'<a class="arrow-link" href="{esc(pb["more_href"])}">'
+        f'{esc(pb["more"])} <span>&rarr;</span></a></div></div>'
+        f'<div class="catalog-table-wrap"><table class="catalog-table">'
+        f'<thead><tr><th>Playbook</th><th>Type</th><th>Tags</th><th>Source</th><th></th></tr></thead>'
+        f'<tbody>{pb_rows}</tbody></table></div></section>')
 
     home_body = container("home.html", {
         "hero_eyebrow": esc(h["eyebrow"]), "hero_title": h["title"],
@@ -355,7 +357,7 @@ def build():
         "featured_more": esc(content["featured"]["more"]),
         "featured_more_href": esc(content["featured"]["more_href"]),
         "featured_cards": "".join(card_html(d, f"/deals/{d['slug']}/") for d in top),
-        "categories_section": cats_section,
+        "playbooks_section": playbooks_section,
         "metrics": metrics,
         "faq_kicker": esc(content["faq"]["kicker"]),
         "faq_title": content["faq"]["title"], "faq_lede": esc(content["faq"]["lede"]),
@@ -394,18 +396,29 @@ def build():
                                          f"Browse {label.lower()} in the {brand['name']} directory.",
                                          body, slots(active)))
 
-    # ---- categories ----
-    cp = content["category_page"]
-    cats_body = container("categories.html", {
-        "eyebrow": esc(cp["eyebrow"]), "title": cp["title"], "lede": esc(cp["lede"]),
-        "categories": cats_html,
-        "note": esc(fill(cp["note"], {"n": n_categories})), "note_sub": esc(content["categories"]["note_sub"]),
-        "more": esc(cp["more"]), "more_href": esc(cp["more_href"]),
+    # ---- playbooks ----
+    pp = content["playbooks_page"]
+    types = sorted({p["type"] for p in playbooks})
+    pb_filters = ('<button class="selected" data-cat="all">All playbooks</button>'
+                  + "".join(f'<button data-cat="{esc(t)}">{esc(t)}</button>' for t in types))
+    pb_body = container("playbooks.html", {
+        "hero_eyebrow": esc(pp["hero_eyebrow"]), "hero_title": pp["hero_title"],
+        "hero_lede": esc(pp["hero_lede"]),
+        "search_placeholder": esc(pp["search_placeholder"]),
+        "filters": pb_filters, "count": len(playbooks),
+        "results_label": esc(pp["results_label"]),
+        "empty_title": esc(pp["empty_title"]), "empty_body": esc(pp["empty_body"]),
+        "rows": "".join(playbook_row(p) for p in playbooks),
         "community_cta": cta,
     })
-    write("categories/index.html", page(f"Categories — {brand['name']}",
-                                        "Browse the directory by category.",
-                                        cats_body, slots("/categories/")))
+    write("playbooks/index.html", page(f"Playbooks — {brand['name']}",
+                                       "Open-source GTM playbooks, skill packs and workflows.",
+                                       pb_body, slots("/playbooks/")))
+
+    for p in playbooks:
+        write(f"playbooks/{p['slug']}/index.html",
+              page(f"{p['name']} — {brand['name']}", p["description"],
+                   playbook_detail_html(content, brand, p), slots("/playbooks/")))
 
     # ---- about / community ----
     about_body = container("page.html", {
@@ -470,6 +483,63 @@ def community_body_html(content):
         f'The live URL is <b>{esc(content["placeholder"]["community_url"])}</b> until the owner supplies one.</p></div>'
         f'<p><a class="button button-primary" href="{esc(content["placeholder"]["community_url"])}" '
         'target="_blank" rel="noopener">Open WhatsApp &#8599;</a></p>')
+
+
+def playbook_row(p):
+    tags = ", ".join(p.get("tags") or [])
+    hay = " ".join([p["name"], p["type"], tags, p.get("description") or "", p.get("intro") or ""])
+    return (
+        f'<tr data-type="{esc(p["type"])}" data-search="{esc(hay).lower()}" '
+        f'onclick="location.href=\'/playbooks/{esc(p["slug"])}/\'">'
+        f'<td><div class="catalog-cell-name"><span class="catalog-logo-mono">{esc(p["name"][:1])}</span>'
+        f'<span class="catalog-name"><b>{esc(p["name"])}</b>'
+        f'<span class="catalog-provider">{esc(p["description"][:90])}{"…" if len(p["description"]) > 90 else ""}</span>'
+        f'</span></div></td>'
+        f'<td>{esc(p["type"])}</td>'
+        f'<td>{esc(tags)}</td>'
+        f'<td><a class="source-link" href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener" '
+        f'onclick="event.stopPropagation()">Source &#8599;</a></td>'
+        f'<td><a class="view-label" href="/playbooks/{esc(p["slug"])}/" '
+        f'onclick="event.stopPropagation()">View &#8599;</a></td></tr>')
+
+
+def render_blocks(blocks):
+    out = []
+    for b in blocks:
+        if b["t"] == "p":
+            out.append(f"<p>{b['x']}</p>")
+        elif b["t"] in ("ul", "ol"):
+            tag = b["t"]
+            out.append(f"<{tag}>" + "".join(f"<li>{i}</li>" for i in b["items"]) + f"</{tag}>")
+        elif b["t"] == "code":
+            out.append(f'<pre class="code-block"><code>{b["x"]}</code></pre>')
+        elif b["t"] == "table":
+            rows = b["rows"]
+            if not rows:
+                continue
+            head = "".join(f"<th>{c}</th>" for c in rows[0])
+            body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead>'
+                       f"<tbody>{body}</tbody></table></div>")
+    return "".join(out)
+
+
+def playbook_detail_html(content, brand, p):
+    d = content["playbook_detail"]
+    sections = "".join(
+        f'<section class="detail-section"><p class="detail-section-label">{esc(s["title"])}</p>'
+        f'{render_blocks(s["blocks"])}</section>' for s in p.get("sections") or [])
+    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (p.get("tags") or [])[:6])
+    return container("playbook-detail.html", {
+        "back": esc(d["back"]), "type": esc(p["type"]), "initial": esc(p["name"][:1]),
+        "name": esc(p["name"]), "description": esc(p["description"]), "tags": tags,
+        "intro_label": "Overview", "intro": esc(p.get("intro") or p.get("description") or ""),
+        "install_label": esc(d["install_label"]), "command": esc(p.get("command") or ""),
+        "source_label": esc(d["source_label"]), "repo": esc(p.get("repoUrl") or ""),
+        "page_label": esc(d["page_label"]), "page": esc(p.get("sourceUrl") or ""),
+        "repo_url": esc(p.get("repoUrl") or p.get("sourceUrl") or "#"),
+        "imported_note": esc(d["imported_note"]), "sections": sections,
+    })
 
 
 def detail_html(content, brand, e, kind):

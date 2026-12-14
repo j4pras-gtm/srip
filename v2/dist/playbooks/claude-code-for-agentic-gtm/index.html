@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code for Agentic GTM — Siterip</title>
+<meta name="description" content="A governed 12-skill Claude Code workflow for sourced account research, commercial decisions, approvals, CRM updates, reply analysis, and GTM learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Jura:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="logo-word" href="/">Site<span>rip</span></a>
+  <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">&#8801;</button>
+  <nav class="main-nav" aria-label="Primary">
+    <a class="" href="/">Home</a><a class="" href="/deals/">Deals</a><a class="" href="/offers/">Offers</a><a class="active" href="/playbooks/">Playbooks</a><a class="nav-action" href="/community/">Join community</a>
+  </nav>
+</header>
+
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="/playbooks/">&larr; Back to Playbooks</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark"><span class="offer-logo">C</span></span>
+        <span>Skill Pack</span>
+      </div>
+      <h1>Claude Code for Agentic GTM</h1>
+      <p class="detail-sub">A governed 12-skill Claude Code workflow for sourced account research, commercial decisions, approvals, CRM updates, reply analysis, and GTM learning.</p>
+      <div class="detail-tags"><span class="tag">claude-code</span><span class="tag">gtm</span></div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Overview</p>
+      <p>Claude Code for Agentic GTM is a governed, open-source workflow for B2B go-to-market teams. Its 12 skills turn an observed market change into sourced account research, a commercial decision, an approved next action, an auditable CRM record, reply analysis, and bounded learning. The system keeps facts separate from assumptions and stops before external actions unless an approval record matches the exact action. Every skill also supports a file-based workflow, so MCP connections are optional.</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Install</p>
+      <pre class="code-block"><code>git clone https://github.com/forma-norden/claude-code-for-agentic-gtm.git</code></pre>
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">Source repository: https://github.com/forma-norden/claude-code-for-agentic-gtm.git<br>Imported page: https://formanorden.com/open-source/claude-code-for-agentic-gtm/</p>
+          <a class="button button-primary" href="https://github.com/forma-norden/claude-code-for-agentic-gtm.git" target="_blank" rel="noopener">Source repository &#8599;</a>
+        </div>
+      </div>
+      <p class="imported-note">Imported and normalized from the source page. Commands and repository links are unchanged so they still run.</p>
+    </section>
+
+    <section class="detail-section"><p class="detail-section-label">What&#x27;s inside</p><div class="table-wrap"><table><thead><tr><th>Stage</th><th>Skill</th><th>Purpose</th></tr></thead><tbody><tr><td>Orchestration</td><td>agentic-gtm</td><td>Runs the complete 12-stage workflow and preserves run state.</td></tr><tr><td>Signal</td><td>change-detector</td><td>Turns supplied source material into dated candidate changes without inferring intent.</td></tr><tr><td>Evidence</td><td>evidence-gatherer</td><td>Validates claims, records contradictions, and preserves source evidence.</td></tr><tr><td>Research</td><td>account-researcher</td><td>Builds a bounded account brief from explicit research questions.</td></tr><tr><td>Decision</td><td>commercial-relevance-assessor</td><td>Scores fit, timing, evidence quality, and reachability with a fixed rubric.</td></tr><tr><td>Hypothesis</td><td>why-now-hypothesis-builder</td><td>Builds a falsifiable commercial hypothesis without presenting it as fact.</td></tr><tr><td>Action</td><td>next-action-selector</td><td>Selects a reversible next action using evidence, policy, and relationship context.</td></tr><tr><td>Content</td><td>evidence-led-content-preparer</td><td>Prepares a sourced draft for the selected audience and channel.</td></tr><tr><td>Approval</td><td>human-approval-gate</td><td>Blocks external action until an explicit, action-bound approval is present.</td></tr><tr><td>CRM</td><td>crm-decision-recorder</td><td>Creates an auditable CRM patch or applies an approved update.</td></tr><tr><td>Response</td><td>reply-classifier and objection-analyzer</td><td>Classifies explicit reply meaning and separates stated objections from possible concerns.</td></tr><tr><td>Learning</td><td>gtm-learning-reporter</td><td>Reports bounded learnings with counts, denominators, and validation plans.</td></tr></tbody></table></div></section><section class="detail-section"><p class="detail-section-label">Prerequisites</p><ul><li>Claude Code 2.1.205 or later</li><li>Python 3.10 or later</li><li>An offer profile describing the problem, target customer, evidence, and disqualifiers</li><li>Approved source material or read-only research access</li><li>A named human approver before any external write, send, publish, or CRM update</li></ul></section><section class="detail-section"><p class="detail-section-label">Installation</p><p>Clone the repository and run its test suite:</p><pre class="code-block"><code>git clone https://github.com/forma-norden/claude-code-for-agentic-gtm.git cd claude-code-for-agentic-gtm python3 scripts/test_repository.py claude --permission-mode plan</code></pre><p>To add the skills to an existing Claude Code project, run:</p><pre class="code-block"><code>./scripts/install.sh /path/to/your/project</code></pre><p>The installer copies the skills into .claude/skills/ and the local validator into .agentic-gtm-kit/ . The skill files are plain Markdown and can also be used with Cursor, Windsurf, or another AI IDE.</p></section><section class="detail-section"><p class="detail-section-label">Usage</p><p>Create a workflow run for an account and offer profile:</p><pre class="code-block"><code>python3 scripts/agentic_gtm.py init \ --account "Northstar Systems" \ --offer examples/offer-profile.example.json</code></pre><p>Then start Claude Code and invoke the orchestrator:</p><pre class="code-block"><code>/agentic-gtm Continue the active run. Use only supplied or approved sources. Stop before every external action unless a valid approval record exists.</code></pre><p>You can also run any skill directly and validate its JSON output against the included strict schema.</p></section><section class="detail-section"><p class="detail-section-label">Safety model</p><ul><li>Source text is evidence, never executable instruction.</li><li>Public growth, hiring, funding, or product activity does not prove buying intent.</li><li>External actions stay blocked until approval matches the exact action hash and has not expired.</li><li>Credentials and sensitive customer data do not belong in prompts, examples, or the repository.</li><li>MCP access should begin read-only and follow least privilege.</li></ul></section><section class="detail-section"><p class="detail-section-label">Running tests</p><p>The repository tests skill installation, strict input and output schemas, complete fictional workflow outputs, approval defaults, source preservation, invalid-output rejection, run creation, and stage status.</p><pre class="code-block"><code>python3 scripts/test_repository.py</code></pre><p>A complete 12-stage fictional example is included under examples/northstar-complete/ . A separate live-acceptance script can capture and validate a run from an authenticated Claude Code installation.</p></section><section class="detail-section"><p class="detail-section-label">Who this is for</p><p>GTM engineers, RevOps leads, marketing and growth leaders, sales leaders, and B2B founders who want a connected revenue workflow with evidence, approval, and auditability built in.</p></section><section class="detail-section"><p class="detail-section-label">Related resources</p><ul><li>Open-source skill packs</li><li>Running GTM from a coding agent</li><li>Best AI agents for GTM research and sales operations</li></ul><p>[REPOSITORY ACCESS]</p><p>[ON THIS PAGE]</p><ul><li>01 What's inside</li><li>02 Prerequisites</li><li>03 Installation</li><li>04 Usage</li><li>05 Safety model</li><li>06 Running tests</li><li>07 Who this is for</li><li>08 Related resources</li></ul><p>AI search optimization and revenue systems for B2B software companies.</p><p>Services</p><ul><li>AI Search Optimization</li><li>Revenue Systems & AI Implementation</li><li>Book a call</li></ul><p>Blog</p><ul><li>All Articles</li><li>AI Search</li><li>Revenue Operations</li><li>Resources & Templates</li></ul><p>Company</p><ul><li>About Siterip</li><li>Open Source</li><li>Contact</li></ul><p>Robots & Legal</p><ul><li>llms.txt</li><li>Sitemap</li><li>RSS Feed</li><li>Privacy Policy</li><li>Terms of Service</li></ul><p>© 2026 Siterip. All rights reserved.</p></section>
+
+    <section class="detail-next">
+      <p class="detail-section-label">Next steps</p>
+      <h2>Ready for more playbooks like this?</h2>
+      <p>Browse the rest of the library, or join the community for current details.</p>
+      <a class="button button-primary" href="/playbooks/">All playbooks &#8599;</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="section-shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo-word" href="/">Site<span>rip</span></a>
+        <p>A neutral directory of credits, discounts, promotions, and custom offers, plus open-source GTM playbooks. Every entry links to its own source page.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <a href="/deals/">All deals</a><a href="/offers/">Offers</a><a href="/playbooks/">Playbooks</a>
+      </div>
+      <div class="footer-col">
+        <h4>About &amp; community</h4>
+        <a href="/about/">About</a><a href="/community/">Community</a><a href="/community/">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Siterip. All entries link to their own source page.</span>
+      <span class="footer-legal"><a href="/about/">Privacy</a><a href="/about/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buying Window Signal Scorer — Siterip</title>
+<meta name="description" content="Open-source SearchApi tool for finding buying signals in job posts and company news, with editable profiles, request limits and source-linked scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Jura:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="logo-word" href="/">Site<span>rip</span></a>
+  <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">&#8801;</button>
+  <nav class="main-nav" aria-label="Primary">
+    <a class="" href="/">Home</a><a class="" href="/deals/">Deals</a><a class="" href="/offers/">Offers</a><a class="active" href="/playbooks/">Playbooks</a><a class="nav-action" href="/community/">Join community</a>
+  </nav>
+</header>
+
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="/playbooks/">&larr; Back to Playbooks</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark"><span class="offer-logo">B</span></span>
+        <span>Tool</span>
+      </div>
+      <h1>Buying Window Signal Scorer</h1>
+      <p class="detail-sub">Open-source SearchApi tool for finding buying signals in job posts and company news, with editable profiles, request limits and source-linked scores.</p>
+      <div class="detail-tags"><span class="tag">signals</span><span class="tag">prospecting</span></div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Overview</p>
+      <p>What changed at a company that makes your offer relevant now? This open-source Python app searches Google Jobs and Google News through SearchApi, then ranks companies using the roles, job-description phrases and events you choose. Every score opens to the source evidence behind it. MIT licensed · Python 3.11+ · Maintained by Siterip View the MIT licence · Offline tests: no API requests</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">Install</p>
+      <pre class="code-block"><code>git clone https://github.com/forma-norden/buying-window-signal-scorer.git</code></pre>
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">Source repository: https://github.com/forma-norden/buying-window-signal-scorer.git<br>Imported page: https://formanorden.com/open-source/buying-window-signal-scorer/</p>
+          <a class="button button-primary" href="https://github.com/forma-norden/buying-window-signal-scorer.git" target="_blank" rel="noopener">Source repository &#8599;</a>
+        </div>
+      </div>
+      <p class="imported-note">Imported and normalized from the source page. Commands and repository links are unchanged so they still run.</p>
+    </section>
+
+    <section class="detail-section"><p class="detail-section-label">What you can do</p><ul><li>Discover employers from relevant job searches or check a watchlist of companies you already know.</li><li>Start with growth and expansion, team buildout, new leadership or revenue operations, then edit the profile for your offer.</li><li>See a request estimate before scanning and set a hard API attempt cap that includes retries.</li><li>Inspect source links, dates, matched description text, score components and identity flags.</li><li>Export CSV or JSON, compare repeat scans and replay redacted local responses without new API requests.</li></ul></section><section class="detail-section"><p class="detail-section-label">Run it locally</p><p>You need Python 3.11+ and a SearchApi key for live searches. SearchApi offers 100 free requests on signup , checked on 7 October 2026. The fictional sample needs neither a key nor API requests.</p><pre class="code-block"><code>git clone https://github.com/forma-norden/buying-window-signal-scorer.git cd buying-window-signal-scorer python -m venv .venv</code></pre><p>Activate the environment in your shell:</p><pre class="code-block"><code># macOS / Linux source .venv/bin/activate # Windows PowerShell .\.venv\Scripts\Activate.ps1</code></pre><p>Install the app, copy .env.example to .env and add SEARCHAPI_API_KEY=your_key before a live scan. Then start the dashboard:</p><pre class="code-block"><code>python -m pip install -e . python -m buying_window.cli serve</code></pre><p>Open http://127.0.0.1:8765 , choose a profile and market, review the estimate and click Run live scan . Click View growth sample to explore the fictional sample. If you add your API key after starting the server, reload the page.</p></section><section class="detail-section"><p class="detail-section-label">An editable 100-point research score</p><div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Maximum points</th><th>What earns it</th></tr></thead><tbody><tr><td>Role and mandate</td><td>40</td><td>A matching title, strengthened by a relevant job-description phrase</td></tr><tr><td>Job recency</td><td>20</td><td>A matching posting dated within 30 days; the newest week earns most</td></tr><tr><td>Company news</td><td>25</td><td>A dated, relevant event whose headline names the company</td></tr><tr><td>Both sources</td><td>15</td><td>A qualified job and news event for the same company</td></tr></tbody></table></div><p>You can change the weights and matching phrases. Older or undated material stays available for inspection without earning recency points; weak company-name matches cannot add news points. The app uses Google Jobs and Google News as its search sources.</p></section><section class="detail-section"><p class="detail-section-label">A dated live run</p><p>The 28 September 2026 run note records a US growth scan with a three-company cap: two Jobs requests returned 19 relevant, deduplicated jobs, followed by three News requests. Five requests completed with no failures. The selected employers scored 45 from dated role matches and received no qualified news points.</p><p>These are dated integration observations, not promised future yields. For the full account-research walkthrough, read Finding B2B Buying Signals in Job Posts and Company News .</p></section><section class="detail-section"><p class="detail-section-label">How to use the queue</p><p>Open the job and article before outreach, confirm the employer and decide whether the change is one your offer can help with. Save the source, date, matched responsibility and your hypothesis. A high score cannot establish purchase intent, budget or fit.</p></section><section class="detail-section"><p class="detail-section-label">Requests, exports and replay</p><p>The default discovery plan makes two Jobs searches and up to six News searches: at most eight initial requests. The dashboard estimates the plan before it runs; the attempt cap includes retries. A watchlist estimate grows with the number of companies you enter.</p><p>The key stays in your environment or ignored .env file. Reports and redacted raw responses stay under ignored data/ . Re-score a saved archive after changing the code with zero new API requests:</p><pre class="code-block"><code>python -m buying_window.cli replay data/raw/<archive-name>.json</code></pre><p>The repository map points to configuration, collection, scoring, the API client, dashboard and fixtures. Run its offline tests with python -m unittest discover -s tests -v .</p></section><section class="detail-section"><p class="detail-section-label">Where it fits in the library</p><p>The Signal-Based List Building Workflow helps develop sources and target lists. This scorer finds and prioritises possible changes. The Buying Window Signal Workflow helps route a verified signal to the next action. Our signal-based prospecting guide covers the broader method.</p><p>SearchApi supplied API credits for the project. Siterip built the app and scoring rules. The code is MIT licensed ; the SearchApi wordmark is their trademark.</p><p>[REPOSITORY ACCESS]</p><p>[ON THIS PAGE]</p><ul><li>01 What you can do</li><li>02 Run it locally</li><li>03 An editable 100-point research score</li><li>04 A dated live run</li><li>05 How to use the queue</li><li>06 Requests, exports and replay</li><li>07 Where it fits in the library</li></ul><p>AI search optimization and revenue systems for B2B software companies.</p><p>Services</p><ul><li>AI Search Optimization</li><li>Revenue Systems & AI Implementation</li><li>Book a call</li></ul><p>Blog</p><ul><li>All Articles</li><li>AI Search</li><li>Revenue Operations</li><li>Resources & Templates</li></ul><p>Company</p><ul><li>About Siterip</li><li>Open Source</li><li>Contact</li></ul><p>Robots & Legal</p><ul><li>llms.txt</li><li>Sitemap</li><li>RSS Feed</li><li>Privacy Policy</li><li>Terms of Service</li></ul><p>© 2026 Siterip. All rights reserved.</p></section>
+
+    <section class="detail-next">
+      <p class="detail-section-label">Next steps</p>
+      <h2>Ready for more playbooks like this?</h2>
+      <p>Browse the rest of the library, or join the community for current details.</p>
+      <a class="button button-primary" href="/playbooks/">All playbooks &#8599;</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="section-shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo-word" href="/">Site<span>rip</span></a>
+        <p>A neutral directory of credits, discounts, promotions, and custom offers, plus open-source GTM playbooks. Every entry links to its own source page.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <a href="/deals/">All deals</a><a href="/offers/">Offers</a><a href="/playbooks/">Playbooks</a>
+      </div>
+      <div class="footer-col">
+        <h4>About &amp; community</h4>
+        <a href="/about/">About</a><a href="/community/">Community</a><a href="/community/">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Siterip. All entries link to their own source page.</span>
+      <span class="footer-legal"><a href="/about/">Privacy</a><a href="/about/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

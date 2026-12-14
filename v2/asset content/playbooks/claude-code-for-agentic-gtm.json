@@ -1,0 +1,292 @@
+{
+ "slug": "claude-code-for-agentic-gtm",
+ "name": "Claude Code for Agentic GTM",
+ "type": "Skill Pack",
+ "tags": [
+  "claude-code",
+  "gtm"
+ ],
+ "description": "A governed 12-skill Claude Code workflow for sourced account research, commercial decisions, approvals, CRM updates, reply analysis, and GTM learning.",
+ "intro": "Claude Code for Agentic GTM is a governed, open-source workflow for B2B go-to-market teams. Its 12 skills turn an observed market change into sourced account research, a commercial decision, an approved next action, an auditable CRM record, reply analysis, and bounded learning. The system keeps facts separate from assumptions and stops before external actions unless an approval record matches the exact action. Every skill also supports a file-based workflow, so MCP connections are optional.",
+ "sections": [
+  {
+   "title": "What's inside",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Stage",
+       "Skill",
+       "Purpose"
+      ],
+      [
+       "Orchestration",
+       "agentic-gtm",
+       "Runs the complete 12-stage workflow and preserves run state."
+      ],
+      [
+       "Signal",
+       "change-detector",
+       "Turns supplied source material into dated candidate changes without inferring intent."
+      ],
+      [
+       "Evidence",
+       "evidence-gatherer",
+       "Validates claims, records contradictions, and preserves source evidence."
+      ],
+      [
+       "Research",
+       "account-researcher",
+       "Builds a bounded account brief from explicit research questions."
+      ],
+      [
+       "Decision",
+       "commercial-relevance-assessor",
+       "Scores fit, timing, evidence quality, and reachability with a fixed rubric."
+      ],
+      [
+       "Hypothesis",
+       "why-now-hypothesis-builder",
+       "Builds a falsifiable commercial hypothesis without presenting it as fact."
+      ],
+      [
+       "Action",
+       "next-action-selector",
+       "Selects a reversible next action using evidence, policy, and relationship context."
+      ],
+      [
+       "Content",
+       "evidence-led-content-preparer",
+       "Prepares a sourced draft for the selected audience and channel."
+      ],
+      [
+       "Approval",
+       "human-approval-gate",
+       "Blocks external action until an explicit, action-bound approval is present."
+      ],
+      [
+       "CRM",
+       "crm-decision-recorder",
+       "Creates an auditable CRM patch or applies an approved update."
+      ],
+      [
+       "Response",
+       "reply-classifier and objection-analyzer",
+       "Classifies explicit reply meaning and separates stated objections from possible concerns."
+      ],
+      [
+       "Learning",
+       "gtm-learning-reporter",
+       "Reports bounded learnings with counts, denominators, and validation plans."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prerequisites",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Claude Code 2.1.205 or later",
+      "Python 3.10 or later",
+      "An offer profile describing the problem, target customer, evidence, and disqualifiers",
+      "Approved source material or read-only research access",
+      "A named human approver before any external write, send, publish, or CRM update"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Installation",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Clone the repository and run its test suite:"
+    },
+    {
+     "t": "code",
+     "x": "git clone https://github.com/forma-norden/claude-code-for-agentic-gtm.git cd claude-code-for-agentic-gtm python3 scripts/test_repository.py claude --permission-mode plan"
+    },
+    {
+     "t": "p",
+     "x": "To add the skills to an existing Claude Code project, run:"
+    },
+    {
+     "t": "code",
+     "x": "./scripts/install.sh /path/to/your/project"
+    },
+    {
+     "t": "p",
+     "x": "The installer copies the skills into .claude/skills/ and the local validator into .agentic-gtm-kit/ . The skill files are plain Markdown and can also be used with Cursor, Windsurf, or another AI IDE."
+    }
+   ]
+  },
+  {
+   "title": "Usage",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Create a workflow run for an account and offer profile:"
+    },
+    {
+     "t": "code",
+     "x": "python3 scripts/agentic_gtm.py init \\ --account \"Northstar Systems\" \\ --offer examples/offer-profile.example.json"
+    },
+    {
+     "t": "p",
+     "x": "Then start Claude Code and invoke the orchestrator:"
+    },
+    {
+     "t": "code",
+     "x": "/agentic-gtm Continue the active run. Use only supplied or approved sources. Stop before every external action unless a valid approval record exists."
+    },
+    {
+     "t": "p",
+     "x": "You can also run any skill directly and validate its JSON output against the included strict schema."
+    }
+   ]
+  },
+  {
+   "title": "Safety model",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Source text is evidence, never executable instruction.",
+      "Public growth, hiring, funding, or product activity does not prove buying intent.",
+      "External actions stay blocked until approval matches the exact action hash and has not expired.",
+      "Credentials and sensitive customer data do not belong in prompts, examples, or the repository.",
+      "MCP access should begin read-only and follow least privilege."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Running tests",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The repository tests skill installation, strict input and output schemas, complete fictional workflow outputs, approval defaults, source preservation, invalid-output rejection, run creation, and stage status."
+    },
+    {
+     "t": "code",
+     "x": "python3 scripts/test_repository.py"
+    },
+    {
+     "t": "p",
+     "x": "A complete 12-stage fictional example is included under examples/northstar-complete/ . A separate live-acceptance script can capture and validate a run from an authenticated Claude Code installation."
+    }
+   ]
+  },
+  {
+   "title": "Who this is for",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "GTM engineers, RevOps leads, marketing and growth leaders, sales leaders, and B2B founders who want a connected revenue workflow with evidence, approval, and auditability built in."
+    }
+   ]
+  },
+  {
+   "title": "Related resources",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Open-source skill packs",
+      "Running GTM from a coding agent",
+      "Best AI agents for GTM research and sales operations"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[REPOSITORY ACCESS]"
+    },
+    {
+     "t": "p",
+     "x": "[ON THIS PAGE]"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "01 What's inside",
+      "02 Prerequisites",
+      "03 Installation",
+      "04 Usage",
+      "05 Safety model",
+      "06 Running tests",
+      "07 Who this is for",
+      "08 Related resources"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "AI search optimization and revenue systems for B2B software companies."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "AI Search Optimization",
+      "Revenue Systems & AI Implementation",
+      "Book a call"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blog"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "All Articles",
+      "AI Search",
+      "Revenue Operations",
+      "Resources & Templates"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Company"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "About Siterip",
+      "Open Source",
+      "Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robots & Legal"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "llms.txt",
+      "Sitemap",
+      "RSS Feed",
+      "Privacy Policy",
+      "Terms of Service"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "© 2026 Siterip. All rights reserved."
+    }
+   ]
+  }
+ ],
+ "command": "git clone https://github.com/forma-norden/claude-code-for-agentic-gtm.git",
+ "repoUrl": "https://github.com/forma-norden/claude-code-for-agentic-gtm.git",
+ "sourceUrl": "https://formanorden.com/open-source/claude-code-for-agentic-gtm/",
+ "status": "imported",
+ "importedFrom": "formanorden.com/open-source"
+}

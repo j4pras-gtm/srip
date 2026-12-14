@@ -1,0 +1,280 @@
+{
+ "slug": "sdr-operations-playbook",
+ "name": "SDR Operations Playbook",
+ "type": "Workflow",
+ "tags": [
+  "sdr",
+  "operations"
+ ],
+ "description": "Operational standards, call scripts, and daily SDR workflows to scale outbound without quality decay. Free and open-source.",
+ "intro": "Core operational rules, cold call scripts, and daily workflows for B2B Sales Development Representatives. Establish strict standards to ensure high-volume outbound doesn't devolve into low-quality spam.",
+ "sections": [
+  {
+   "title": "What's inside",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "File",
+       "What it does"
+      ],
+      [
+       ".agents/skills/SKILL.md",
+       "Orchestrator and routing logic"
+      ],
+      [
+       ".agents/skills/sdr-outbound-writing-rules.md",
+       "Writing frameworks, limits, and anti-patterns"
+      ],
+      [
+       ".agents/skills/sdr-cold-call-scripts.md",
+       "Openers, objection handling, and voicemail templates"
+      ],
+      [
+       ".agents/skills/sdr-daily-workflow-operator.md",
+       "Daily execution rhythm and timeboxing"
+      ],
+      [
+       ".agents/skills/sdr-prompt-library.md",
+       "AI prompts for pre-call research and email drafting"
+      ],
+      [
+       ".agents/skills/sdr-metrics-benchmarks.md",
+       "Activity metrics, ramp timelines, and conversion data"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prerequisites",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "CRM and dialing software",
+      "AI IDE (Claude Code, Cursor, Windsurf)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Installation",
+   "blocks": []
+  },
+  {
+   "title": "Cursor, Windsurf, or Generic AI IDE",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/sdr-operations-playbook",
+      "Copy the .agents/skills/ directory into your project's .agents/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Claude Code",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Clone the repo: git clone https://github.com/forma-norden/sdr-operations-playbook",
+      "Copy the .agents/skills/ directory into your project's .claude/skills/ folder."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Usage",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Load the orchestrator in your IDE and state your goal. For example: Generate a cold call opener for a VP of Marketing."
+    }
+   ]
+  },
+  {
+   "title": "Running tests",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use the prompt tests in tests/ to validate expected behavior and edge cases before deployment."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "tests/README.md in sdr-operations-playbook",
+      "Load each skill and run the corresponding test prompt",
+      "Compare output against the validation checklist before rollout"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who this is for",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "GTM engineers, RevOps leads, VP Sales, and founders at B2B companies with 50 to 500 employees who are building or consolidating their outbound infrastructure and want to reduce tool sprawl through better-engineered GTM systems."
+    }
+   ]
+  },
+  {
+   "title": "Ecosystem connections",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This repository is designed to work as part of the Siterip open-source GTM ecosystem."
+    }
+   ]
+  },
+  {
+   "title": "Works with",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Repo",
+       "Relationship",
+       "When to use together"
+      ],
+      [
+       "gtm-plays-collection",
+       "Upstream",
+       "SDRs execute the plays defined in the plays collection using the workflows defined here."
+      ],
+      [
+       "cold-email-copy-playbook",
+       "Parallel",
+       "The copy framework rules defined here dictate how the templates in the copy playbook are customized."
+      ],
+      [
+       "outbound-personalization-playbook",
+       "Upstream",
+       "Research frameworks from that playbook feed directly into the execution blocks defined in this playbook."
+      ],
+      [
+       "linkedin-profile-dm-conversion-playbook",
+       "Parallel",
+       "Extends the multi-channel approach from email/call into social selling."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Suggested skill chains",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "The Complete Outbound Setup: sdr-daily-workflow-operator (set the schedule) > personalization-research-framework (do the research) > sdr-cold-call-scripts + sdr-outbound-writing-rules (execute the outreach).",
+      "Fixing SDR Performance: sdr-metrics-benchmarks (find the leak) > sdr-prompt-library (build tools to fix it)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Related resources",
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      "Open-source workflows",
+      "Outbound agency vs SDR",
+      "State of B2B outbound report"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[REPOSITORY ACCESS]"
+    },
+    {
+     "t": "p",
+     "x": "[ON THIS PAGE]"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "01 What's inside",
+      "02 Prerequisites",
+      "03 Installation",
+      "04 Usage",
+      "05 Running tests",
+      "06 Who this is for",
+      "07 Ecosystem connections",
+      "08 Related resources"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "AI search optimization and revenue systems for B2B software companies."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "AI Search Optimization",
+      "Revenue Systems & AI Implementation",
+      "Book a call"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blog"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "All Articles",
+      "AI Search",
+      "Revenue Operations",
+      "Resources & Templates"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Company"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "About Siterip",
+      "Open Source",
+      "Contact"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robots & Legal"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "llms.txt",
+      "Sitemap",
+      "RSS Feed",
+      "Privacy Policy",
+      "Terms of Service"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "© 2026 Siterip. All rights reserved."
+    }
+   ]
+  }
+ ],
+ "command": "git clone https://github.com/forma-norden/sdr-operations-playbook.git",
+ "repoUrl": "https://github.com/forma-norden/sdr-operations-playbook.git",
+ "sourceUrl": "https://formanorden.com/open-source/sdr-operations-playbook/",
+ "status": "imported",
+ "importedFrom": "formanorden.com/open-source"
+}

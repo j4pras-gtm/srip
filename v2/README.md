@@ -25,22 +25,38 @@ Same data as v1. Different chassis, design system and page structure.
   Space Grotesk + DM Sans. Header type is deliberately large (logo 33px, nav 24px).
 - **Colour**: aqua `#2BDFDC` primary, `#0EA5A4` strong, slate `#374151` secondary,
   pale aqua `#EDFDFC` soft surfaces, `#040404` on-surface.
-- **Nav**: Home, Deals, Offers, Categories, Join community. About and Community
+- **Nav**: Home, Deals, Offers, Playbooks, Join community. About and Community
   live in the footer only.
 - **Home**: hero → pale-aqua provider band → top-ten deal cards (5-up, then 4/3/2)
-  → featured-plus-supporting categories → bordered metrics strip → FAQ → dark
-  community CTA.
+  → playbooks table (first six) → bordered metrics strip → FAQ → dark community CTA.
 - **Catalog**: `/deals` and `/offers` are tables (Deal / Value / Duration /
   Category / View), with search, category filters, result count and a
   "Normalized JSON" status. Horizontal scroll below the table's min width.
 - **Detail**: About → Deal specs → Rules → Details (+ "What you get" + Redeem
   block with the official source URL) → Next steps (community). No numeric labels.
-- **Category page**: same featured-plus-supporting structure as the home section.
+- **Playbooks**: `/playbooks` is a table catalog (Playbook / Type / Tags /
+  Source / View) with search and type filters, plus a detail page per playbook
+  carrying the imported content (install command, source repository, and the
+  normalized sections — paragraphs, lists, code, tables).
 
 ## Theme
 
 Edit `design/tokens.json` and rebuild. `chassis/build.py` compiles it to
 `dist/assets/theme.css`; no component, container or content file changes.
+
+## Playbook data
+
+`asset content/playbooks.json` is the catalog index; `asset content/playbooks/<slug>.json`
+is the full record used on the detail page. 18 playbooks were imported from a public
+open-source GTM hub and normalized into this data layer.
+
+Debranding: the site presents these as Siterip playbooks — no source brand in any
+displayed prose (verified zero brand mentions in names, descriptions, intros, or
+sections). Install commands and repository URLs are left verbatim on purpose:
+they are functional, and changing them would break the clone commands. The detail
+page shows the repository and the imported page as provenance.
+
+Append a record to both files to add a playbook — no template or route change.
 
 ## Data
 
