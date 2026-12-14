@@ -33,6 +33,33 @@ required keys) — 136-word details, 16 benefits, 6 restrictions, provenance kep
 
 `--dry-run` needs no LLM at all and runs under plain `node`.
 
+## Segmented runs (deals + offers + playbooks)
+
+`--type auto` classifies every candidate before normalizing it, then emits one
+bucketed file. Heuristics catch obvious repositories/skill packs first; the LLM
+only classifies what the heuristics can't place.
+
+```bash
+node pipeline/deal-processor.mjs \
+  --input https://github.com/dakshshah96/awesome-startup-credits \
+  --input https://example.com/open-source \
+  --type auto --format canonical \
+  --out pipeline/out/segmented.json
+# -> { run: { counts: { deals, offers, playbooks } },
+#      buckets: { deals: [...], offers: [...], playbooks: [...] } }
+```
+
+`--type deal|offer|playbook` forces a bucket and keeps the flat output.
+
+Import routes each bucket to its own staging directory:
+
+```bash
+node pipeline/import-canonical.mjs --in pipeline/out/segmented.json --stage --batch batch-2026-12-15-1
+# asset content/staging/deals/<slug>.json
+# asset content/staging/offers/<slug>.json
+# asset content/staging/playbooks/<slug>.json
+```
+
 ## Run it
 
 ```bash
