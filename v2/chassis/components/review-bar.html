@@ -1,0 +1,13 @@
+<section class="review-bar" data-state="{{state}}">
+  <div class="review-head">
+    <span class="review-badge review-badge-{{state}}">{{state_label}}</span>
+    <span class="review-meta">{{meta}}</span>
+  </div>
+  {{note_block}}
+  <div class="review-actions">
+    <a class="review-btn review-accept" href="{{accept_href}}">{{accept_label}}</a>
+    <a class="review-btn review-reject" href="{{reject_href}}">{{reject_label}}</a>
+    <a class="review-btn review-rewrite" href="{{rewrite_href}}">{{rewrite_label}}</a>
+  </div>
+  <p class="review-hint">{{hint}}</p>
+</section>

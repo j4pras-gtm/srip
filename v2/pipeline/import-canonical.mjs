@@ -22,6 +22,7 @@
 
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,6 +30,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEALS = resolve(ROOT, "asset content/deals");
 const INDEX = resolve(ROOT, "asset content/deals.json");
 const REVIEW = resolve(ROOT, "asset content/review");
+const STAGING = resolve(ROOT, "asset content/staging");
+
+const CATEGORY_LABELS = {
+  cloud: "Cloud & infra", ai: "AI & data", devtools: "Developer tools",
+  growth: "Growth & ops", bundle: "Bundles", "startup-program": "Startup program",
+  analytics: "Analytics", business: "Business suites", other: "Other",
+};
 
 const CATEGORY_KEYS = {
   "cloud & infra": "cloud", "cloud credits": "cloud", "cloud infrastructure": "cloud",
@@ -37,12 +45,14 @@ const CATEGORY_KEYS = {
 };
 
 function parseArgs(argv) {
-  const args = { inputs: [], force: false, dryRun: false };
+  const args = { inputs: [], force: false, dryRun: false, stage: false, batch: "" };
   for (let i = 0; i < argv.length; i += 1) {
     const t = argv[i];
     if (t === "--in" || t === "-i") args.inputs.push(argv[++i]);
     else if (t === "--force") args.force = true;
     else if (t === "--dry-run") args.dryRun = true;
+    else if (t === "--stage") args.stage = true;
+    else if (t === "--batch") args.batch = argv[++i] || "";
     else if (t === "--help" || t === "-h") { args.help = true; }
     else throw new Error(`Unknown argument: ${t}`);
   }
@@ -83,7 +93,7 @@ function fromCanonical(item, importedFrom) {
     description: item.summary || "",
     value: item.value?.raw || "Not specified",
     valueLabel: item.value?.label || "",
-    category: item.classification?.category || "Other",
+    category: CATEGORY_LABELS[categoryKeyFor(item.classification?.category)] || item.classification?.category || "Other",
     categoryKey: categoryKeyFor(item.classification?.category),
     duration: item.terms?.duration || "Not specified",
     stage: item.classification?.stage || "Not specified",
@@ -166,7 +176,7 @@ async function main() {
   const index = await readIndex();
   const bySlug = new Map(index.map((row) => [row.slug, row]));
 
-  const stats = { published: 0, queued: 0, skipped: 0, failed: 0 };
+  const stats = { published: 0, queued: 0, skipped: 0, failed: 0, staged: 0 };
   const failures = [];
 
   for (const input of args.inputs) {
@@ -192,6 +202,25 @@ async function main() {
       const dest = resolve(DEALS, `${record.slug}.json`);
       const reviewRequired = record.humanReviewRequired;
 
+      if (args.stage) {
+        const prev = existsSync(resolve(STAGING, `${record.slug}.state.json`))
+          ? JSON.parse(await readFile(resolve(STAGING, `${record.slug}.state.json`), "utf8")) : {};
+        const iteration = (Number(prev.iteration) || 0) + 1;
+        const hash = createHash("sha256").update(JSON.stringify(record)).digest("hex");
+        stats.staged++;
+        if (args.dryRun) continue;
+        await mkdir(STAGING, { recursive: true });
+        await writeFile(resolve(STAGING, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
+        await writeFile(resolve(STAGING, `${record.slug}.state.json`), JSON.stringify({
+          slug: record.slug, state: "pending", iteration,
+          batch: args.batch || prev.batch || "",
+          contentHash: `sha256:${hash}`,
+          note: prev.note || "", pr: prev.pr || "",
+          updatedAt: new Date().toISOString(),
+        }, null, 2) + "\n");
+        continue;
+      }
+
       if (reviewRequired) {
         stats.queued++;
         if (!args.dryRun) await writeFile(resolve(REVIEW, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
@@ -216,7 +245,7 @@ async function main() {
   if (!args.dryRun) {
     await writeFile(INDEX, JSON.stringify([...bySlug.values()], null, 2) + "\n");
   }
-  console.log(`import: published=${stats.published} queued_for_review=${stats.queued} skipped_existing=${stats.skipped} failed=${stats.failed}${args.dryRun ? " (dry run)" : ""}`);
+  console.log(`import: published=${stats.published} staged=${stats.staged} queued_for_review=${stats.queued} skipped_existing=${stats.skipped} failed=${stats.failed}${args.dryRun ? " (dry run)" : ""}`);
   if (failures.length) console.log(JSON.stringify(failures, null, 2));
 }
 

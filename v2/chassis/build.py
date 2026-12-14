@@ -11,6 +11,7 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,12 @@ CHASSIS = ROOT / "chassis"
 CONTENT = ROOT / "site content"
 ASSETS = ROOT / "asset content"
 DIST = ROOT / "dist"
+STAGING_DIST = ROOT / "dist-staging"
+
+# `--staging` renders the approval view: approved records + pending blocks from
+# asset content/staging/, written to dist-staging/ so production is untouched.
+STAGING = "--staging" in sys.argv
+OUT = STAGING_DIST if STAGING else DIST
 
 CATEGORIES = {
     "cloud":    ("Cloud & infra",   "Compute, storage, deployment, and infrastructure deals."),
@@ -184,6 +191,24 @@ def normalize(r, kind):
     }
 
 
+def load_staged():
+    """Pending blocks from asset content/staging/, each with its review state."""
+    out = []
+    d = ASSETS / "staging"
+    if not d.exists():
+        return out
+    for f in sorted(d.glob("*.json")):
+        if f.name.endswith(".state.json"):
+            continue
+        rec = load_json(f, {})
+        if not rec:
+            continue
+        slug = rec.get("slug") or f.stem
+        out.append({**rec, "staged": True, "kind": rec.get("kind") or "deals",
+                    "state": load_json(d / f"{slug}.state.json", {})})
+    return out
+
+
 def provider_mark(e, cls=""):
     if e.get("logo"):
         return (f'<span class="cover-mark"><img src="/assets/icons/{esc(e["logo"])}.svg" '
@@ -281,15 +306,21 @@ def build():
     deals = load_entries("deals")
     offers = load_entries("offers")
     playbooks = load_json(ASSETS / "playbooks.json", [])
+    staged = load_staged() if STAGING else []
 
-    if DIST.exists():
-        shutil.rmtree(DIST, ignore_errors=True)
-    (DIST / "assets" / "icons").mkdir(parents=True, exist_ok=True)
+    if OUT.exists():
+        shutil.rmtree(OUT, ignore_errors=True)
+    (OUT / "assets" / "icons").mkdir(parents=True, exist_ok=True)
     for svg in (CHASSIS / "assets" / "icons").glob("*.svg"):
-        shutil.copy2(svg, DIST / "assets" / "icons" / svg.name)
+        shutil.copy2(svg, OUT / "assets" / "icons" / svg.name)
     for f in ("site.css", "app.js"):
-        shutil.copy2(CHASSIS / "assets" / f, DIST / "assets" / f)
-    (DIST / "assets" / "theme.css").write_text(build_theme(tokens), encoding="utf-8")
+        shutil.copy2(CHASSIS / "assets" / f, OUT / "assets" / f)
+    (OUT / "assets" / "theme.css").write_text(build_theme(tokens), encoding="utf-8")
+
+    def write(path, html_text):
+        p = OUT / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html_text, encoding="utf-8")
 
     def slots(active):
         return {
@@ -307,11 +338,6 @@ def build():
             "legal": "".join(f'<a href="{esc(i["href"])}">{esc(i["label"])}</a>'
                              for i in content["footer"]["legal"]),
         }
-
-    def write(path, html_text):
-        p = DIST / path
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html_text, encoding="utf-8")
 
     # ---- home ----
     h = content["hero"]
@@ -440,8 +466,16 @@ def build():
     for kind, entries in (("deals", deals), ("offers", offers)):
         for e in entries:
             write(f"{kind}/{e['slug']}/index.html",
-                  page(f"{e['name']} — {brand['name']}", e["headline"],
+                  page(f"{e.get('name','')} — {brand['name']}", e.get("headline") or "",
                        detail_html(content, brand, e, kind), slots("")))
+
+    # ---- staged blocks (approval view) ----
+    for e in staged:
+        kind = e["kind"]
+        write(f"{kind}/{e['slug']}/index.html",
+              page(f"[staged] {e.get('name','')} — {brand['name']}", e.get("headline") or "",
+                   detail_html(content, brand, e, kind, review=e.get("state") or {}),
+                   slots("")))
 
     # ---- aliases ----
     for src, dst in (("credits", "deals"), ("products", "offers"), ("contact", "community")):
@@ -451,7 +485,7 @@ def build():
               f'<link rel="canonical" href="/{dst}/"></head>'
               f'<body><p>Redirecting to <a href="/{dst}/">/{dst}/</a>&hellip;</p></body></html>')
 
-    print(f"dist ready: deals={len(deals)} offers={len(offers)} -> {DIST}")
+    print(f"dist ready: deals={len(deals)} offers={len(offers)} staged={len(staged)} -> {OUT}")
 
 
 def about_body_html():
@@ -542,32 +576,65 @@ def playbook_detail_html(content, brand, p):
     })
 
 
-def detail_html(content, brand, e, kind):
+def review_bar_html(state):
+    """Approval bar for a staged block. Decision links come from the state file."""
+    slug = state.get("slug") or ""
+    st = state.get("state") or "pending"
+    labels = {"pending": "Awaiting review", "approved": "Accepted", "rejected": "Rejected",
+              "rewrite": "Rewrite requested", "stale": "Stale — re-review needed"}
+    pr = state.get("pr") or ""
+    base = pr or "#"
+    meta = []
+    if state.get("batch"):
+        meta.append(esc(str(state["batch"])))
+    if state.get("iteration") and int(state["iteration"]) > 1:
+        meta.append(f"iteration {state['iteration']}")
+    note = state.get("note") or ""
+    note_block = (f'<p class="review-note"><b>Rewrite request:</b> {esc(note)}</p>'
+                  if note else "")
+    hint = ("This is a staged block. It is not on the production site."
+            + (f' Decision record: <a href="{esc(base)}" target="_blank" rel="noopener">{esc(base)}</a>'
+               if pr else " Decision link not set yet."))
+    return component("review-bar.html", {
+        "state": esc(st), "state_label": esc(labels.get(st, st)),
+        "meta": " · ".join(meta), "note_block": note_block,
+        "accept_href": esc(base), "reject_href": esc(base), "rewrite_href": esc(base),
+        "accept_label": "Accept", "reject_label": "Reject", "rewrite_label": "Rewrite",
+        "hint": hint,
+    })
+
+
+def detail_html(content, brand, e, kind, review=None):
     d = content["detail"]
     path = f"/{kind}/{e['slug']}/"
     back_href = "/deals/" if kind == "deals" else "/offers/"
     back_label = d["back_deals"] if kind == "deals" else d["back_offers"]
+    review_bar = review_bar_html(review) if review else ""
 
-    sections = {s.get("title", "").lower(): s for s in e["sections"]}
+    raw_sections = e.get("sections") or []
+    sections = {s.get("title", "").lower(): s for s in raw_sections}
     overview = sections.get("overview", {})
     included = sections.get("what's included", {})
-    about_text = (overview.get("body") or e["description"] or "").split("\n\n")[0]
-    details_text = overview.get("body") or e["description"] or ""
+    fallback_body = e.get("overview") or e.get("description") or ""
+    about_text = (overview.get("body") or fallback_body or "").split("\n\n")[0]
+    details_text = overview.get("body") or e.get("details") or fallback_body or ""
 
     specs = [
-        ("Value", f'{e["value"]} {e["valueLabel"]}'.strip()),
-        ("Duration", e["duration"]),
-        ("Stage", d["not_specified"]),
-        ("Region", d["not_specified"]),
-        ("Category", e["category"]),
+        ("Value", f'{e.get("value", "")} {e.get("valueLabel", "")}'.strip()),
+        ("Duration", e.get("duration") or "Not specified"),
+        ("Stage", e.get("stage") or d["not_specified"]),
+        ("Region", e.get("region") or d["not_specified"]),
+        ("Category", e.get("category") or "Not specified"),
     ]
     specs_html = "".join(
         f'<div class="spec-cell"><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in specs)
 
-    rules = [ln.strip("- ").strip() for ln in e["eligibility"].splitlines() if ln.strip()]
+    _PLACEHOLDER = re.compile(r"^(not specified|n/?a|none|unknown|no restrictions recorded)\.?$", re.I)
+    rules = [ln.strip("- ").strip() for ln in (e.get("eligibility") or "").splitlines()
+             if ln.strip() and not _PLACEHOLDER.match(ln.strip("- ").strip())]
     rules_html = "".join(f"<li>{md(r)}</li>" for r in rules) or f"<li>{esc('No restrictions recorded.')}</li>"
 
-    benefits = []
+    benefits = [str(b).strip() for b in (e.get("benefits") or []) if str(b).strip()]
     for ln in (included.get("body") or "").splitlines():
         ln = ln.strip()
         if ln.startswith("- "):
@@ -577,13 +644,13 @@ def detail_html(content, brand, e, kind):
         benefits_html = (f'<div class="benefits"><h3>{esc(d["benefits_title"])}</h3><ul>'
                          + "".join(f"<li>{md(b)}</li>" for b in benefits) + "</ul></div>")
 
-    tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in e["tags"][:4])
+    tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in (e.get("tags") or [])[:4])
 
     detail_faq = ""
-    if e["faq"]:
+    if e.get("faq"):
         items = "".join(
             f'<details><summary>{esc(q["q"])}</summary><p>{md(q["a"])}</p></details>'
-            for q in e["faq"])
+            for q in (e.get("faq") or []))
         detail_faq = f'<section class="detail-section detail-faq">{items}</section>'
 
     mark = (f'<img src="/assets/icons/{esc(e["logo"])}.svg" alt="">'
@@ -591,13 +658,14 @@ def detail_html(content, brand, e, kind):
 
     return container("detail.html", {
         "back_href": esc(back_href), "back_label": esc(back_label),
-        "kicker": esc(e["category"]), "mark": mark, "name": esc(e["name"]),
-        "headline": esc(e["headline"]), "tags": tags_html,
+        "review_bar": review_bar,
+        "kicker": esc(e.get("category") or ""), "mark": mark, "name": esc(e.get("name") or ""),
+        "headline": esc(e.get("headline") or ""), "tags": tags_html,
         "about": md(about_text), "specs_title": esc(d["specs_title"]),
         "specs": specs_html, "rules_title": esc(d["rules_title"]), "rules": rules_html,
         "details_title": esc(d["details_title"]), "details": md(details_text),
         "benefits": benefits_html,
-        "source_label": esc(e["provider"]), "source_url": esc(e["sourceUrl"]),
+        "source_label": esc(e.get("provider") or ""), "source_url": esc(e.get("sourceUrl") or ""),
         "redeem_label": esc(d["redeem_label"]),
         "next_title": esc(d["next_title"]), "next_copy": esc(d["next_copy"]),
         "next_button": esc(d["next_button"]), "community_href": "/community/",
