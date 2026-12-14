@@ -1,0 +1,23 @@
+<article class="offer-card" tabindex="0" data-slug="{{slug}}" onclick="location.href='{{path}}'">
+  <div class="offer-card-cover">
+    <span class="cover-mark">{{mark}}</span>
+    <span class="cover-spec">{{value}} &middot; {{duration}}</span>
+    <span class="card-arrow">&#8599;</span>
+  </div>
+  <div class="offer-card-top">
+    <span class="provider-chip">{{provider}}</span>{{featured}}
+  </div>
+  <div class="offer-card-main">
+    <div><h3>{{name}}</h3><p>{{description}}</p></div>
+    <span class="card-arrow">&#8599;</span>
+  </div>
+  <div class="offer-card-meta">
+    <span><b>{{value}}</b> {{valueLabel}}</span>
+    <span>{{category}}</span>
+    <span>{{duration}}</span>
+  </div>
+  <div class="offer-card-footer">
+    <span class="status-inline {{status_class}}"><i>{{status_icon}}</i> {{status_label}}</span>
+    <a class="view-label" href="{{path}}" onclick="event.stopPropagation()">View {{kind}} &#8599;</a>
+  </div>
+</article>

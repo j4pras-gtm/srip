@@ -1,0 +1,72 @@
+# Siterip v2 — compact Cloud Credits design
+
+A second version of the Siterip directory, rebuilt to the `designmd.txt` brief:
+Jura display type + Inconsolata utility text, aqua `#2BDFDC` action colour,
+thin `#E5E7EB` borders, 16px card radius, dense catalog tables, and a reduced
+vertical rhythm.
+
+Same data as v1. Different chassis, design system and page structure.
+
+## Layers
+
+| Layer | Owns | Never contains |
+|---|---|---|
+| `design/` | `tokens.json` (palette, type scale, spacing, radii, layout, motion) | layout, copy, entries |
+| `chassis/` | `layout.html`, `components/`, `containers/`, `assets/`, `app.js`, `build.py` | hardcoded copy, hardcoded entries |
+| `site content/` | `brand.json`, `content.json` — every visitor-facing string | entry data |
+| `asset content/` | `sources.json`, `deals.json` + `deals/<slug>.json`, `offers.json` | page copy |
+| `dist/` | build output, servable | source of truth |
+
+`python chassis/build.py` regenerates `dist/` from the four layers.
+
+## What changed from v1
+
+- **Type**: Jura (display) + Inconsolata (body/nav/labels/tables), replacing
+  Space Grotesk + DM Sans. Header type is deliberately large (logo 33px, nav 24px).
+- **Colour**: aqua `#2BDFDC` primary, `#0EA5A4` strong, slate `#374151` secondary,
+  pale aqua `#EDFDFC` soft surfaces, `#040404` on-surface.
+- **Nav**: Home, Deals, Offers, Categories, Join community. About and Community
+  live in the footer only.
+- **Home**: hero → pale-aqua provider band → top-ten deal cards (5-up, then 4/3/2)
+  → featured-plus-supporting categories → bordered metrics strip → FAQ → dark
+  community CTA.
+- **Catalog**: `/deals` and `/offers` are tables (Deal / Value / Duration /
+  Category / View), with search, category filters, result count and a
+  "Normalized JSON" status. Horizontal scroll below the table's min width.
+- **Detail**: About → Deal specs → Rules → Details (+ "What you get" + Redeem
+  block with the official source URL) → Next steps (community). No numeric labels.
+- **Category page**: same featured-plus-supporting structure as the home section.
+
+## Theme
+
+Edit `design/tokens.json` and rebuild. `chassis/build.py` compiles it to
+`dist/assets/theme.css`; no component, container or content file changes.
+
+## Data
+
+`asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`
+is the full record used on the detail page (sections, eligibility, FAQ, source URL).
+Append a record to both to add a deal — no template or route change.
+
+Records carry a `status` (`verified` / `placeholder`). Placeholders render a
+"Placeholder" marker and are never presented as final. Missing facts render as
+"Not specified" rather than being invented.
+
+## Notes
+
+- Community URL is a marked placeholder in `site content/content.json`
+  (`placeholder.community_url`).
+- The brief specifies white text on the aqua primary button. That pairing is
+  low-contrast (~2:1); it is implemented as specified. Change
+  `color.onSurface` usage on `.button-primary` in `chassis/assets/site.css`
+  if you want dark text on aqua instead.
+- Provider marks are vendored Simple Icons (CC0) under `chassis/assets/icons/`.
+
+## Verify
+
+```
+python chassis/build.py     # writes dist/
+python -m http.server 8081 --directory dist
+```
+
+Then open `/`, `/deals/`, `/deals/<slug>/`, `/categories/`, `/about/`, `/community/`.

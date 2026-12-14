@@ -1,0 +1,13 @@
+{
+  "$comment": "Declares where each content slot comes from. type 'file' ships and works today; type 'api' is pluggable — set url (may contain {slug}) and headers, and change nothing else. ${VAR} in header values resolves from the environment; secrets are never written to disk or output. Raw API responses are cached under _raw/ with a timestamp for provenance.",
+
+  "cards": {
+    "deals": { "type": "file", "path": "deals.json" },
+    "offers": { "type": "file", "path": "offers.json" }
+  },
+
+  "detail": {
+    "deals": { "type": "file", "path": "deals/{slug}.json" },
+    "offers": { "type": "file", "path": "offers/{slug}.json" }
+  }
+}

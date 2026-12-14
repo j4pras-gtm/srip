@@ -1,0 +1,51 @@
+<main class="detail-page">
+  <div class="detail-inner">
+    <a class="detail-back" href="{{back_href}}">&larr; {{back_label}}</a>
+
+    <div class="detail-hero">
+      <div class="detail-kicker">
+        <span class="detail-mark">{{mark}}</span>
+        <span>{{kicker}}</span>
+      </div>
+      <h1>{{name}}</h1>
+      <p class="detail-sub">{{headline}}</p>
+      <div class="detail-tags">{{tags}}</div>
+    </div>
+
+    <section class="detail-section">
+      <p class="detail-section-label">About</p>
+      <p>{{about}}</p>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">{{specs_title}}</p>
+      <div class="spec-grid">{{specs}}</div>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">{{rules_title}}</p>
+      <ul class="rules">{{rules}}</ul>
+    </section>
+
+    <section class="detail-section">
+      <p class="detail-section-label">{{details_title}}</p>
+      <p>{{details}}</p>
+      {{benefits}}
+      <div class="redeem">
+        <div>
+          <p class="redeem-source">Official source: <b>{{source_label}}</b><br>{{source_url}}</p>
+        </div>
+        <a class="button button-primary" href="{{source_url}}" target="_blank" rel="noopener">{{redeem_label}} &#8599;</a>
+      </div>
+    </section>
+
+    <section class="detail-next">
+      <p class="detail-section-label">{{next_title}}</p>
+      <h2>Ready for more deals like this?</h2>
+      <p>{{next_copy}}</p>
+      <a class="button button-primary" href="{{community_href}}">{{next_button}} &#8599;</a>
+    </section>
+
+    {{detail_faq}}
+  </div>
+</main>

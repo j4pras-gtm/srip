@@ -1,0 +1,137 @@
+{
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Deals", "href": "/deals/" },
+    { "label": "Offers", "href": "/offers/" },
+    { "label": "Categories", "href": "/categories/" },
+    { "label": "Join community", "href": "/community/", "action": true }
+  ],
+
+  "hero": {
+    "eyebrow": "Curated directory",
+    "title": "Every useful deal, in<br><em>one</em> clean directory.",
+    "lede": "A neutral index of credits, discounts, and promotions across cloud, AI, software, and everyday services — organized, current, and easy to browse.",
+    "primary": "Browse all deals",
+    "primary_href": "/deals/",
+    "secondary": "Explore offers",
+    "secondary_href": "/offers/"
+  },
+
+  "provider_strip": {
+    "label": "Trusted programs from leading companies"
+  },
+
+  "featured": {
+    "kicker": "Top deals",
+    "title": "Useful value, without<br><em>the extra searching.</em>",
+    "lede": "The first ten deals from the directory, presented as cards so you can scan value, category, and timing at a glance.",
+    "more": "See all deals",
+    "more_href": "/deals/"
+  },
+
+  "categories": {
+    "kicker": "Categories",
+    "title": "Choose the constraint<br><em>you want to remove.</em>",
+    "lede": "Start with the thing slowing you down — infrastructure, AI, developer workflow, or growth — and browse the useful value around it.",
+    "more": "Browse all categories",
+    "more_href": "/categories/",
+    "note": "{n} practical starting points",
+    "note_sub": "Every card links to a filtered deal view"
+  },
+
+  "metrics": [
+    { "value": "{deals}", "label": "deals in the directory" },
+    { "value": "{offers}", "label": "custom offers" },
+    { "value": "{categories}", "label": "deal categories" },
+    { "value": "{providers}", "label": "providers tracked" }
+  ],
+
+  "faq": {
+    "kicker": "Questions",
+    "title": "Before you <em>join.</em>",
+    "lede": "Keep the useful questions close. Join when you are ready for current deal details and custom offers.",
+    "items": [
+      { "q": "What is a deal?",
+        "a": "A deal can be a credit, discount, promotion, or other time-bound value from a provider. Each entry shows what it is, who it may fit, and what to do next." },
+      { "q": "What is an offer?",
+        "a": "An offer is a custom credit arrangement supplied by the site owner. Offers share the same normalized record, the same cards, and the same landing-page structure as deals." },
+      { "q": "How do I get the latest details?",
+        "a": "Join the community. Entry pages link to the community for that specific deal or offer, so the details you get match the page you came from." },
+      { "q": "Are deals verified?",
+        "a": "Each entry carries a status. Verified entries have been checked against the provider's own page; placeholder entries are clearly marked and not presented as final." },
+      { "q": "Can I use more than one deal?",
+        "a": "Usually yes, but each provider sets its own rules. The Rules section on each entry page states the restrictions that apply, and the official source is always linked." },
+      { "q": "Do I need an account to browse?",
+        "a": "No. Every entry, catalog, and category is readable without an account. The community is optional and only used for current details." }
+    ]
+  },
+
+  "community_cta": {
+    "label": "Community loop",
+    "title": "Ready for more deals like this?",
+    "copy": "Join our community to discover more credits, discounts, promotions, and offers.",
+    "button": "Join our community",
+    "href": "/community/"
+  },
+
+  "catalog": {
+    "hero_eyebrow": "The {kind} directory",
+    "hero_title": "{label} worth<br><em>opening.</em>",
+    "hero_lede_deals": "Browse credits, discounts, and promotions by the category or use case you are looking for. Every entry uses the same normalized JSON structure.",
+    "hero_lede_offers": "Custom credit offers supplied by the site owner — same records, same cards, same landing pages.",
+    "search_placeholder": "Search {kind}, providers, or uses",
+    "results_label": "{kind}s in view",
+    "normalized_label": "Normalized JSON",
+    "empty_title": "No matches.",
+    "empty_body": "Try a different search term or clear the category filter."
+  },
+
+  "detail": {
+    "back_deals": "Back to Deals",
+    "back_offers": "Back to Offers",
+    "specs_title": "Deal specs",
+    "rules_title": "Rules",
+    "details_title": "Details",
+    "benefits_title": "What you get",
+    "next_title": "Next steps",
+    "next_copy": "Ready for more deals like this? Join our community to discover more credits, discounts, promotions, and offers.",
+    "next_button": "Join our community",
+    "redeem_label": "Redeem on official site",
+    "not_specified": "Not specified"
+  },
+
+  "category_page": {
+    "eyebrow": "Browse by category",
+    "title": "Choose the constraint<br><em>you want to remove.</em>",
+    "lede": "Start with the part of your work that needs more runway, then browse the useful value around it.",
+    "note": "{n} practical starting points",
+    "more": "See all deals",
+    "more_href": "/deals/"
+  },
+
+  "footer": {
+    "description": "A neutral directory of credits, discounts, promotions, and custom offers. Every entry links to the provider's own page.",
+    "browse_title": "Browse",
+    "browse": [
+      { "label": "All deals", "href": "/deals/" },
+      { "label": "Offers", "href": "/offers/" },
+      { "label": "Categories", "href": "/categories/" }
+    ],
+    "about_title": "About & community",
+    "about": [
+      { "label": "About", "href": "/about/" },
+      { "label": "Community", "href": "/community/" },
+      { "label": "WhatsApp", "href": "/community/" }
+    ],
+    "legal": [
+      { "label": "Privacy", "href": "/about/" },
+      { "label": "Terms", "href": "/about/" }
+    ],
+    "copyright": "&copy; {year} Siterip. All entries link to the provider's own page."
+  },
+
+  "placeholder": {
+    "community_url": "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK",
+    "community_note": "Community link not supplied — placeholder."
+  }
+}

@@ -1,0 +1,44 @@
+<main>
+<section class="hero section-shell">
+  <p class="eyebrow"><span class="eyebrow-line"></span> {{hero_eyebrow}} <span class="eyebrow-line"></span></p>
+  <h1>{{hero_title}}</h1>
+  <p class="hero-lede">{{hero_lede}}</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="{{hero_primary_href}}">{{hero_primary}}</a>
+    <a class="button button-secondary" href="{{hero_secondary_href}}">{{hero_secondary}}</a>
+  </div>
+  <p class="hero-status"><span class="status-square"></span> {{hero_status}}</p>
+</section>
+
+{{provider_strip}}
+
+<section class="featured section-shell">
+  <div class="section-head">
+    <p class="eyebrow"><span class="eyebrow-line"></span> {{featured_kicker}}</p>
+    <div class="section-heading-row">
+      <div><h2>{{featured_title}}</h2></div>
+      <div class="heading-aside"><p>{{featured_lede}}</p><a class="arrow-link" href="{{featured_more_href}}">{{featured_more}} <span>&rarr;</span></a></div>
+    </div>
+  </div>
+  <div class="featured-grid">{{featured_cards}}</div>
+</section>
+
+{{categories_section}}
+
+<section class="metrics-section section-shell">
+  <div class="metrics-strip">{{metrics}}</div>
+</section>
+
+<section class="faq-section section-shell">
+  <div class="faq-layout">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> {{faq_kicker}}</p>
+      <h2>{{faq_title}}</h2>
+      <p>{{faq_lede}}</p>
+    </div>
+    <div class="faq-list">{{faq_items}}</div>
+  </div>
+</section>
+
+{{community_cta}}
+</main>

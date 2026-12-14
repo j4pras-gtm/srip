@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""Siterip v2 build — assembles design/ + chassis/ + site content/ + asset content/ into dist/.
+
+Layer contract (see README.md):
+  design/tokens.json   theme source of truth
+  chassis/             structure + components + build
+  site content/        every visitor-facing string
+  asset content/       normalized deal/offer records (append-only)
+"""
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGN = ROOT / "design"
+CHASSIS = ROOT / "chassis"
+CONTENT = ROOT / "site content"
+ASSETS = ROOT / "asset content"
+DIST = ROOT / "dist"
+
+CATEGORIES = {
+    "cloud":    ("Cloud & infra",   "Compute, storage, deployment, and infrastructure deals."),
+    "ai":       ("AI & data",       "Model usage, GPU time, evaluation, and data tools."),
+    "devtools": ("Developer tools", "Source control, CI/CD, security, and product tools."),
+    "growth":   ("Growth & ops",    "Analytics, activation, and go-to-market tooling."),
+    "bundle":   ("Bundles",         "Combined multi-provider credit bundles."),
+}
+FEATURED_CATEGORY = "cloud"
+
+
+def esc(s):
+    return html.escape("" if s is None else str(s), quote=True)
+
+
+def md(text):
+    """Minimal markdown for record bodies: escape, then bold + italic. No links invented."""
+    t = esc(text or "")
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", t)
+    return t
+
+
+def fill(text, mapping):
+    """Single-brace substitution for copy. Unknown braces are left alone."""
+    if not isinstance(text, str):
+        return text
+    return re.sub(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}",
+                  lambda m: str(mapping.get(m.group(1), m.group(0))), text)
+
+
+def kebab(s):
+    s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", str(s))
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def load_json(path, default=None):
+    if not path.exists():
+        return {} if default is None else default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------- theme --------
+def build_theme(tokens):
+    c = tokens["color"]
+    f = tokens["font"]
+    t = tokens["type"]
+    s = tokens["space"]
+    r = tokens["radius"]
+    l = tokens["layout"]
+    sh = tokens["shadow"]
+    m = tokens["motion"]
+
+    out = [":root{"]
+    for k, v in c.items():
+        out.append(f"  --{kebab(k)}:{v};")
+    out.append(f"  --font-display:{f['display']};")
+    out.append(f"  --font-body:{f['body']};")
+    out.append(f"  --logo-size:{t['logo']['size']};")
+    out.append(f"  --nav-size:{t['nav']['size']};")
+    out.append(f"  --hero-size:{t['hero']['size']};")
+    out.append(f"  --section-size:{t['section']['size']};")
+    out.append(f"  --detail-size:{t['detail']['size']};")
+    out.append(f"  --max:{l['max']};")
+    out.append(f"  --gutter:{l['gutter']};")
+    out.append(f"  --header-height:{l['headerHeight']};")
+    out.append(f"  --header-height-mobile:{l['headerHeightMobile']};")
+    for k, v in r.items():
+        out.append(f"  --radius-{k}:{v};")
+    for k, v in s.items():
+        out.append(f"  --{kebab(k)}-pad:{v};")
+    out.append(f"  --section-pad-b:{s['sectionBottom']};")
+    out.append(f"  --hero-pad:{s['hero']};")
+    out.append(f"  --compact-pad:{s['compact']};")
+    out.append(f"  --detail-pad:{s['detail']};")
+    out.append(f"  --shadow-card:{sh['card']};")
+    out.append(f"  --hover:{sh['hover']};")
+    out.append(f"  --motion-fast:{m['fast']};")
+    out.append(f"  --motion-base:{m['base']};")
+    out.append(f"  --warning:#b25c00;")
+    out.append(f"  --placeholder-bg:#fff4e5;")
+    out.append(f"  --placeholder-border:#e8b477;")
+    out.append("}")
+    out.append("*{box-sizing:border-box}")
+    out.append("html{scroll-behavior:smooth}")
+    out.append("body{margin:0;background:var(--surface);color:var(--on-surface);"
+               "font-family:var(--font-body);font-size:14px;line-height:20px;"
+               "-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}")
+    out.append("button,input,textarea{font:inherit;color:inherit}")
+    out.append("button{border:0;background:none;cursor:pointer;padding:0}")
+    out.append("a{color:inherit;text-decoration:none}")
+    out.append("img{max-width:100%}")
+    out.append("@media (max-width:650px){"
+               ":root{--logo-size:%s;--nav-size:%s;--hero-size:%s;--section-size:%s;--detail-size:%s}}"
+               % (t["logo"]["sizeMobile"], t["nav"]["sizeMobile"], t["hero"]["sizeMobile"],
+                  t["section"]["sizeMobile"], t["detail"]["sizeMobile"]))
+    return "\n".join(out) + "\n"
+
+
+# ----------------------------------------------------------- templating -----
+def component(name, slots):
+    return _render(CHASSIS / "components" / name, slots)
+
+
+def container(name, slots):
+    return _render(CHASSIS / "containers" / name, slots)
+
+
+def _render(path, slots):
+    t = path.read_text(encoding="utf-8")
+    return re.sub(r"\{\{([a-zA-Z_][a-zA-Z0-9_]*)\}\}",
+                  lambda m: str(slots.get(m.group(1), m.group(0))), t)
+
+
+def page(title, description, body, slots, extra_head=""):
+    return _render(CHASSIS / "layout.html", {
+        "title": esc(title), "description": esc(description),
+        "fontImport": slots["fontImport"],
+        "header": component("header.html", slots),
+        "footer": component("footer.html", slots),
+        "body": body, "extra_head": extra_head,
+    })
+
+
+# -------------------------------------------------------------- records -----
+def load_entries(kind):
+    index = load_json(ASSETS / f"{kind}.json", [])
+    entries = []
+    for row in index:
+        detail = load_json(ASSETS / kind / f"{row['slug']}.json", {})
+        merged = {**detail, **{k: v for k, v in row.items() if v not in (None, "")}}
+        entries.append(normalize(merged, kind))
+    return entries
+
+
+def normalize(r, kind):
+    key = r.get("categoryKey") or r.get("category") or "cloud"
+    name, blurb = CATEGORIES.get(key, (str(key).title(), ""))
+    return {
+        "kind": kind,
+        "slug": r["slug"],
+        "path": f"/{kind}/{r['slug']}/",
+        "provider": r.get("provider") or "Unknown provider",
+        "name": r.get("name") or r["slug"].replace("-", " ").title(),
+        "headline": r.get("headline") or r.get("description") or "",
+        "value": r.get("value") or "Not specified",
+        "valueLabel": r.get("valueLabel") or "",
+        "categoryKey": key,
+        "category": r.get("categoryLabel") or name,
+        "categoryBlurb": blurb,
+        "duration": r.get("duration") or "Not specified",
+        "description": r.get("description") or "",
+        "tags": r.get("tags") or [],
+        "status": r.get("status") or "placeholder",
+        "verified": bool(r.get("verified")),
+        "featured": bool(r.get("featured")),
+        "sourceUrl": r.get("sourceUrl") or r.get("applyUrl") or "#",
+        "logo": r.get("logo"),
+        "brand": r.get("brand"),
+        "eligibility": r.get("eligibility") or "",
+        "sections": r.get("sections") or [],
+        "faq": r.get("faq") or [],
+    }
+
+
+def provider_mark(e, cls=""):
+    if e.get("logo"):
+        return (f'<span class="cover-mark"><img src="/assets/icons/{esc(e["logo"])}.svg" '
+                f'alt="{esc(e["provider"])}" width="34" height="34"></span>')
+    return (f'<span class="cover-mark"><span class="offer-logo">'
+            f'{esc((e.get("name") or "?")[:1])}</span></span>')
+
+
+# ------------------------------------------------------------- fragments ----
+def nav_html(content, active):
+    out = []
+    for item in content["nav"]:
+        cls = "active" if item["href"] == active else ""
+        if item.get("action"):
+            cls = "nav-action" + (" active" if item["href"] == active else "")
+        out.append(f'<a class="{cls}" href="{esc(item["href"])}">{esc(item["label"])}</a>')
+    return "".join(out)
+
+
+def card_html(e, path):
+    status_icon = "&#10003;" if e["verified"] else "&#9679;"
+    status_label = "Verified" if e["verified"] else "Placeholder"
+    featured = (f'<span class="featured-chip">{esc(e["category"])}</span>'
+                if e["featured"] else "")
+    return component("offer-card.html", {
+        "slug": esc(e["slug"]), "path": esc(path), "kind": esc(e["kind"]),
+        "mark": provider_mark(e), "provider": esc(e["provider"]),
+        "featured": featured, "name": esc(e["name"]), "description": esc(e["description"]),
+        "value": esc(e["value"]), "valueLabel": esc(e["valueLabel"]),
+        "duration": esc(e["duration"]), "category": esc(e["category"]),
+        "status_class": "verified" if e["verified"] else "placeholder",
+        "status_icon": status_icon, "status_label": status_label,
+    })
+
+
+def faq_html(items):
+    out = []
+    for i, it in enumerate(items):
+        open_ = i == 0
+        out.append(component("faq.html", {
+            "open_class": " open" if open_ else "",
+            "aria_expanded": "true" if open_ else "false",
+            "question": esc(it["q"]), "answer": esc(it["a"]),
+            "icon": "&minus;" if open_ else "+",
+        }))
+    return "".join(out)
+
+
+def category_cards_html(deals, offers, numbered=True):
+    counts = {}
+    for e in deals + offers:
+        counts[e["categoryKey"]] = counts.get(e["categoryKey"], 0) + 1
+
+    keys = [k for k in CATEGORIES if k in counts]
+    if FEATURED_CATEGORY not in keys:
+        keys.sort(key=lambda k: -counts[k])
+    feature = FEATURED_CATEGORY if FEATURED_CATEGORY in keys else keys[0]
+    support = [k for k in keys if k != feature]
+
+    idx = {k: f"{i + 1:02d}" for i, k in enumerate(keys)}
+
+    def card(key, wide=False, feature_card=False):
+        name, blurb = CATEGORIES[key]
+        n = counts[key]
+        tone = "category-feature" if feature_card else ""
+        width = "category-card-wide" if wide else ""
+        return component("category-card.html", {
+            "key": esc(key), "index": idx[key] if numbered else "",
+            "name": esc(name), "blurb": esc(blurb),
+            "count": n, "count_label": "deal" if n == 1 else "deals",
+            "tone_class": tone, "width_class": width,
+        })
+
+    out = [f'<div class="category-layout"><div class="category-feature-wrap">{card(feature, feature_card=True)}</div>'
+           f'<div class="category-mini-grid">']
+    for i, k in enumerate(support):
+        out.append(card(k, wide=(len(support) % 2 == 1 and i == len(support) - 1)))
+    out.append("</div></div>")
+    return "".join(out), len(keys)
+
+
+def community_cta_html(content, brand):
+    c = content["community_cta"]
+    return component("community-cta.html", {
+        "label": esc(c["label"]), "title": esc(c["title"]), "copy": esc(c["copy"]),
+        "button": esc(c["button"]), "href": esc(c["href"]),
+    })
+
+
+# ---------------------------------------------------------------- pages -----
+def build():
+    tokens = load_json(DESIGN / "tokens.json")
+    brand = load_json(CONTENT / "brand.json")
+    content = load_json(CONTENT / "content.json")
+    deals = load_entries("deals")
+    offers = load_entries("offers")
+
+    if DIST.exists():
+        shutil.rmtree(DIST, ignore_errors=True)
+    (DIST / "assets" / "icons").mkdir(parents=True, exist_ok=True)
+    for svg in (CHASSIS / "assets" / "icons").glob("*.svg"):
+        shutil.copy2(svg, DIST / "assets" / "icons" / svg.name)
+    for f in ("site.css", "app.js"):
+        shutil.copy2(CHASSIS / "assets" / f, DIST / "assets" / f)
+    (DIST / "assets" / "theme.css").write_text(build_theme(tokens), encoding="utf-8")
+
+    def slots(active):
+        return {
+            "fontImport": tokens["fontImport"],
+            "logo_top": esc(brand["logo_top"]), "logo_bottom": esc(brand["logo_bottom"]),
+            "nav": nav_html(content, active),
+            "description": esc(content["footer"]["description"]),
+            "browse_title": esc(content["footer"]["browse_title"]),
+            "browse": "".join(f'<a href="{esc(i["href"])}">{esc(i["label"])}</a>'
+                              for i in content["footer"]["browse"]),
+            "about_title": esc(content["footer"]["about_title"]),
+            "about": "".join(f'<a href="{esc(i["href"])}">{esc(i["label"])}</a>'
+                             for i in content["footer"]["about"]),
+            "copyright": fill(content["footer"]["copyright"], {"year": "2026"}),
+            "legal": "".join(f'<a href="{esc(i["href"])}">{esc(i["label"])}</a>'
+                             for i in content["footer"]["legal"]),
+        }
+
+    def write(path, html_text):
+        p = DIST / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html_text, encoding="utf-8")
+
+    # ---- home ----
+    h = content["hero"]
+    top = [d for d in deals[:10]]
+    counts = {"deals": str(len(deals)), "offers": str(len(offers)),
+              "categories": str(len({d["categoryKey"] for d in deals})),
+              "providers": str(len({d["provider"] for d in deals + offers}))}
+    metrics = "".join(
+        f'<div class="metric"><strong>{fill(m["value"], counts)}</strong>'
+        f'<span>{esc(m["label"])}</span></div>' for m in content["metrics"])
+    cats_html, n_categories = category_cards_html(deals, offers)
+    cta = community_cta_html(content, brand)
+    strip = (
+        f'<section class="provider-strip"><div class="section-shell provider-inner">'
+        f'<p>{esc(content["provider_strip"]["label"])}</p><div class="provider-list">'
+        + "".join(f'<img src="/assets/icons/{esc(d["logo"])}.svg" alt="{esc(d["provider"])}" loading="lazy">'
+                  for d in {d["provider"]: d for d in deals + offers if d.get("logo")}.values())
+        + "</div></div></section>")
+    cats_section = (
+        f'<section class="categories-section section-shell"><div class="section-head">'
+        f'<p class="eyebrow"><span class="eyebrow-line"></span> {esc(content["categories"]["kicker"])}</p>'
+        f'<div class="section-heading-row"><div><h2>{content["categories"]["title"]}</h2></div>'
+        f'<div class="heading-aside"><p>{esc(content["categories"]["lede"])}</p>'
+        f'<a class="arrow-link" href="{esc(content["categories"]["more_href"])}">'
+        f'{esc(content["categories"]["more"])} <span>&rarr;</span></a></div></div>'
+        f'{cats_html}</div>'
+        f'<p class="categories-note"><b>{esc(fill(content["categories"]["note"], {"n": n_categories}))}</b> '
+        f'{esc(content["categories"]["note_sub"])}</p></section>')
+
+    home_body = container("home.html", {
+        "hero_eyebrow": esc(h["eyebrow"]), "hero_title": h["title"],
+        "hero_lede": esc(h["lede"]),
+        "hero_primary": esc(h["primary"]), "hero_primary_href": esc(h["primary_href"]),
+        "hero_secondary": esc(h["secondary"]), "hero_secondary_href": esc(h["secondary_href"]),
+        "hero_status": (f"{len(deals)} deals"
+                        + (f" &middot; {len(offers)} offers" if offers else "")
+                        + " &middot; reviewed against provider pages"),
+        "provider_strip": strip,
+        "featured_kicker": esc(content["featured"]["kicker"]),
+        "featured_title": content["featured"]["title"],
+        "featured_lede": esc(content["featured"]["lede"]),
+        "featured_more": esc(content["featured"]["more"]),
+        "featured_more_href": esc(content["featured"]["more_href"]),
+        "featured_cards": "".join(card_html(d, f"/deals/{d['slug']}/") for d in top),
+        "categories_section": cats_section,
+        "metrics": metrics,
+        "faq_kicker": esc(content["faq"]["kicker"]),
+        "faq_title": content["faq"]["title"], "faq_lede": esc(content["faq"]["lede"]),
+        "faq_items": faq_html(content["faq"]["items"]),
+        "community_cta": cta,
+    })
+    write("index.html", page(f"{brand['name']} — {brand['tagline']}", brand["tagline"],
+                             home_body, slots("/")))
+
+    # ---- catalog ----
+    for kind, entries in (("deals", deals), ("offers", offers)):
+        label = "Deals" if kind == "deals" else "Offers"
+        cat = content["catalog"]
+        filters = (f'<button class="selected" data-cat="all">All {label.lower()}</button>'
+                   + "".join(f'<button data-cat="{esc(k)}">{esc(v[0])}</button>'
+                             for k, v in CATEGORIES.items()
+                             if any(e["categoryKey"] == k for e in entries)))
+        body = container("catalog.html", {
+            "hero_eyebrow": fill(cat["hero_eyebrow"], {"kind": label.lower()}),
+            "hero_title": fill(cat["hero_title"], {"label": label}),
+            "hero_lede": esc(fill(cat["hero_lede_deals" if kind == "deals" else "hero_lede_offers"],
+                                  {"label": label})),
+            "search_placeholder": fill(cat["search_placeholder"], {"kind": label.lower()}),
+            "filters": filters,
+            "count": len(entries),
+            "results_label": fill(cat["results_label"], {"kind": "deal" if kind == "deals" else "offer"}),
+            "normalized_label": esc(cat["normalized_label"]),
+            "empty_title": esc(cat["empty_title"]), "empty_body": esc(cat["empty_body"]),
+            "kind_label": label,
+            "community_cta": cta,
+        })
+        body += (f'<script>window.DIRECTORY_KIND={json.dumps("deal" if kind == "deals" else "offer")};'
+                 f'window.DIRECTORY_DATA={json.dumps(entries, ensure_ascii=False)};</script>')
+        active = "/deals/" if kind == "deals" else "/offers/"
+        write(f"{kind}/index.html", page(f"{label} — {brand['name']}",
+                                         f"Browse {label.lower()} in the {brand['name']} directory.",
+                                         body, slots(active)))
+
+    # ---- categories ----
+    cp = content["category_page"]
+    cats_body = container("categories.html", {
+        "eyebrow": esc(cp["eyebrow"]), "title": cp["title"], "lede": esc(cp["lede"]),
+        "categories": cats_html,
+        "note": esc(fill(cp["note"], {"n": n_categories})), "note_sub": esc(content["categories"]["note_sub"]),
+        "more": esc(cp["more"]), "more_href": esc(cp["more_href"]),
+        "community_cta": cta,
+    })
+    write("categories/index.html", page(f"Categories — {brand['name']}",
+                                        "Browse the directory by category.",
+                                        cats_body, slots("/categories/")))
+
+    # ---- about / community ----
+    about_body = container("page.html", {
+        "eyebrow": "About the directory", "title": "A neutral index of<br><em>useful value.</em>",
+        "body": about_body_html(), "community_cta": cta,
+    })
+    write("about/index.html", page(f"About — {brand['name']}", "How the directory works.",
+                                   about_body, slots("/about/")))
+
+    community_body = container("page.html", {
+        "eyebrow": "Community", "title": "Deals in the site.<br><em>Updates in WhatsApp.</em>",
+        "body": community_body_html(content), "community_cta": cta,
+    })
+    write("community/index.html", page(f"Community — {brand['name']}",
+                                      "Join the community for current deal details.",
+                                      community_body, slots("/community/")))
+
+    # ---- detail ----
+    for kind, entries in (("deals", deals), ("offers", offers)):
+        for e in entries:
+            write(f"{kind}/{e['slug']}/index.html",
+                  page(f"{e['name']} — {brand['name']}", e["headline"],
+                       detail_html(content, brand, e, kind), slots("")))
+
+    # ---- aliases ----
+    for src, dst in (("credits", "deals"), ("products", "offers"), ("contact", "community")):
+        write(f"{src}/index.html",
+              f'<!doctype html><html><head><meta charset="utf-8">'
+              f'<meta http-equiv="refresh" content="0; url=/{dst}/">'
+              f'<link rel="canonical" href="/{dst}/"></head>'
+              f'<body><p>Redirecting to <a href="/{dst}/">/{dst}/</a>&hellip;</p></body></html>')
+
+    print(f"dist ready: deals={len(deals)} offers={len(offers)} -> {DIST}")
+
+
+def about_body_html():
+    return (
+        '<p>Every entry in this directory is a normalized record. The same record renders '
+        'as a homepage card, a catalog row, or a full landing page — so the structure never '
+        'changes when the content does.</p>'
+        '<div class="simple-grid">'
+        '<div class="principles"><span>01</span><b>Neutral by default</b>'
+        '<p>Deals and offers are described plainly, with no ranking by commission or referral.</p></div>'
+        '<div class="principles"><span>02</span><b>Status is explicit</b>'
+        '<p>Verified and placeholder entries are marked, and placeholders are never presented as final.</p></div>'
+        '<div class="principles"><span>03</span><b>Source stays visible</b>'
+        '<p>Every entry links to the provider&rsquo;s own page. No middlemen, no email gates.</p></div>'
+        '<div class="principles"><span>04</span><b>Community is per entry</b>'
+        '<p>Entry pages open the community for that specific deal, so the details match the page.</p></div>'
+        '</div>'
+        '<div class="about-band"><span>Data note</span>'
+        '<p>Records are imported from public provider pages and marked with their status. '
+        'Unconfirmed fields are preserved rather than filled in.</p></div>')
+
+
+def community_body_html(content):
+    return (
+        '<p>Entry pages link here for current details, so the conversation matches the deal '
+        'or offer you came from. General questions are welcome too.</p>'
+        '<div class="about-band"><span>Placeholder</span>'
+        f'<p>{esc(content["placeholder"]["community_note"])} '
+        f'The live URL is <b>{esc(content["placeholder"]["community_url"])}</b> until the owner supplies one.</p></div>'
+        f'<p><a class="button button-primary" href="{esc(content["placeholder"]["community_url"])}" '
+        'target="_blank" rel="noopener">Open WhatsApp &#8599;</a></p>')
+
+
+def detail_html(content, brand, e, kind):
+    d = content["detail"]
+    path = f"/{kind}/{e['slug']}/"
+    back_href = "/deals/" if kind == "deals" else "/offers/"
+    back_label = d["back_deals"] if kind == "deals" else d["back_offers"]
+
+    sections = {s.get("title", "").lower(): s for s in e["sections"]}
+    overview = sections.get("overview", {})
+    included = sections.get("what's included", {})
+    about_text = (overview.get("body") or e["description"] or "").split("\n\n")[0]
+    details_text = overview.get("body") or e["description"] or ""
+
+    specs = [
+        ("Value", f'{e["value"]} {e["valueLabel"]}'.strip()),
+        ("Duration", e["duration"]),
+        ("Stage", d["not_specified"]),
+        ("Region", d["not_specified"]),
+        ("Category", e["category"]),
+    ]
+    specs_html = "".join(
+        f'<div class="spec-cell"><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in specs)
+
+    rules = [ln.strip("- ").strip() for ln in e["eligibility"].splitlines() if ln.strip()]
+    rules_html = "".join(f"<li>{md(r)}</li>" for r in rules) or f"<li>{esc('No restrictions recorded.')}</li>"
+
+    benefits = []
+    for ln in (included.get("body") or "").splitlines():
+        ln = ln.strip()
+        if ln.startswith("- "):
+            benefits.append(ln[2:].strip())
+    benefits_html = ""
+    if benefits:
+        benefits_html = (f'<div class="benefits"><h3>{esc(d["benefits_title"])}</h3><ul>'
+                         + "".join(f"<li>{md(b)}</li>" for b in benefits) + "</ul></div>")
+
+    tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in e["tags"][:4])
+
+    detail_faq = ""
+    if e["faq"]:
+        items = "".join(
+            f'<details><summary>{esc(q["q"])}</summary><p>{md(q["a"])}</p></details>'
+            for q in e["faq"])
+        detail_faq = f'<section class="detail-section detail-faq">{items}</section>'
+
+    mark = (f'<img src="/assets/icons/{esc(e["logo"])}.svg" alt="">'
+            if e.get("logo") else f'<span class="offer-logo">{esc(e["name"][:1])}</span>')
+
+    return container("detail.html", {
+        "back_href": esc(back_href), "back_label": esc(back_label),
+        "kicker": esc(e["category"]), "mark": mark, "name": esc(e["name"]),
+        "headline": esc(e["headline"]), "tags": tags_html,
+        "about": md(about_text), "specs_title": esc(d["specs_title"]),
+        "specs": specs_html, "rules_title": esc(d["rules_title"]), "rules": rules_html,
+        "details_title": esc(d["details_title"]), "details": md(details_text),
+        "benefits": benefits_html,
+        "source_label": esc(e["provider"]), "source_url": esc(e["sourceUrl"]),
+        "redeem_label": esc(d["redeem_label"]),
+        "next_title": esc(d["next_title"]), "next_copy": esc(d["next_copy"]),
+        "next_button": esc(d["next_button"]), "community_href": "/community/",
+        "detail_faq": detail_faq,
+    })
+
+
+if __name__ == "__main__":
+    build()
