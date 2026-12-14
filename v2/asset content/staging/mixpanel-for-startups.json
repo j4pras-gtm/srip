@@ -1,0 +1,62 @@
+{
+  "slug": "mixpanel-for-startups",
+  "provider": "Mixpanel",
+  "name": "Mixpanel for Startups",
+  "headline": "First year of Mixpanel free",
+  "description": "Startups can claim a full first year of Mixpanel at no cost, including the full product suite, every add-on, 1 billion events, and 1 million Session Replays.",
+  "value": "$145,000 stated value; $0 for the first year",
+  "valueLabel": "First year free",
+  "category": "Startup program",
+  "categoryKey": "startup-program",
+  "duration": "1 year (first year free)",
+  "stage": "Not specified",
+  "region": "Not specified",
+  "eligibility": "Not specified",
+  "benefits": [
+    "Full product suite and add-ons included",
+    "1 billion events",
+    "1 million Session Replays",
+    "Autocapture and pre-built templates",
+    "Mixpanel University and technical support",
+    "Slack community access"
+  ],
+  "restrictions": [
+    "Offer limited to the first year",
+    "Usage caps: 1 billion events and 1 million Session Replays",
+    "Specific eligibility criteria not stated in the extracted page text",
+    "Post-year transition to a paid plan; terms not detailed"
+  ],
+  "tags": [],
+  "overview": "Product analytics suite for early-stage startups",
+  "details": "Mixpanel for Startups gives eligible startups their first year of the Mixpanel analytics platform free, advertised as worth $145,000. The plan includes the full product suite—Product, Web, and Mobile Analytics, Experiments, Metric Trees, and Session Replay—along with every add-on, Autocapture setup help, pre-built templates, Mixpanel University training, technical support, and a Slack community. Usage is capped at 1 billion events and 1 million Session Replays during the year. It suits early-stage teams that want one platform to track behavior, run experiments, visualize metrics, and watch users in real time while preserving runway. Specific eligibility rules, company-stage requirements, regional availability, and the consequences of exceeding the usage caps are not stated in the extracted page text. After the year, Mixpanel says it will help find a suitable paid plan and claims no vendor lock-in or surprise billing. Redeem via the 'Join Now' call-to-action on the startup page; an application page is listed at mixpanel.com/startups-apply.",
+  "sourceUrl": "https://mixpanel.com/startups/",
+  "applyUrl": "https://mixpanel.com/startups-apply/",
+  "applyLabel": "Join Now",
+  "featured": false,
+  "tone": "cloud",
+  "status": "review_required",
+  "verified": false,
+  "logo": null,
+  "provenance": {
+    "discoverySource": "https://mixpanel.com/startups/",
+    "discoveryDescription": "Startups get a full year of Mixpanel free — every feature, every add-on, zero compromise. Find product-market fit faster with a full analytics suite, Session Replay, and more.",
+    "officialSources": [
+      "https://mixpanel.com/startups/"
+    ],
+    "sourceUrls": [
+      "https://mixpanel.com/startups/"
+    ]
+  },
+  "conflicts": [
+    "None identified; catalog name and description align with the official page."
+  ],
+  "placeholders": [
+    "Eligibility criteria not specified",
+    "Usage overage handling not specified",
+    "Region and company stage not specified"
+  ],
+  "confidence": "medium",
+  "humanReviewRequired": true,
+  "importedAt": "2026-12-14T21:47:05.371Z",
+  "importedFrom": "C:\\Users\\Nithin\\srip\\v2\\pipeline\\out\\mixpanel.json"
+}
