@@ -44,6 +44,26 @@ Same data as v1. Different chassis, design system and page structure.
 Edit `design/tokens.json` and rebuild. `chassis/build.py` compiles it to
 `dist/assets/theme.css`; no component, container or content file changes.
 
+## Deal pipeline
+
+`pipeline/` turns any deal source into canonical JSON and lands it in the data
+layer:
+
+```
+source (URL / MD / HTML / JSON / CSV)
+  → pipeline/deal-processor.mjs     discover → fetch official page → normalize
+  → canonical-deal.schema.json      validation contract
+  → pipeline/import-canonical.mjs   publish or queue for human review
+  → asset content/deals/<slug>.json
+```
+
+See `pipeline/README.md` for commands, options and the review rules. Short
+version: `node pipeline/deal-processor.mjs --input <url> --dry-run` parses and
+fetches with plain Node; the LLM steps need the Manus runtime
+(`--llm-lib`, or `SITERIP_LLM_LIB`). Nothing is published until the importer
+sees `humanReviewRequired: false` and status `verified` — everything else is
+queued under `asset content/review/`.
+
 ## Playbook data
 
 `asset content/playbooks.json` is the catalog index; `asset content/playbooks/<slug>.json`

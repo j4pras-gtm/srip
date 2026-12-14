@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://siterip.dev/schemas/canonical-deal-1.0.0.json",
+  "title": "Siterip Canonical Deal Item",
+  "description": "Presentation-neutral normalized credit, discount, promotion, offer, or startup program record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "type", "provider", "name", "headline", "summary", "value", "classification", "terms", "content", "redemption", "provenance", "review"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "enum": ["deal", "offer", "credit", "discount", "promotion", "program"] },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "sourceUrl"],
+      "properties": {
+        "name": { "type": "string" },
+        "sourceUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "name": { "type": "string" },
+    "headline": { "type": "string" },
+    "summary": { "type": "string" },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "label"],
+      "properties": {
+        "raw": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "tags", "stage", "region"],
+      "properties": {
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "stage": { "type": "string" },
+        "region": { "type": "string" }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration", "eligibility", "benefits", "restrictions"],
+      "properties": {
+        "duration": { "type": "string" },
+        "eligibility": { "type": "string" },
+        "benefits": { "type": "array", "items": { "type": "string" } },
+        "restrictions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overview", "details"],
+      "properties": {
+        "overview": { "type": "string" },
+        "details": { "type": "string" }
+      }
+    },
+    "redemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sourceUrl", "label"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "label": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discoverySource", "discoveryDescription", "officialSources", "sourceUrls"],
+      "properties": {
+        "discoverySource": { "type": "string" },
+        "discoveryDescription": { "type": "string" },
+        "officialSources": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "sourceUrls": { "type": "array", "items": { "type": "string", "format": "uri" } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "confidence", "conflicts", "placeholders", "humanReviewRequired"],
+      "properties": {
+        "status": { "type": "string" },
+        "confidence": { "type": "string" },
+        "conflicts": { "type": "array", "items": { "type": "string" } },
+        "placeholders": { "type": "array", "items": { "type": "string" } },
+        "humanReviewRequired": { "type": "boolean" }
+      }
+    }
+  }
+}

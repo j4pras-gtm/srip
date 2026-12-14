@@ -1,0 +1,12 @@
+{
+  "name": "siterip-deal-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site-agnostic deal discovery/normalization pipeline and Siterip importer.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "discover": "node deal-processor.mjs --input https://github.com/dakshshah96/awesome-startup-credits --dry-run --out out/candidates.json",
+    "import": "node import-canonical.mjs --in out/deals-canonical.json"
+  }
+}
