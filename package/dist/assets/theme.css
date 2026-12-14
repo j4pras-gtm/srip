@@ -2,20 +2,33 @@
 :root {
   /* palette */
   --ink: #131313;
-  --muted: #666666;
+  --ink2: #202020;
+  --ink3: #404040;
+  --muted: #595959;
+  --muted2: #6a6a6a;
+  --muted3: #707070;
+  --muted4: #8c8c8c;
+  --muted-strong: #555555;
   --paper: #ffffff;
   --soft: #fafafa;
   --line: #e7e7e7;
+  --line-strong: #bbbbbb;
   --orange: #ff5b2f;
-  --orangesoft: #fff0ea;
+  --orange-soft: #fff0ea;
+  --accent-deep: #c84420;
+  --accent-hover: #e8491d;
   --blue: #5489ee;
+  --blue-soft: #edf3ff;
   --green: #5a9a66;
+  --green-soft: #eef7ef;
   --yellow: #ffb52f;
-  --accenthover: #e8491d;
+  --yellow-soft: #fff4d6;
+  --peach: #ffe0d6;
+  --warm-soft: #fff9f6;
   --success: #5a9a66;
   --warning: #b25c00;
-  --placeholderbg: #fff4e5;
-  --placeholderborder: #e8b477;
+  --placeholder-bg: #fff4e5;
+  --placeholder-border: #e8b477;
   /* type */
   --font-display: 'Space Grotesk','Inter',Arial,sans-serif;
   --font-body: 'DM Sans','Inter',Arial,sans-serif;
@@ -46,6 +59,10 @@
   --motion-base: 180ms ease;
   --motion-slow: 500ms ease;
   /* semantic aliases used by the detail styles */
+  --accent: var(--orange);
+  --radius: var(--radius-16);
+  --body: var(--font-body);
+  --display: var(--font-display);
   --color-bg: var(--paper);
   --color-surface: var(--soft);
   --color-border: var(--line);

@@ -46,11 +46,15 @@
       var status = e.verified
         ? '<span><i>✓</i> Verified</span>'
         : '<span><i>●</i> Placeholder</span>';
-      var featured = e.featured ? '<span class="featured-chip">Featured</span>' : '';
+      var featured = e.featured ? '<span class="featured-chip">' + esc(e.category) + '</span>' : '';
+      var mark = e.logo
+        ? '<img src="/assets/icons/' + esc(e.logo) + '.svg" alt="" width="34" height="34">'
+        : '<span class="offer-logo">' + esc((e.name || '?').slice(0, 1)) + '</span>';
       return '<article class="offer-card " tabindex="0" data-slug="' + e.slug + '"' +
         " onclick=\"location.href='" + e.path + "'\">" +
         '<div class="offer-card-cover ' + (e.tone || 'dark') + '">' +
-          '<span class="offer-logo">' + (e.name[0] || '') + '</span>' +
+          '<span class="cover-mark">' + mark + '</span>' +
+          '<span class="cover-spec">' + esc(e.value + ' · ' + e.duration) + '</span>' +
           '<span class="card-arrow">↗</span></div>' +
         '<div class="offer-card-top"><span class="provider-chip">' + esc(e.provider) + '</span>' + featured + '</div>' +
         '<div class="offer-card-main"><div><h3>' + esc(e.name) + '</h3><p>' + esc(e.description) + '</p></div>' +

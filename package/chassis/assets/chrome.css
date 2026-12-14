@@ -2,15 +2,15 @@
    footer links; this build uses real anchors so the pages are linkable and
    crawlable. Only the differences are declared here. */
 
-.main-nav a { font-size: 13px; color: #404040; padding: 6px 0; background: none; }
+.main-nav a { font-size: 13px; color: var(--ink3); padding: 6px 0; background: none; }
 .main-nav a:hover,
-.main-nav a.active { color: var(--orange); }
+.main-nav a.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
 .main-nav .nav-contact { border-bottom: 0; margin-top: 6px; text-align: center; }
 
-.footer-links a { font-size: 13px; color: #404040; padding: 0; text-align: left; }
-.footer-links a:hover { color: var(--orange); }
-.footer-bottom a { padding: 0; font-size: 10px; color: #777; }
-.footer-bottom a:hover { color: var(--orange); }
+.footer-links a { font-size: 13px; color: var(--ink3); padding: 0; text-align: left; }
+.footer-links a:hover { color: var(--ink); }
+.footer-bottom a { padding: 0; font-size: 10px; color: var(--muted3); }
+.footer-bottom a:hover { color: var(--ink); }
 
 /* arrow links and category cards are anchors in this build */
 .arrow-link { display: inline-flex; align-items: center; }
@@ -20,11 +20,11 @@
 .provider-list img { filter: grayscale(1) invert(1); }
 .category-card { text-decoration: none; color: inherit; }
 .category-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.view-label:hover { color: var(--orange); }
+.view-label:hover { color: var(--ink); }
 
 /* detail page: related cards are anchors */
 .detail-related .related-card { text-decoration: none; color: inherit; display: block; }
-.detail-related .related-card:hover h3 { color: var(--orange); }
+.detail-related .related-card:hover h3 { color: var(--accent-deep); }
 
 /* detail page sits inside a container that the reference does not define */
 .detail-related .section-heading-row { align-items: flex-end; }

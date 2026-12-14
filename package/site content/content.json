@@ -17,7 +17,7 @@
   "hero": {
     "eyebrow": "Curated directory",
     "title": "Every useful deal, in<br><em>one</em> clean directory.",
-    "lede": "A neutral index of credits, discounts, and promotions across cloud, AI, software, and everyday services — organized, current, and easy to browse.",
+    "lede": "Every entry lists its value, validity, eligibility and status, and links to the provider's own page. No accounts, no submission forms.",
     "primary": "Browse all deals",
     "primary_href": "/deals/",
     "secondary": "Explore offers",
@@ -30,16 +30,16 @@
 
   "featured": {
     "kicker": "Featured deals",
-    "title": "Hand-picked deals with<br><em>useful value.</em>",
-    "lede": "A curated selection of credits, discounts, and promotions worth opening first.",
+    "title": "The largest credits,<br><em>first.</em>",
+    "lede": "Ranked by face value across every category we track.",
     "more": "See all deals",
     "more_href": "/deals/"
   },
 
   "categories": {
     "kicker": "Categories",
-    "title": "Find deals across<br>the entire <em>stack.</em>",
-    "lede": "Browse by type, use case, or the kind of value you are looking for.",
+    "title": "Browse by<br><em>category.</em>",
+    "lede": "Three groupings, from infrastructure to developer tools.",
     "more": "All categories",
     "more_href": "/categories/"
   },
@@ -48,13 +48,13 @@
     { "value": "{deals}", "label": "deals" },
     { "value": "{offers}", "label": "offers" },
     { "value": "{categories}", "label": "categories" },
-    { "value": "01", "label": "community loop" }
+    { "value": "{providers}", "label": "providers" }
   ],
 
   "faq": {
     "kicker": "Questions",
-    "title": "Before you<br><em>join.</em>",
-    "lede": "Keep the useful questions close. Join when you are ready for current deal details and custom offers.",
+    "title": "Common<br><em>questions.</em>",
+    "lede": "What deals and offers are, how status works, and how the community link is scoped to a single entry.",
     "items": [
       { "q": "What is a deal?", "a": "A deal can be a credit, discount, promotion, or other time-bound value from a provider. Each entry shows what it is, who it may fit, and what to do next." },
       { "q": "What is an offer?", "a": "An offer is a custom credit arrangement supplied directly by the site owner, rather than issued by the provider. Offers use the same structure and pages as deals." },
@@ -66,6 +66,10 @@
   },
 
   "catalog": {
+    "hero_eyebrow": "The {kind} directory",
+    "hero_title": "{label} worth<br><em>opening.</em>",
+    "hero_lede_deals": "Browse credits, discounts, and promotions by the category or use case you are looking for.",
+    "hero_lede_offers": "Custom credit offers supplied by the site owner — same cards, same landing pages.",
     "search_placeholder": "Search {kind}, providers, or uses",
     "results_label": "{kind}s in view",
     "empty_title": "No matches.",

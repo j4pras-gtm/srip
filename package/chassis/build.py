@@ -57,7 +57,9 @@ def esc(s):
 
 
 def kebab(s):
-    return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
+    """accentDeep -> accent-deep, ink2 -> ink-2, muted -> muted."""
+    s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", str(s))
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
 # ------------------------------------------------------------- theme --------
@@ -87,6 +89,10 @@ def build_theme(tokens: dict) -> str:
         out.append(f"  --motion-{kebab(k)}: {v};")
     out.append("  /* semantic aliases used by the detail styles */")
     for alias, ref in {
+        "--accent": "var(--orange)",
+        "--radius": "var(--radius-16)",
+        "--body": "var(--font-body)",
+        "--display": "var(--font-display)",
         "--color-bg": "var(--paper)",
         "--color-surface": "var(--soft)",
         "--color-border": "var(--line)",
@@ -359,10 +365,16 @@ def footer_html(content, brand, year):
 def card_html(c):
     status_icon = "&#10003;" if c["verified"] else "&#9679;"
     status_label = "Verified" if c["verified"] else "Placeholder"
+    if c.get("logo"):
+        logo_mark = f'<img src="/assets/icons/{esc(c["logo"])}.svg" alt="" width="34" height="34">'
+    else:
+        logo_mark = f'<span class="offer-logo">{esc(c["name"][:1] or "?")}</span>'
     return component("card.html", {
-        "slug": esc(c["slug"]), "tone": esc(c["tone"]), "initial": esc(c["name"][:1] or "?"),
+        "slug": esc(c["slug"]), "tone": esc(c["tone"]), "logo_mark": logo_mark,
+        "cover_spec": esc(f'{c["value"]} · {c["duration"]}'),
+        "initial": esc(c["name"][:1] or "?"),
         "provider": esc(c["provider"]),
-        "featured": '<span class="featured-chip">Featured</span>' if c["featured"] else "",
+        "featured": f'<span class="featured-chip">{esc(c["category"])}</span>' if c["featured"] else "",
         "name": esc(c["name"]), "description": esc(c["description"]),
         "value": esc(c["value"]), "value_label": esc(c["valueLabel"]),
         "category": esc(c["category"]), "duration": esc(c["duration"]),
@@ -395,7 +407,7 @@ def category_cards(deals, offers):
         n = counts[key]
         out.append(
             f'<a class="category-card {esc(tone)}" href="/deals/?category={esc(key)}">'
-            f'<span class="category-arrow">&#8599;</span><h3>{esc(name)}</h3><p>{esc(blurb)}</p>'
+            f'<h3>{esc(name)}</h3><p>{esc(blurb)}</p>'
             f'<span class="category-count">{n} {"deal" if n == 1 else "deals"}<span>&#8599;</span></span></a>')
     return "".join(out), len(counts)
 
@@ -559,7 +571,9 @@ def main():
 
     # ---- home ----
     cats, ncat = category_cards(deals, offers)
-    counts = {"deals": f"{len(deals):02d}", "offers": f"{len(offers):02d}", "categories": f"{ncat:02d}"}
+    counts = {"deals": str(len(deals)), "offers": str(len(offers)),
+              "categories": str(ncat),
+              "providers": str(len({e['provider'] for e in deals + offers }))}
     metrics = "".join(
         f'<div class="metric"><strong>{fill(m["value"], counts)}</strong>'
         f'<span>{esc(m["label"])}</span></div>' for m in content["metrics"])
@@ -568,12 +582,14 @@ def main():
         "hero_eyebrow": esc(h["eyebrow"]), "hero_title": h["title"], "hero_lede": esc(h["lede"]),
         "hero_primary": esc(h["primary"]), "hero_primary_href": esc(h["primary_href"]),
         "hero_secondary": esc(h["secondary"]), "hero_secondary_href": esc(h["secondary_href"]),
-        "hero_status": f"{len(deals)} deals &middot; {len(offers)} offers &middot; updated regularly",
+        "hero_status": (f"{len(deals)} deals"
+                        + (f" · {len(offers)} offers" if offers else "")
+                        + " · reviewed against provider pages"),
         "provider_strip": (
             f'<section class="provider-strip"><div class="section-shell provider-inner">'
             f'<p>{esc(content["provider_strip"]["label"])}</p><div class="provider-list">'
             + "".join(f'<img src="/assets/icons/{esc(d["logo"])}.svg" alt="{esc(d["provider"])}" loading="lazy">'
-                      for d in deals if d.get("logo"))
+                      for d in {d["provider"]: d for d in deals if d.get("logo")}.values())
             + "</div></div></section>"),
         "featured_kicker": esc(content["featured"]["kicker"]),
         "featured_title": content["featured"]["title"],
@@ -601,13 +617,10 @@ def main():
             f'<button data-cat="{esc(k)}">{esc(v[0])}</button>'
             for k, v in CATEGORIES.items() if any(e["categoryKey"] == k for e in entries))
         body = container("catalog.html", {
-            "hero_eyebrow": f"The {label.lower()} directory",
-            "hero_title": f"{label} worth<br><em>opening.</em>",
-            "hero_lede": ("Browse credits, discounts, and promotions by the category or use case you are "
-                          "looking for. Every entry uses the same normalized JSON structure."
-                          if kind == "deals" else
-                          "Browse custom credit offers supplied by the site owner. Offers share the deals "
-                          "schema, cards, and landing pages."),
+            "hero_eyebrow": fill(content["catalog"]["hero_eyebrow"], {"kind": label.lower()}),
+            "hero_title": fill(content["catalog"]["hero_title"], {"label": label}),
+            "hero_lede": esc(fill(content["catalog"]["hero_lede_deals" if kind == "deals" else "hero_lede_offers"],
+                                  {"label": label})),
             "search_placeholder": fill(content["catalog"]["search_placeholder"], {"kind": label.lower()}),
             "filters": f'<button class="selected" data-cat="all">All {label.lower()}</button>' + cats_filter,
             "count": len(entries),
@@ -724,17 +737,15 @@ def main():
               f'<meta http-equiv="refresh" content="0; url={e["path"]}">')
 
     # swap into place (tolerates a server already holding dist/)
-    if DIST.exists():
-        shutil.rmtree(DIST, ignore_errors=True)
     try:
+        if DIST.exists():
+            shutil.rmtree(DIST, ignore_errors=True)
         OUT.rename(DIST)
     except OSError:
-        import time as _t
-        backup = ROOT / f".dist-old-{int(_t.time())}"
-        if DIST.exists():
-            DIST.rename(backup)
-        OUT.rename(DIST)
-        print(f"  (old dist moved to {backup})")
+        DIST.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(OUT, DIST, dirs_exist_ok=True)
+        shutil.rmtree(OUT, ignore_errors=True)
+        print("  (dist/ was locked — files copied in place; restart any server to see them)")
     print(f"dist ready: deals={len(deals)} offers={len(offers)} -> {DIST}")
 
 
