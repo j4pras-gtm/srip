@@ -44,6 +44,36 @@ Same data as v1. Different chassis, design system and page structure.
 Edit `design/tokens.json` and rebuild. `chassis/build.py` compiles it to
 `dist/assets/theme.css`; no component, container or content file changes.
 
+## Staged blocks and approval
+
+`asset content/staging/<slug>.json` is a pending block; `<slug>.state.json` carries its
+review state. Nothing there touches production.
+
+```bash
+# 1. processor: source -> canonical JSON
+node pipeline/deal-processor.mjs --input <url-or-list> \
+  --llm-lib pipeline/lib/llm-openai-compat.mjs --model <id> \
+  --format canonical --out pipeline/out/deal.json
+
+# 2. stage it (never publishes)
+node pipeline/import-canonical.mjs --in pipeline/out/deal.json \
+  --stage --batch batch-2026-12-14-1
+
+# 3. render the approval view (approved + pending, writes dist-staging/)
+python3 chassis/build.py --staging
+```
+
+Open `/deals/<slug>/` on the staged deployment: the block renders with an approval bar
+(Accept / Reject / Rewrite) and its batch and iteration. Production is built with
+`python3 chassis/build.py` (no `--staging`) and does not contain pending blocks.
+
+State machine: `pending → approved → promoted`, or `pending → rewrite (comment)` which
+feeds the rewrite queue and returns as the next iteration, or `pending → rejected`.
+`state` also goes `stale` when the approved content hash no longer matches.
+
+Branches: `main` = production (approved only), `staging` = main + pending blocks.
+A block is promoted by copying its record into `asset content/deals/` on `main`.
+
 ## Deal pipeline
 
 `pipeline/` turns any deal source into canonical JSON and lands it in the data
