@@ -74,6 +74,13 @@ feeds the rewrite queue and returns as the next iteration, or `pending → rejec
 Branches: `main` = production (approved only), `staging` = main + pending blocks.
 A block is promoted by copying its record into `asset content/deals/` on `main`.
 
+**Never commit `asset content/staging/` on `main`.** Stage data lives on `staging`
+only. When committing on main, add paths explicitly rather than `git add -A`:
+
+```bash
+git add -A -- . ':!asset content/staging'
+```
+
 ## Deal pipeline
 
 `pipeline/` turns any deal source into canonical JSON and lands it in the data
