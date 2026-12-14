@@ -122,6 +122,56 @@ function fromCanonical(item, importedFrom) {
   };
 }
 
+const BUCKET_DIR = { deals: "deals", offers: "offers", playbooks: "playbooks" };
+const BUCKET_INDEX = { deals: "deals.json", offers: "offers.json", playbooks: "playbooks.json" };
+
+/** canonical playbook -> site playbook record */
+function fromPlaybook(item, importedFrom) {
+  const slug = slugify(item.id || item.name);
+  return {
+    slug,
+    provider: item.provider?.name || "",
+    name: item.name || slug,
+    type: item.type || "Tool",
+    description: item.description || "",
+    intro: item.description || "",
+    command: item.installCommand || "",
+    repoUrl: item.repoUrl || "",
+    sourceUrl: item.sourceUrl || item.provider?.sourceUrl || "",
+    tags: item.tags || [],
+    sections: (item.sections || []).map((s) => ({ title: s.title, body: s.body || "" })),
+    status: item.review?.status || "review_required",
+    verified: false,
+    logo: null,
+    conflicts: item.review?.conflicts || [],
+    placeholders: item.review?.placeholders || [],
+    confidence: item.review?.confidence || "medium",
+    humanReviewRequired: item.review?.humanReviewRequired !== false,
+    provenance: item.provenance || {},
+    importedAt: new Date().toISOString(),
+    importedFrom,
+  };
+}
+
+function indexRow(bucket, r) {
+  if (bucket === "playbooks") {
+    return {
+      slug: r.slug, name: r.name, type: r.type, tags: r.tags || [],
+      description: r.description || "", command: r.command || "",
+      repoUrl: r.repoUrl || "", sourceUrl: r.sourceUrl || "", status: r.status,
+    };
+  }
+  return {
+    slug: r.slug, provider: r.provider, name: r.name,
+    value: r.value, valueLabel: r.valueLabel,
+    category: r.category, categoryKey: r.categoryKey,
+    duration: r.duration, description: r.description,
+    tags: r.tags, status: r.status, verified: r.verified,
+    featured: r.featured, sourceUrl: r.sourceUrl,
+    logo: r.logo, brand: r.brand || null,
+  };
+}
+
 /** siterip adapter record -> site record (pass-through, normalized keys) */
 function fromAdapter(record, importedFrom) {
   const slug = slugify(record.slug || record.name);
@@ -161,9 +211,10 @@ function fromAdapter(record, importedFrom) {
   };
 }
 
-async function readIndex() {
-  if (!existsSync(INDEX)) return [];
-  const parsed = JSON.parse(await readFile(INDEX, "utf8"));
+async function readIndex(name = "deals.json") {
+  const p = resolve(ROOT, "asset content", name);
+  if (!existsSync(p)) return [];
+  const parsed = JSON.parse(await readFile(p, "utf8"));
   return Array.isArray(parsed) ? parsed : [];
 }
 
@@ -173,8 +224,11 @@ async function main() {
 
   await mkdir(DEALS, { recursive: true });
   await mkdir(REVIEW, { recursive: true });
-  const index = await readIndex();
-  const bySlug = new Map(index.map((row) => [row.slug, row]));
+  const indexes = {
+    deals: new Map((await readIndex("deals.json")).map((r) => [r.slug, r])),
+    offers: new Map((await readIndex("offers.json")).map((r) => [r.slug, r])),
+    playbooks: new Map((await readIndex("playbooks.json")).map((r) => [r.slug, r])),
+  };
 
   const stats = { published: 0, queued: 0, skipped: 0, failed: 0, staged: 0 };
   const failures = [];
@@ -184,9 +238,14 @@ async function main() {
     if (!existsSync(path)) { failures.push({ input, error: "file not found" }); continue; }
     const data = JSON.parse(await readFile(path, "utf8"));
     const source = path;
-    const items = Array.isArray(data) ? data
-      : data.items ? data.items.map((i) => ({ item: i, map: fromCanonical }))
-        : data.records ? data.records.map((r) => ({ item: r, map: fromAdapter }))
+    const items = Array.isArray(data) ? data.map((i) => ({ item: i, map: fromCanonical, bucket: "deals" }))
+      : data.buckets ? [
+          ...(data.buckets.deals || []).map((i) => ({ item: i, map: fromCanonical, bucket: "deals" })),
+          ...(data.buckets.offers || []).map((i) => ({ item: i, map: fromCanonical, bucket: "offers" })),
+          ...(data.buckets.playbooks || []).map((i) => ({ item: i, map: fromPlaybook, bucket: "playbooks" })),
+        ]
+      : data.items ? data.items.map((i) => ({ item: i, map: fromCanonical, bucket: "deals" }))
+        : data.records ? data.records.map((r) => ({ item: r, map: fromAdapter, bucket: "deals" }))
           : [];
     if (!items.length) {
       if (Array.isArray(data?.candidates)) {
@@ -196,22 +255,24 @@ async function main() {
       }
     }
 
-    for (const { item, map } of items) {
+    for (const { item, map, bucket = "deals" } of items) {
+      const dir = BUCKET_DIR[bucket] || "deals";
       let record;
       try { record = map(item, source); } catch (e) { stats.failed++; failures.push({ input, slug: item?.id || item?.slug, error: e.message }); continue; }
-      const dest = resolve(DEALS, `${record.slug}.json`);
+      const dest = resolve(ROOT, "asset content", dir, `${record.slug}.json`);
       const reviewRequired = record.humanReviewRequired;
 
       if (args.stage) {
-        const prev = existsSync(resolve(STAGING, `${record.slug}.state.json`))
-          ? JSON.parse(await readFile(resolve(STAGING, `${record.slug}.state.json`), "utf8")) : {};
+        const sDir = resolve(STAGING, dir);
+        const prev = existsSync(resolve(sDir, `${record.slug}.state.json`))
+          ? JSON.parse(await readFile(resolve(sDir, `${record.slug}.state.json`), "utf8")) : {};
         const iteration = (Number(prev.iteration) || 0) + 1;
         const hash = createHash("sha256").update(JSON.stringify(record)).digest("hex");
         stats.staged++;
         if (args.dryRun) continue;
-        await mkdir(STAGING, { recursive: true });
-        await writeFile(resolve(STAGING, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
-        await writeFile(resolve(STAGING, `${record.slug}.state.json`), JSON.stringify({
+        await mkdir(sDir, { recursive: true });
+        await writeFile(resolve(sDir, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
+        await writeFile(resolve(sDir, `${record.slug}.state.json`), JSON.stringify({
           slug: record.slug, state: "pending", iteration,
           batch: args.batch || prev.batch || "",
           contentHash: `sha256:${hash}`,
@@ -223,27 +284,27 @@ async function main() {
 
       if (reviewRequired) {
         stats.queued++;
-        if (!args.dryRun) await writeFile(resolve(REVIEW, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
+        if (!args.dryRun) {
+          await mkdir(REVIEW, { recursive: true });
+          await writeFile(resolve(REVIEW, dir, `${record.slug}.json`), JSON.stringify(record, null, 2) + "\n");
+        }
         continue;
       }
       if (existsSync(dest) && !args.force) { stats.skipped++; continue; }
       stats.published++;
       if (args.dryRun) continue;
+      await mkdir(resolve(ROOT, "asset content", dir), { recursive: true });
       await writeFile(dest, JSON.stringify(record, null, 2) + "\n");
-      bySlug.set(record.slug, {
-        slug: record.slug, provider: record.provider, name: record.name,
-        value: record.value, valueLabel: record.valueLabel,
-        category: record.category, categoryKey: record.categoryKey,
-        duration: record.duration, description: record.description,
-        tags: record.tags, status: record.status, verified: record.verified,
-        featured: record.featured, sourceUrl: record.sourceUrl,
-        logo: record.logo, brand: record.brand || null,
-      });
+      indexes[bucket].set(record.slug, indexRow(bucket, record));
     }
   }
 
   if (!args.dryRun) {
-    await writeFile(INDEX, JSON.stringify([...bySlug.values()], null, 2) + "\n");
+    for (const [bucket, map] of Object.entries(indexes)) {
+      if (!map.size) continue;
+      await writeFile(resolve(ROOT, "asset content", BUCKET_INDEX[bucket]),
+        JSON.stringify([...map.values()], null, 2) + "\n");
+    }
   }
   console.log(`import: published=${stats.published} staged=${stats.staged} queued_for_review=${stats.queued} skipped_existing=${stats.skipped} failed=${stats.failed}${args.dryRun ? " (dry run)" : ""}`);
   if (failures.length) console.log(JSON.stringify(failures, null, 2));

@@ -101,6 +101,53 @@ const dealSchema = {
   ],
 };
 
+const typeSchema = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    bucket: { type: "string", enum: ["deal", "offer", "playbook"] },
+    confidence: { type: "string" },
+    reason: { type: "string" },
+  },
+  required: ["bucket", "confidence", "reason"],
+};
+
+const playbookSchema = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    slug: { type: "string" },
+    name: { type: "string" },
+    provider: { type: "string" },
+    type: { type: "string" },
+    description: { type: "string" },
+    installCommand: { type: "string" },
+    repoUrl: { type: "string" },
+    tags: { type: "array", items: { type: "string" } },
+    sections: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: { title: { type: "string" }, body: { type: "string" } },
+        required: ["title", "body"],
+      },
+    },
+    sourceUrl: { type: "string" },
+    status: { type: "string" },
+    reviewStatus: { type: "string" },
+    sourceDescription: { type: "string" },
+    conflicts: { type: "array", items: { type: "string" } },
+    placeholders: { type: "array", items: { type: "string" } },
+    confidence: { type: "string" },
+  },
+  required: ["slug", "name", "provider", "type", "description", "installCommand", "repoUrl", "tags", "sections", "sourceUrl", "status", "reviewStatus", "confidence"],
+};
+
+const BUCKETS = ["deal", "offer", "playbook"];
+const BUCKET_DIR = { deal: "deals", offer: "offers", playbook: "playbooks" };
+const BUCKET_LABEL = { deal: "Deal", offer: "Offer", playbook: "Playbook" };
+
 function usage() {
   console.log(`Siterip AI deal processor
 
@@ -122,6 +169,8 @@ Options:
   --limit <n>          Maximum discovered candidates. Default: all
   --format <name>      canonical (default), siterip, or the legacy startupcredits
                        adapter (accepted as an alias for siterip).
+  --type <name>        auto (default: segment each candidate into deal|offer|playbook),
+                       or force deal/offer/playbook. "auto" emits a bucketed file.
   --category <name>    Optional category hint for direct URLs.
   --official-url <url> Use with one direct URL to force the official source URL.
   --llm-lib <path>     Absolute path to Manus llm.mjs.
@@ -149,11 +198,14 @@ function parseArgs(argv) {
     if (token === "--official-url") { args.officialUrl = argv[++i]; continue; }
     if (token === "--llm-lib") { args.llmLib = argv[++i]; continue; }
     if (token === "--format") { args.format = argv[++i]; continue; }
+    if (token === "--type") { args.type = argv[++i]; continue; }
     throw new Error(`Unknown argument: ${token}`);
   }
   args.out ||= "deals-output.json";
   args.model ||= DEFAULT_MODEL;
   args.format ||= "canonical";
+  args.type ||= "deal";
+  if (!["auto", ...BUCKETS].includes(args.type)) throw new Error(`Unsupported type: ${args.type}`);
   if (args.format === "startupcredits") args.format = "siterip";
   if (!["canonical", "siterip"].includes(args.format)) throw new Error(`Unsupported format: ${args.format}`);
   args.workers = Number.isFinite(args.workers) && args.workers > 0 ? Math.min(args.workers, 8) : DEFAULT_WORKERS;
@@ -278,7 +330,7 @@ function toCanonical(record, candidate) {
   return {
     schemaVersion: "1.0.0",
     id: record.slug,
-    type: "deal",
+    type: record.type === "offer" ? "offer" : "deal",
     provider: {
       name: record.provider,
       sourceUrl: record.sourceUrl,
@@ -327,17 +379,57 @@ function toCanonical(record, candidate) {
   };
 }
 
+function toPlaybookCanonical(record, candidate) {
+  return {
+    schemaVersion: "1.0.0",
+    id: record.slug,
+    bucket: "playbook",
+    name: record.name,
+    provider: { name: record.provider, sourceUrl: record.sourceUrl },
+    type: record.type || "Tool",
+    description: record.description,
+    installCommand: record.installCommand,
+    repoUrl: record.repoUrl,
+    tags: record.tags || [],
+    sections: record.sections || [],
+    provenance: {
+      discoverySource: candidate.source || candidate.source_url,
+      discoveryDescription: record.sourceDescription || "",
+      officialSources: [record.sourceUrl].filter(Boolean),
+      sourceUrls: [candidate.source_url, record.sourceUrl].filter(Boolean)
+        .filter((u, i, a) => a.indexOf(u) === i),
+    },
+    review: {
+      status: record.reviewStatus || record.status || "review_required",
+      confidence: record.confidence || "medium",
+      conflicts: record.conflicts || [],
+      placeholders: record.placeholders || [],
+      humanReviewRequired: true,
+    },
+  };
+}
+
 async function callJson(llm, model, schema, system, user) {
-  const response = await llm.chat({
-    model,
-    messages: [{ role: "system", content: system }, { role: "user", content: user }],
-    max_completion_tokens: 5000,
-    reasoning: { effort: "low" },
-    response_format: { type: "json_schema", json_schema: { name: schema === discoverySchema ? "deal_discovery" : "normalized_deal", strict: true, schema } },
-  });
-  const text = response.choices?.[0]?.message?.content;
-  if (!text) throw new Error("LLM returned empty structured output");
-  return JSON.parse(text);
+  let lastErr;
+  for (let attempt = 0; attempt <= 3; attempt += 1) {
+    try {
+      const response = await llm.chat({
+        model,
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        max_completion_tokens: 5000,
+        reasoning: { effort: "low" },
+        response_format: { type: "json_schema", json_schema: { name: schema === discoverySchema ? "deal_discovery" : schema === typeSchema ? "bucket" : schema === playbookSchema ? "playbook" : "normalized_deal", strict: true, schema } },
+      });
+      const text = response.choices?.[0]?.message?.content;
+      if (!text) throw new Error("LLM returned empty structured output");
+      return JSON.parse(text);
+    } catch (e) {
+      // Truncated or malformed structured output is common with long records; retry.
+      lastErr = e;
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
 }
 
 async function discoverCandidates(llm, model, loaded) {
@@ -364,15 +456,49 @@ async function mapLimit(items, limit, worker) {
   return output;
 }
 
-async function normalizeCandidate(llm, model, candidate, sourceContext, args) {
+function heuristicBucket(candidate) {
+  const hay = `${candidate.source_url} ${candidate.repository_description} ${candidate.name}`.toLowerCase();
+  if (/(git clone |npx skills add|github\.com\/[\w.-]+\/[\w.-]+\/?$|open[- ]source|skill pack|workflow pack)/.test(hay)) {
+    return { bucket: "playbook", confidence: "high", reason: "repository/skill-pack signals" };
+  }
+  if (/(custom (credit|offer)|owner[- ]supplied|private offer)/.test(hay)) {
+    return { bucket: "offer", confidence: "medium", reason: "owner-supplied offer signals" };
+  }
+  return null;
+}
+
+async function classifyCandidate(llm, model, candidate, sourceContext) {
+  const hit = heuristicBucket(candidate);
+  if (hit) return hit;
+  const prompt = `Candidate:\n${JSON.stringify(candidate, null, 2)}\n\nSource context:\n${(sourceContext || "").slice(0, 8000)}\n\nDecide which bucket this belongs to.\n- deal: a provider-issued credit, discount, promotion or startup program with an external provider page to apply through.\n- offer: a custom credit arrangement supplied by the site owner, not a public provider program.\n- playbook: an open-source GTM system — a skill pack, automation workflow, or standalone tool, usually with a git repository and an install command.\n\nAnswer with exactly one bucket. Do not invent. Return only JSON.`;
+  const out = await callJson(llm, model, typeSchema,
+    "You classify discovered items into buckets. Accuracy matters more than coverage.", prompt);
+  if (!BUCKETS.includes(out.bucket)) throw new Error(`Bad bucket from classifier: ${out.bucket}`);
+  return out;
+}
+
+async function normalizeCandidate(llm, model, candidate, sourceContext, args, bucket = "deal") {
   const officialUrl = args.officialUrl || candidate.source_url;
   const official = await fetchSource(officialUrl);
-  const prompt = `Candidate from source catalog:\n${JSON.stringify(candidate, null, 2)}\n\nCatalog/source context:\n${sourceContext.slice(0, 18000)}\n\nOfficial provider URL fetched:\n${officialUrl}\nOfficial page title:\n${official.title}\nOfficial page text:\n${official.text}\n\nOfficial page links:\n${official.links.slice(0, 80).join("\n")}\n\nProduce one normalized Deal record. The official page is the source of truth. Treat the catalog description only as discovery input. Do not invent value, duration, eligibility, benefits, restrictions, region, stage, or an application URL. Use exactly \"Not specified\" when the official material does not confirm a fact and add a clear placeholder. If the official URL is redirected, repurposed, missing, or conflicts with the catalog, preserve the catalog name but use the current official provider/page facts and record the conflict.\n\nThe details field must be 130-190 words, roughly 800-1,200 characters, and explain what the offer is, who it may fit, the main value, important conditions, and how to redeem it. Set status and reviewStatus to review_required unless the supplied evidence is unusually complete and current. Return only JSON matching the schema.`;
-  const record = await callJson(llm, model, dealSchema, "You are a careful deal researcher and normalization editor. Accuracy and traceability are more important than persuasive copy.", prompt);
-  record.kind = "deal";
+  const schema = bucket === "playbook" ? playbookSchema : dealSchema;
+  const system = bucket === "playbook"
+    ? "You are a careful open-source software cataloguer. Accuracy and traceability matter more than persuasive copy."
+    : "You are a careful deal researcher and normalization editor. Accuracy and traceability are more important than persuasive copy.";
+  const shape = bucket === "playbook"
+    ? `Produce one normalized Playbook record: an open-source GTM system. Fill name, provider (the publishing org), type (Skill Pack | Workflow | Tool), description, installCommand (verbatim, e.g. "git clone ..." or "npx skills add ..."), repoUrl, tags, sections (each {title, body} from the page's own headings), sourceUrl. Do not invent commands or repositories — copy them from the page. Set status and reviewStatus to review_required unless the evidence is unusually complete.`
+    : `Produce one normalized ${BUCKET_LABEL[bucket]} record. The official page is the source of truth. Treat the catalog description only as discovery input. Do not invent value, duration, eligibility, benefits, restrictions, region, stage, or an application URL. Use exactly "Not specified" when the official material does not confirm a fact and add a clear placeholder. If the official URL is redirected, repurposed, missing, or conflicts with the catalog, preserve the catalog name but use the current official provider/page facts and record the conflict.\n\nThe details field must be 130-190 words, roughly 800-1,200 characters, and explain what the offer is, who it may fit, the main value, important conditions, and how to redeem it. Set status and reviewStatus to review_required unless the supplied evidence is unusually complete and current.`;
+  const prompt = `Bucket: ${BUCKET_LABEL[bucket]}\nCandidate from source catalog:\n${JSON.stringify(candidate, null, 2)}\n\nCatalog/source context:\n${sourceContext.slice(0, 18000)}\n\nOfficial provider URL fetched:\n${officialUrl}\nOfficial page title:\n${official.title}\nOfficial page text:\n${official.text}\n\nOfficial page links:\n${official.links.slice(0, 80).join("\n")}\n\n${shape} Return only JSON matching the schema.`;
+  const record = await callJson(llm, model, schema, system, prompt);
+  record.kind = bucket;
   record.slug = slugify(record.slug || record.name);
+  record.sourceUrl = record.sourceUrl || candidate.source_url || officialUrl;
+  if (bucket === "playbook") {
+    record.status = record.status || "review_required";
+    record.reviewStatus = record.reviewStatus || record.status;
+    if (!record.installCommand) throw new Error(`Quality gate failed for ${candidate.name || candidate.source_url}: no install command`);
+    return record;
+  }
   record.categoryKey = record.categoryKey || categoryKeyFor(record.category);
-  record.sourceUrl = candidate.source_url || officialUrl;
   record.applyUrl = record.applyUrl || record.sourceUrl;
   record.featured = Boolean(record.featured);
   record.tone = record.tone || "cloud";
@@ -419,11 +545,49 @@ async function main() {
   if (!existsSync(resolve(llmPath))) throw new Error(`LLM library not found at ${llmPath}. Pass --llm-lib <path> (or set SITERIP_LLM_LIB). --dry-run needs no LLM.`);
   const { LlmClient } = await import(pathToFileURL(llmPath).href);
   const llm = globalThis.__dealProcessorLLM || new LlmClient({ timeoutMs: 300000, maxRetries: 3 });
-  const results = await mapLimit(candidates, args.workers, (candidate) => normalizeCandidate(llm, args.model, candidate, candidate.sourceText || "", args));
+  // Segment: classify every candidate into a bucket before normalizing.
+  const classified = await mapLimit(candidates, args.workers, async (candidate) => {
+    if (args.type !== "auto") return { bucket: args.type, confidence: "forced", reason: "--type" };
+    try {
+      return await classifyCandidate(llm, args.model, candidate, candidate.sourceText || "");
+    } catch (e) {
+      return { bucket: "deal", confidence: "low", reason: `classification failed: ${e.message}` };
+    }
+  });
+  const bucketOf = (index) => classified[index]?.value?.bucket || "deal";
+
+  const results = await mapLimit(candidates, args.workers, (candidate, index) =>
+    normalizeCandidate(llm, args.model, candidate, candidate.sourceText || "", args, bucketOf(index)));
   const successful = results.filter((result) => result.value).map((result) => ({ record: result.value, candidate: candidates[result.index] }));
   const records = successful.map((item) => item.record);
   const failures = results.filter((result) => result.error).map((result) => ({ candidate: candidates[result.index], error: result.error }));
-  const output = args.format === "siterip"
+  const buckets = { deal: [], offer: [], playbook: [] };
+  for (const item of successful) buckets[item.record.kind || "deal"]?.push(item);
+  const output = args.type === "auto"
+    ? {
+        schemaVersion: "1.0.0",
+        run: {
+          processor: "siterip-segmented-processor",
+          model: args.model,
+          inputs: args.inputs,
+          candidateCount: candidates.length,
+          counts: {
+            deals: buckets.deal.length,
+            offers: buckets.offer.length,
+            playbooks: buckets.playbook.length,
+          },
+          failureCount: failures.length,
+          generatedAt: new Date().toISOString(),
+          humanReviewRequired: true,
+        },
+        buckets: {
+          deals: buckets.deal.map((item) => toCanonical({ ...item.record, type: "deal" }, item.candidate)),
+          offers: buckets.offer.map((item) => toCanonical({ ...item.record, type: "offer" }, item.candidate)),
+          playbooks: buckets.playbook.map((item) => toPlaybookCanonical(item.record, item.candidate)),
+        },
+        errors: failures.map((failure) => ({ source: failure.candidate?.source_url || "unknown", message: failure.error })),
+      }
+    : args.format === "siterip"
     ? {
         meta: {
           processor: "siterip-deal-processor",
@@ -455,7 +619,12 @@ async function main() {
         errors: failures.map((failure) => ({ source: failure.candidate?.source_url || "unknown", message: failure.error })),
       };
   await writeFile(args.out, JSON.stringify(output, null, 2) + "\n");
-  console.log(`Wrote ${records.length} normalized records and ${failures.length} failures to ${args.out}`);
+  if (args.type === "auto") {
+    const c = output.run.counts;
+    console.log(`Segmented ${c.deals} deal(s), ${c.offers} offer(s), ${c.playbooks} playbook(s); ${failures.length} failure(s) -> ${args.out}`);
+  } else {
+    console.log(`Wrote ${records.length} normalized records and ${failures.length} failures to ${args.out}`);
+  }
 }
 
 main().catch((error) => { console.error(`deal-processor: ${error.message}`); process.exitCode = 1; });

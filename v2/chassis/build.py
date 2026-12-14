@@ -192,11 +192,23 @@ def normalize(r, kind):
 
 
 def load_staged():
-    """Pending blocks from asset content/staging/, each with its review state."""
+    """Pending blocks from asset content/staging/<bucket>/, each with its review state."""
     out = []
     d = ASSETS / "staging"
     if not d.exists():
         return out
+    for sub in sorted(p for p in d.iterdir() if p.is_dir()):
+        kind = sub.name
+        for f in sorted(sub.glob("*.json")):
+            if f.name.endswith(".state.json"):
+                continue
+            rec = load_json(f, {})
+            if not rec:
+                continue
+            slug = rec.get("slug") or f.stem
+            out.append({**rec, "staged": True, "kind": kind,
+                        "state": load_json(sub / f"{slug}.state.json", {})})
+    # flat layout fallback: asset content/staging/<slug>.json
     for f in sorted(d.glob("*.json")):
         if f.name.endswith(".state.json"):
             continue
@@ -472,6 +484,11 @@ def build():
     # ---- staged blocks (approval view) ----
     for e in staged:
         kind = e["kind"]
+        if kind == "playbooks":
+            write(f"{kind}/{e['slug']}/index.html",
+                  page(f"[staged] {e.get('name','')} — {brand['name']}", e.get("description") or "",
+                       playbook_detail_html(content, brand, e, review=e.get("state") or {}), slots("")))
+            continue
         write(f"{kind}/{e['slug']}/index.html",
               page(f"[staged] {e.get('name','')} — {brand['name']}", e.get("headline") or "",
                    detail_html(content, brand, e, kind, review=e.get("state") or {}),
@@ -558,15 +575,19 @@ def render_blocks(blocks):
     return "".join(out)
 
 
-def playbook_detail_html(content, brand, p):
+def playbook_detail_html(content, brand, p, review=None):
     d = content["playbook_detail"]
+    review_bar = review_bar_html(review) if review else ""
     sections = "".join(
         f'<section class="detail-section"><p class="detail-section-label">{esc(s["title"])}</p>'
-        f'{render_blocks(s["blocks"])}</section>' for s in p.get("sections") or [])
+        f'{render_blocks([{"t": "p", "x": s.get("body", "")}])}</section>'
+        for s in (p.get("sections") or []))
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (p.get("tags") or [])[:6])
     return container("playbook-detail.html", {
-        "back": esc(d["back"]), "type": esc(p["type"]), "initial": esc(p["name"][:1]),
-        "name": esc(p["name"]), "description": esc(p["description"]), "tags": tags,
+        "back": esc(d["back"]), "type": esc(p.get("type") or ""),
+        "initial": esc((p.get("name") or "P")[:1]),
+        "name": esc(p.get("name") or ""), "description": esc(p.get("description") or ""),
+        "tags": tags, "review_bar": review_bar,
         "intro_label": "Overview", "intro": esc(p.get("intro") or p.get("description") or ""),
         "install_label": esc(d["install_label"]), "command": esc(p.get("command") or ""),
         "source_label": esc(d["source_label"]), "repo": esc(p.get("repoUrl") or ""),
