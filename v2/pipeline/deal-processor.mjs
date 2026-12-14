@@ -148,6 +148,7 @@ function parseArgs(argv) {
     if (token === "--category") { args.category = argv[++i]; continue; }
     if (token === "--official-url") { args.officialUrl = argv[++i]; continue; }
     if (token === "--llm-lib") { args.llmLib = argv[++i]; continue; }
+    if (token === "--format") { args.format = argv[++i]; continue; }
     throw new Error(`Unknown argument: ${token}`);
   }
   args.out ||= "deals-output.json";

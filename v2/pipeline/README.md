@@ -15,16 +15,23 @@ no theme names, card fields, routes, nav labels or community links.
 
 ## Runtime
 
-The LLM steps use the Manus runtime. `manus-node` is not required for
-`--dry-run`, which parses and fetches with plain `node`.
+The LLM steps only need an **OpenAI-compatible `chat()`**. `deal-processor.mjs`
+imports a `LlmClient` and calls `llm.chat({model, messages, max_completion_tokens,
+response_format})`, expecting `{choices:[{message:{content}}]}` — so any
+OpenAI-compatible endpoint can back it.
 
-- LLM library: `--llm-lib <path>` or `SITERIP_LLM_LIB`. Default is the Manus
-  path `/home/ubuntu/skills/builtin-llm-models/lib/llm.mjs`.
-- Without the library the script fails with a clear message; `--dry-run`
-  always works.
+`pipeline/lib/llm-openai-compat.mjs` is that adapter. Configure with env or
+constructor: `SITERIP_LLM_BASE`, `SITERIP_LLM_KEY`, `SITERIP_LLM_MODEL`. It falls
+back to `HERMES_PROVIDER_CUSTOM_*_API_KEY` / `DEEPINFRA_API_KEY`, so an existing
+Hermes install needs no new secret. `manus-node` and its default library still
+work; pass `--llm-lib pipeline/lib/llm-openai-compat.mjs` to use anything else.
 
-Verified in this repository: `node deal-processor.mjs --input <url> --dry-run`
-runs under Node 24 and writes candidates.
+Verified live against a real provider page: the processor fetched
+`https://mixpanel.com/startups/`, LongCat-2.5 normalized it through the adapter,
+and the output validated against `canonical-deal.schema.json` (no missing or extra
+required keys) — 136-word details, 16 benefits, 6 restrictions, provenance kept.
+
+`--dry-run` needs no LLM at all and runs under plain `node`.
 
 ## Run it
 
@@ -68,7 +75,7 @@ the official page are preserved as `conflicts`, never overwritten.
 | Flag | Effect |
 |---|---|
 | `--format canonical` | default neutral format |
-| `--format siterip` | site adapter (alias: `startupcredits`) |
+| `--format siterip` | site adapter (alias: `startupcredits`) — note: the flag was documented but not parsed upstream; fixed here |
 | `--model <id>` | default `gpt-6-luna`; use `gpt-6.1-sol` for higher-judgment batches |
 | `--workers <n>` | 2–8, default 4 |
 | `--limit <n>` | cap candidates from a large aggregator |
