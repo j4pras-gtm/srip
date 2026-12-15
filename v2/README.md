@@ -115,6 +115,29 @@ page shows the repository and the imported page as provenance.
 
 Append a record to both files to add a playbook — no template or route change.
 
+## Review desk
+
+The staged site is static, so a click there cannot persist a decision. The desk
+is the write side: it lists pending blocks by batch, records Accept / Reject /
+Rewrite (+ comment), and promotes approved blocks to production.
+
+```bash
+node pipeline/review-desk.mjs --port 8083     # http://127.0.0.1:8083
+```
+
+- **Accept** → block state `approved` on the `staging` branch.
+- **Reject** → block state `rejected`; nothing is copied to production.
+- **Rewrite + comment** → state `rewrite`, and the comment is appended to
+  `v2/rewrite-queue/<bucket>/<slug>.json` as the enrichment instruction for the
+  next iteration of that block.
+- **Promote approved to production** → copies each approved record into
+  `asset content/<deals|offers|playbooks>/<slug>.json`, updates the bucket index,
+  commits and pushes `main`, then marks the block `promoted` on `staging`.
+
+Decisions are written with a throwaway git index (`GIT_INDEX_FILE`), so the
+checkout never changes branch and the working tree is untouched. Local only —
+do not expose the port.
+
 ## Data
 
 `asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`
@@ -142,4 +165,6 @@ python chassis/build.py     # writes dist/
 python -m http.server 8081 --directory dist
 ```
 
-Then open `/`, `/deals/`, `/deals/<slug>/`, `/categories/`, `/about/`, `/community/`.
+Then open `/`, `/deals/`, `/offers/`, `/playbooks/`, `/about/`, `/community/`.
+Staged blocks render at `dist-staging/<bucket>/<slug>/` after
+`python chassis/build.py --staging`.
