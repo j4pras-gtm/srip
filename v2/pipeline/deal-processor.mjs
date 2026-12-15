@@ -16,6 +16,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { assessThirdParty } from "./source-class.mjs";
 
 // Manus runtime default. Override with --llm-lib; plain `node` works for --dry-run.
 const DEFAULT_LLM_LIB = process.env.SITERIP_LLM_LIB || "/home/ubuntu/skills/builtin-llm-models/lib/llm.mjs";
@@ -369,6 +370,7 @@ function toCanonical(record, candidate) {
       discoveryDescription: record.sourceDescription,
       officialSources: [record.sourceUrl],
       sourceUrls: [candidate.source_url, record.sourceUrl].filter(Boolean).filter((url, index, urls) => urls.indexOf(url) === index),
+      thirdParty: record.thirdParty || null,
     },
     review: {
       status: record.reviewStatus || record.status || "review_required",
@@ -399,6 +401,7 @@ function toPlaybookCanonical(record, candidate) {
       officialSources: [record.sourceUrl].filter(Boolean),
       sourceUrls: [candidate.source_url, record.sourceUrl].filter(Boolean)
         .filter((u, i, a) => a.indexOf(u) === i),
+      thirdParty: record.thirdParty || null,
     },
     review: {
       status: record.reviewStatus || record.status || "review_required",
@@ -493,6 +496,9 @@ async function normalizeCandidate(llm, model, candidate, sourceContext, args, bu
   record.kind = bucket;
   record.slug = slugify(record.slug || record.name);
   record.sourceUrl = record.sourceUrl || candidate.source_url || officialUrl;
+  record.thirdParty = assessThirdParty({
+    provider: record.provider, url: record.sourceUrl, links: official.links,
+  });
   if (bucket === "playbook") {
     record.status = record.status || "review_required";
     record.reviewStatus = record.reviewStatus || record.status;
