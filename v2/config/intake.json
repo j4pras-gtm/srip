@@ -1,0 +1,4 @@
+{
+  "$comment": "Registered sources. Add with: node pipeline/intake.mjs --source <url-or-file> --note \"<how to process it>\". 'mode' (once|recurring) and 'cadence' are derived from the note; edit by hand if the classifier gets it wrong. Nothing here executes anything yet.",
+  "items": []
+}

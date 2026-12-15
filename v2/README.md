@@ -138,6 +138,21 @@ Decisions are written with a throwaway git index (`GIT_INDEX_FILE`), so the
 checkout never changes branch and the working tree is untouched. Local only —
 do not expose the port.
 
+## Intake
+
+Register a source plus a human instruction, and classify whether the work is
+one-time or recurring:
+
+```bash
+node pipeline/intake.mjs --source <url-or-file> --note "<how to process it>"
+node pipeline/intake.mjs --list
+```
+
+Writes `v2/config/intake.json` (`mode`, `cadence`, normalized `instruction`,
+confidence, and the reason). The classifier derives the cadence from your note;
+edit it by hand when it gets it wrong. Nothing in the store executes yet — it is
+the schedule an operator or cron consumes.
+
 ## Data
 
 `asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`
