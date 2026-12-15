@@ -1,11 +1,12 @@
 {
   "slug": "mixpanel-for-startups",
-  "state": "approved",
+  "state": "promoted",
   "iteration": 1,
   "batch": "batch-2026-12-14-2",
   "contentHash": "sha256:8aca721fac5971664f8b27ad54a97b69ecfebca141e11e1e110cc1b7f5c27686",
   "note": "",
   "pr": "",
   "updatedAt": "2026-12-15T03:24:47.991Z",
-  "decidedAt": "2026-12-15T03:24:47.991Z"
+  "decidedAt": "2026-12-15T03:24:47.991Z",
+  "promotedAt": "2026-12-15T03:25:12.986Z"
 }
