@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { signature, pick, urlKey } from "./dedupe.mjs";
+import { loadClasses } from "./source-class.mjs";
 
 const V2 = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(V2, "state", "anomalies.json");
@@ -73,6 +74,7 @@ function readJson(p, fallback = null) {
 
 export function flagAnomalies(entries) {
   const flags = [];
+  const classes = loadClasses();
   const byUrl = new Map();
   const byDomain = new Map();
 
@@ -93,6 +95,14 @@ export function flagAnomalies(entries) {
       flags.push({
         type: "third_party", severity: "info", slugs: [slug],
         detail: `${name || provider} was ingested from a third-party listing, not the vendor's own page.`,
+      });
+    }
+    // Anything a reviewer has since taught us about this host also gets flagged.
+    const learned = classes[sig.domain];
+    if (learned && learned.kind === "third_party") {
+      flags.push({
+        type: "third_party", severity: "info", slugs: [slug], host: sig.domain,
+        detail: `${sig.domain} is a known third-party source (${learned.evidence}).`,
       });
     }
   }

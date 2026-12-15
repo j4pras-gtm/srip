@@ -182,6 +182,32 @@ whole batch into one "duplicate": five different programs came back as
 `1 new · 4 duplicate(s)`, all matched `same url -> mixpanel-for-startups`.
 See `fixtures/dedupe-selfref-cases.json`.
 
+## Source class: vendor page or third-party listing?
+
+The processor assesses every record it produces (`provenance.thirdParty`) so the
+reviewer sees the judgement instead of making it:
+
+```bash
+node pipeline/source-class.mjs          # show learned classes
+```
+
+Two signals, cheapest first:
+
+1. **Learned** — a reviewer's rejection/rewrite note naming a third-party site
+   records that host in `v2/state/source-classes.json`, evidence kept verbatim.
+   Learned classes win over inference on every later run.
+2. **Inferred** — the brand appearing in the domain means the vendor's own page;
+   otherwise a very high count of unrelated outbound domains (≥40) means a
+   directory. The processor already holds those links, so this costs nothing.
+
+Verified live: `mixpanel.com/startups/` → first_party ("provider name appears in
+mixpanel.com"); `github.com/dakshshah96/awesome-startup-credits` → third_party,
+strong ("53 unrelated outbound domains"). Big vendor pages link out to
+legal/social/CDN too, which is why the directory bar is high.
+
+Nothing is dropped on this basis — it is a note for the human gate, and the human
+gate then teaches the classifier.
+
 ## Anomaly flags
 
 Advisory notes a reviewer sees at staging — nothing is dropped or changed:

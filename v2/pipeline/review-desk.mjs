@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { learn, classifyUrl, loadClasses, noteSuggestsThirdParty } from "./source-class.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");   // repo root
 const V2 = resolve(ROOT, "v2");
@@ -151,10 +152,19 @@ function decide({ slug, bucket, decision, comment }) {
       requestedAt: now,
     });
   }
+  // The human gate is the ground truth: a rejection/rewrite that names a
+  // third-party listing teaches the classifier for every later run.
+  let learned = null;
+  if ((decision === "reject" || decision === "rewrite") && noteSuggestsThirdParty(comment)) {
+    const rec = readJson(resolve(STAGING, bucket, `${slug}.json`), {});
+    const { host } = classifyUrl(rec.sourceUrl || rec.repoUrl || "");
+    if (host) learned = learn(host, "third_party", String(comment).trim());
+  }
   const msg = decision === "accept" ? `Review: accept ${slug}`
     : decision === "reject" ? `Review: reject ${slug}`
       : `Review: rewrite ${slug} (comment recorded)`;
-  return commitToBranch("staging", msg, STAGED_PATHS);
+  const committed = commitToBranch("staging", msg, STAGED_PATHS);
+  return { committed, learned };
 }
 
 function promote() {
@@ -341,10 +351,15 @@ const server = createServer(async (req, res) => {
     if (req.method === "POST" && url.pathname === "/decide") {
       const body = await formBody(req);
       const r = decide({ slug: body.slug, bucket: body.bucket, decision: body.decision, comment: body.comment });
+      const committed = typeof r === "object" ? r.committed : Boolean(r);
+      const learned = typeof r === "object" ? r.learned : null;
       rebuildStaged();
       return html(200, page({
         blocks: loadBlocks(), queue: loadQueue(),
-        message: { text: `${body.decision} recorded for ${body.slug}${r ? " — committed to staging" : ""}` },
+        message: {
+          text: `${body.decision} recorded for ${body.slug}${committed ? " — committed to staging" : ""}`
+            + (learned ? ` · learned third-party source: ${Object.keys(loadClasses()).length} class(es)` : ""),
+        },
       }));
     }
     if (req.method === "POST" && url.pathname === "/promote") {
