@@ -208,6 +208,22 @@ legal/social/CDN too, which is why the directory bar is high.
 Nothing is dropped on this basis — it is a note for the human gate, and the human
 gate then teaches the classifier.
 
+### One interpreter for everything a reviewer types
+
+`pipeline/note-intent.mjs` is the single function behind both the rewrite
+instruction and the third-party marking, so a comment cannot mean two different
+things in two places:
+
+| you type | rewrite instruction | third-party |
+|---|---|---|
+| "mirror the vendor layout" | yes | — |
+| "this page is a directory of deals, not the provider" | — | **learned** |
+| "aggregator listing — also tighten the headline" | yes | ambiguous, needs confirmation |
+
+A note that both claims a third-party source *and* asks for edits is surfaced as
+ambiguous rather than silently recorded — a stray word in an edit request must
+not poison the source ledger.
+
 ## Anomaly flags
 
 Advisory notes a reviewer sees at staging — nothing is dropped or changed:

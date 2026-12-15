@@ -17,7 +17,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { learn, classifyUrl, loadClasses, noteSuggestsThirdParty } from "./source-class.mjs";
+import { learn, classifyUrl, loadClasses } from "./source-class.mjs";
+import { interpretNote } from "./note-intent.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");   // repo root
 const V2 = resolve(ROOT, "v2");
@@ -135,11 +136,16 @@ function decide({ slug, bucket, decision, comment }) {
     throw new Error("a rewrite needs a comment — it becomes the enrichment instruction");
   }
 
+  // One interpretation feeds both the stored instruction and the source
+  // classifier, so a comment cannot mean two different things.
+  const intent = interpretNote(comment);
+  const instruction = intent.instruction;
+
   const next = {
     ...state,
     slug,
     state: decision === "accept" ? "approved" : decision === "reject" ? "rejected" : "rewrite",
-    note: decision === "rewrite" ? String(comment).trim() : (state.note || ""),
+    note: decision === "rewrite" ? instruction : (state.note || ""),
     decidedAt: now,
     updatedAt: now,
   };
@@ -148,23 +154,25 @@ function decide({ slug, bucket, decision, comment }) {
   if (decision === "rewrite") {
     writeJson(resolve(QUEUE, bucket, `${slug}.json`), {
       slug, bucket, iteration: Number(state.iteration) || 1,
-      comment: String(comment).trim(), batch: state.batch || "",
+      instruction, comment: instruction, batch: state.batch || "",
       requestedAt: now,
     });
   }
-  // The human gate is the ground truth: a rejection/rewrite that names a
-  // third-party listing teaches the classifier for every later run.
   let learned = null;
-  if ((decision === "reject" || decision === "rewrite") && noteSuggestsThirdParty(comment)) {
+  if (decision !== "accept" && intent.thirdParty && !intent.thirdParty.ambiguous) {
     const rec = readJson(resolve(STAGING, bucket, `${slug}.json`), {});
     const { host } = classifyUrl(rec.sourceUrl || rec.repoUrl || "");
-    if (host) learned = learn(host, "third_party", String(comment).trim());
+    if (host) learned = learn(host, "third_party", instruction);
   }
   const msg = decision === "accept" ? `Review: accept ${slug}`
     : decision === "reject" ? `Review: reject ${slug}`
       : `Review: rewrite ${slug} (comment recorded)`;
   const committed = commitToBranch("staging", msg, STAGED_PATHS);
-  return { committed, learned };
+  return {
+    committed,
+    learned,
+    ambiguous: intent.thirdParty && intent.thirdParty.ambiguous ? intent.thirdParty : null,
+  };
 }
 
 function promote() {
@@ -353,12 +361,14 @@ const server = createServer(async (req, res) => {
       const r = decide({ slug: body.slug, bucket: body.bucket, decision: body.decision, comment: body.comment });
       const committed = typeof r === "object" ? r.committed : Boolean(r);
       const learned = typeof r === "object" ? r.learned : null;
+      const ambiguous = typeof r === "object" ? r.ambiguous : null;
       rebuildStaged();
       return html(200, page({
         blocks: loadBlocks(), queue: loadQueue(),
         message: {
           text: `${body.decision} recorded for ${body.slug}${committed ? " — committed to staging" : ""}`
-            + (learned ? ` · learned third-party source: ${Object.keys(loadClasses()).length} class(es)` : ""),
+            + (learned ? ` · learned third-party source: ${Object.keys(loadClasses()).length} class(es)` : "")
+            + (ambiguous ? " · note mentions a third-party source AND edits — confirm before recording" : ""),
         },
       }));
     }
