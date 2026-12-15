@@ -199,6 +199,7 @@ function parseArgs(argv) {
     if (token === "--llm-lib") { args.llmLib = argv[++i]; continue; }
     if (token === "--format") { args.format = argv[++i]; continue; }
     if (token === "--type") { args.type = argv[++i]; continue; }
+    if (token === "--discover-only") { args.discoverOnly = true; continue; }
     throw new Error(`Unknown argument: ${token}`);
   }
   args.out ||= "deals-output.json";
@@ -545,6 +546,14 @@ async function main() {
   if (!existsSync(resolve(llmPath))) throw new Error(`LLM library not found at ${llmPath}. Pass --llm-lib <path> (or set SITERIP_LLM_LIB). --dry-run needs no LLM.`);
   const { LlmClient } = await import(pathToFileURL(llmPath).href);
   const llm = globalThis.__dealProcessorLLM || new LlmClient({ timeoutMs: 300000, maxRetries: 3 });
+  // Parse only: show what discovery pulls out of the source, no normalization.
+  if (args.discoverOnly) {
+    const out = { run: { processor: "siterip-source-probe", inputs: args.inputs, limit: args.limit ?? null }, candidateCount: candidates.length, candidates };
+    await writeFile(args.out, JSON.stringify(out, null, 2) + "\n");
+    console.log(`Discovered ${candidates.length} candidate(s) from ${args.inputs.length} source(s) -> ${args.out}`);
+    return;
+  }
+
   // Segment: classify every candidate into a bucket before normalizing.
   const classified = await mapLimit(candidates, args.workers, async (candidate) => {
     if (args.type !== "auto") return { bucket: args.type, confidence: "forced", reason: "--type" };
