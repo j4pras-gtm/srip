@@ -200,7 +200,23 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 
 const STATE_LABEL = { pending: "Awaiting review", approved: "Accepted", rejected: "Rejected", rewrite: "Rewrite requested", promoted: "Promoted", stale: "Stale" };
 
+function loadFlags() {
+  const data = readJson(resolve(V2, "state", "anomalies.json"), null);
+  const out = {};
+  for (const f of data?.flags || []) {
+    for (const slug of f.slugs || []) (out[slug] ||= []).push(f);
+  }
+  return out;
+}
+
+function flagList(rows) {
+  if (!rows || !rows.length) return "";
+  return `<ul class="flags">${rows.map((f) =>
+    `<li><span class="flag ${esc(f.severity)}">${esc(f.severity)}</span>${esc(f.detail)}</li>`).join("")}</ul>`;
+}
+
 function page({ blocks, queue, message }) {
+  const flags = loadFlags();
   const byBatch = {};
   for (const b of blocks) (byBatch[b.batch || "unbatched"] ||= []).push(b);
   const batchHtml = Object.keys(byBatch).sort().reverse().map((batch) => {
@@ -215,6 +231,7 @@ function page({ blocks, queue, message }) {
         </div>
         <h3>${esc(b.name)}</h3>
         ${b.note ? `<p class="note"><b>Rewrite request:</b> ${esc(b.note)}</p>` : ""}
+        ${flagList(flags[b.slug])}
         <form class="actions" method="post" action="/decide">
           <input type="hidden" name="slug" value="${esc(b.slug)}">
           <input type="hidden" name="bucket" value="${esc(b.bucket)}">
@@ -258,6 +275,11 @@ function page({ blocks, queue, message }) {
   .meta{color:#8b8b93;font-size:11px;margin-left:8px}
   .link{font-size:12px;white-space:nowrap}
   .note{color:#c9a86a;font-size:12px;margin:6px 0}
+  .flags{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+  .flags li{font-size:11.5px;color:#c9b48a;line-height:1.45}
+  .flag{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        padding:2px 7px;border-radius:999px;margin-right:7px;background:#7a5a1e;color:#fff}
+  .flag-info{background:#3a3a42;color:#cfcfd6}
   .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
   .btn{font:inherit;font-size:12px;font-weight:600;padding:7px 14px;border-radius:6px;border:1px solid #3a3a42;background:transparent;color:#dcdce2;cursor:pointer}
   .btn:hover{border-color:#fff;color:#fff}

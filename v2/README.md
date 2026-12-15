@@ -182,6 +182,25 @@ whole batch into one "duplicate": five different programs came back as
 `1 new · 4 duplicate(s)`, all matched `same url -> mixpanel-for-startups`.
 See `fixtures/dedupe-selfref-cases.json`.
 
+## Anomaly flags
+
+Advisory notes a reviewer sees at staging — nothing is dropped or changed:
+
+```bash
+node pipeline/anomalies.mjs          # scan live content + staged blocks -> state/anomalies.json
+```
+
+- `duplicate_url` — one page URL on more than one entry. Two different entries
+  sharing a URL are more likely two real deals than one duplication, so this
+  asks for a look rather than deleting anything.
+- `shared_domain` — several distinct **deals/offers** pointing at one domain.
+  Playbooks are excluded: a publisher's hub legitimately hosts many repos.
+- `third_party` — ingested from a third-party listing rather than the vendor's
+  own page (`intake.mjs --third-party`).
+
+Flags render on the staged detail page (a "Review notes" strip) and in the
+review desk. Regenerate after staging a batch; production currently reports zero.
+
 ## Data
 
 `asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`

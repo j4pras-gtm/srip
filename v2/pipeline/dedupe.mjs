@@ -287,4 +287,4 @@ async function main() {
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) main().catch((e) => { console.error(`dedupe: ${e.message}`); process.exitCode = 1; });
 
-export { seed, loadSeen, writeSeen, seenEntryFrom };
+export { seed, loadSeen, writeSeen, seenEntryFrom, urlKey };

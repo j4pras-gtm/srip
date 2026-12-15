@@ -45,6 +45,7 @@ Options:
   --source <value>   URL or local file to pull from
   --note <text>      The instruction: what to extract and how
   --out <file>       Defaults to config/intake.json
+  --third-party      Declare the source as a third-party listing, not the vendor's own page
   --llm-lib <path>   OpenAI-compatible adapter
   --model <id>       Defaults to gpt-6-luna
   --list             Show registered items`);
@@ -59,6 +60,7 @@ function parseArgs(argv) {
     if (token === "--source") { args.source = argv[++i]; continue; }
     if (token === "--note") { args.note = argv[++i]; continue; }
     if (token === "--out") { args.out = argv[++i]; continue; }
+    if (token === "--third-party") { args.thirdParty = true; continue; }
     if (token === "--llm-lib") { args.llmLib = argv[++i]; continue; }
     if (token === "--model") { args.model = argv[++i]; continue; }
     throw new Error(`Unknown argument: ${token}`);
@@ -165,6 +167,7 @@ async function main() {
     confidence: decision.confidence,
     reason: decision.reason,
     capturedAt: new Date().toISOString(),
+    thirdParty: Boolean(args.thirdParty),
     lastRun: null,
     runs: 0,
   };
