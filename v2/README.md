@@ -171,6 +171,17 @@ tag rule is what catches the same program reached through a different aggregator
 URL. Duplicates within one batch collapse too, and `--seed` makes sure nothing
 already live is ever re-offered. The ledger is `v2/state/seen.json`.
 
+### "Same url" means the vendor's own page, never a listing
+
+A URL is only trusted as identity when it is **not on a host the batch was
+discovered from**. Pass `--origin <url>` (repeatable), or include a top-level
+`source`/`sources` in the input, and any candidate pointing back at those hosts is
+marked `selfRef` and skipped by the URL rule — identity falls back to slug/tags.
+Without this, an aggregator that stamps its own URL onto every entry collapses a
+whole batch into one "duplicate": five different programs came back as
+`1 new · 4 duplicate(s)`, all matched `same url -> mixpanel-for-startups`.
+See `fixtures/dedupe-selfref-cases.json`.
+
 ## Data
 
 `asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`

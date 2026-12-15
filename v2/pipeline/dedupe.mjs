@@ -51,6 +51,7 @@ function parseArgs(argv) {
     if (t === "--in") { args.in = argv[++i]; continue; }
     if (t === "--out") { args.out = argv[++i]; continue; }
     if (t === "--seen") { args.seen = argv[++i]; continue; }
+    if (t === "--origin") { (args.origins ||= []).push(argv[++i]); continue; }
     if (t === "--update") { args.update = true; continue; }
     if (t === "--seed") { args.seed = true; continue; }
     throw new Error(`Unknown argument: ${t}`);
@@ -94,7 +95,7 @@ export function pick(entry) {
   return { provider: String(provider), name: String(name), category: String(category), tags, url: String(url) };
 }
 
-export function signature(entry) {
+export function signature(entry, originHosts = null) {
   const { provider, name, category, tags, url } = pick(entry);
   const providerTokens = tokenize(provider);
   const nameTokens = tokenize(name);
@@ -106,13 +107,19 @@ export function signature(entry) {
   ]);
   // name-only signature: survives a provider rename or a different listing URL
   const nameKey = nameTokens.join(" ");
+  const host = domainOf(url);
+  // A URL on the same host as the page we discovered it from is the page
+  // pointing at itself (an aggregator listing every program), not the vendor's
+  // own site. It must never be used as identity.
+  const selfRef = Boolean(originHosts && host && originHosts.has(host));
   return {
     tags: [...tagSet].sort(),
     provider: providerTokens.join(" "),
     nameKey,
     urlKey: urlKey(url),
     slugKey: slugify(`${provider} ${name}`),
-    domain: domainOf(url),
+    domain: host,
+    selfRef,
   };
 }
 
@@ -130,7 +137,7 @@ function jaccard(a, b) {
  */
 export function findDuplicate(entrySig, seenList) {
   for (const s of seenList) {
-    if (entrySig.urlKey && entrySig.urlKey === s.urlKey) {
+    if (!entrySig.selfRef && !s.selfRef && entrySig.urlKey && entrySig.urlKey === s.urlKey) {
       return { reason: "same url", score: 1, matched: s.slug || s.slugKey };
     }
     if (entrySig.slugKey && entrySig.slugKey === s.slugKey) {
@@ -149,21 +156,21 @@ export function findDuplicate(entrySig, seenList) {
   return null;
 }
 
-export function dedupe(entries, seenList) {
+export function dedupe(entries, seenList, originHosts = null) {
   const unique = [];
   const duplicates = [];
   // The pool grows as we accept entries, so a batch containing two listings of
   // the same program collapses to one even on its first-ever run.
   const pool = [...seenList];
   for (const entry of entries) {
-    const sig = signature(entry);
+    const sig = signature(entry, originHosts);
     const hit = findDuplicate(sig, pool);
     if (hit) {
       duplicates.push({ entry: pick(entry), ...hit });
       continue;
     }
     unique.push(entry);
-    pool.push(seenEntryFrom(entry, "batch"));
+    pool.push(seenEntryFrom(entry, "batch", originHosts));
   }
   return { unique, duplicates };
 }
@@ -184,11 +191,11 @@ export function extractEntries(data) {
   return [];
 }
 
-function seenEntryFrom(entry, origin) {
+function seenEntryFrom(entry, origin, originHosts = null) {
   const { provider, name } = pick(entry);
   return {
     slug: entry.id || entry.slug || slugify(name || provider),
-    ...signature(entry),
+    ...signature(entry, originHosts),
     provider, name,
     firstSeen: new Date().toISOString(),
     origin,
@@ -238,7 +245,22 @@ async function main() {
   if (!data) throw new Error(`Cannot read ${args.in}`);
   const entries = extractEntries(data);
   const seen = loadSeen(args.seen);
-  const { unique, duplicates } = dedupe(entries, seen);
+
+  // Hosts we discovered this batch on. A candidate pointing at one of them is
+  // an aggregator self-link, not a vendor site.
+  const originHosts = new Set();
+  for (const o of args.origins || []) {
+    const h = domainOf(o);
+    if (h) originHosts.add(h);
+  }
+  for (const s of [data?.source, data?.sources, data?.run?.inputs].flat()) {
+    if (typeof s === "string" && /^https?:/.test(s)) {
+      const h = domainOf(s);
+      if (h) originHosts.add(h);
+    }
+  }
+
+  const { unique, duplicates } = dedupe(entries, seen, originHosts);
 
   console.log(`${entries.length} in · ${unique.length} new · ${duplicates.length} duplicate(s)`);
   for (const d of duplicates) {

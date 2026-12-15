@@ -1,0 +1,11 @@
+{
+  "$comment": "Regression case for the aggregator self-link bug. Every candidate carries the SAME url (the listing page), but they are five different programs. Without --origin they collapse to one (all 'same url'). With --origin the self-reference is detected and identity falls back to slug/tags, so all five survive.",
+  "source": "https://the-aggregator.example/list",
+  "candidates": [
+    { "name": "Mixpanel for Startups", "provider": "Mixpanel", "source_url": "https://the-aggregator.example/list", "category_hint": "Analytics" },
+    { "name": "Datadog Free Tier", "provider": "Datadog", "source_url": "https://the-aggregator.example/list", "category_hint": "Monitoring" },
+    { "name": "Vercel AI Gateway Credits", "provider": "Vercel", "source_url": "https://the-aggregator.example/list", "category_hint": "AI" },
+    { "name": "Render Launch Credit", "provider": "Render", "source_url": "https://the-aggregator.example/list", "category_hint": "Cloud" },
+    { "name": "OpenAI Startup Grant", "provider": "OpenAI", "source_url": "https://the-aggregator.example/list", "category_hint": "AI" }
+  ]
+}
