@@ -1,0 +1,41 @@
+{
+  "$comment": "Declarative acquisition recipes — one JSON object per source. `surface` follows the ladder in the recurring-source-ingestion skill: api/json > repo > feed/sitemap > html > dom > crawl. `enrich` is optional and must never be required: every recipe must produce usable records without Firecrawl or API Anything.",
+
+  "recipes": [
+    {
+      "id": "perq",
+      "url": "https://perq.sh/api/offers.json",
+      "surface": "json",
+      "enumerate": {
+        "path": "offers",
+        "filter": "status == live",
+        "map": {
+          "name": "credit_value",
+          "provider": "vendor",
+          "source_url": "page_url",
+          "applyUrl": "claim_url",
+          "category_hint": "offer_type"
+        }
+      },
+      "identity": "page_url",
+      "notes": "OpenAPI doc at /openapi.json. 507 records x 25 fields incl. credit_value, eligibility, how_to_claim, code, source_url, claim_url, source_snippet, last_verified. Identity MUST be page_url, not claim_url: 480 distinct page_urls vs 461 distinct claim_urls (14 claim URLs shared by 2+ offers). Verified 2026-12-15.",
+      "delta": { "mode": "ledger", "key": "page_url" },
+      "schedule": "daily",
+      "destination": "asset content/staging/deals/",
+      "enrich": null
+    },
+    {
+      "id": "findaicredits-sitemap",
+      "url": "https://www.findaicredits.com/sitemap.xml",
+      "surface": "sitemap",
+      "enumerate": { "pattern": "<loc> entries under /deals/", "map": { "name": "slug", "source_url": "loc" } },
+      "originHost": "findaicredits.com",
+      "identity": "url",
+      "notes": "34 detail URLs (28 deals + 6 coupons) from the sitemap in seconds; the homepage is client-rendered and yields 0 deal URLs to plain fetch (20 via Firecrawl). Detail pages are server-rendered — plain fetch reaches the content.",
+      "delta": { "mode": "ledger", "key": "url" },
+      "schedule": "daily",
+      "destination": "asset content/staging/deals/",
+      "enrich": { "tool": "firecrawl", "when": "missing_fields", "formats": ["markdown", "links"] }
+    }
+  ]
+}

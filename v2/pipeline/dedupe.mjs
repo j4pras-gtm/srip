@@ -149,7 +149,11 @@ export function findDuplicate(entrySig, seenList) {
         return { reason: `tag overlap ${(score * 100).toFixed(0)}%`, score, matched: s.slug || s.slugKey };
       }
     }
-    if (entrySig.nameKey && entrySig.nameKey === s.nameKey && entrySig.domain && entrySig.domain === s.domain) {
+    // Same name on the same domain is only meaningful for the SAME provider:
+    // a directory can carry identical value strings for different vendors.
+    if (entrySig.nameKey && entrySig.nameKey === s.nameKey
+        && entrySig.domain && entrySig.domain === s.domain
+        && entrySig.provider && entrySig.provider === s.provider) {
       return { reason: "same name on same domain", score: 1, matched: s.slug || s.slugKey };
     }
   }
@@ -287,4 +291,4 @@ async function main() {
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) main().catch((e) => { console.error(`dedupe: ${e.message}`); process.exitCode = 1; });
 
-export { seed, loadSeen, writeSeen, seenEntryFrom, urlKey };
+export { seed, loadSeen, writeSeen, seenEntryFrom, urlKey, tokenize, domainOf };
