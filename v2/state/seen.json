@@ -1,0 +1,550 @@
+{
+  "entries": [
+    {
+      "slug": "aws",
+      "tags": [
+        "activate",
+        "amazon",
+        "aws",
+        "cloud",
+        "infrastructure",
+        "services",
+        "web"
+      ],
+      "provider": "Amazon Web Services",
+      "nameKey": "aws activate",
+      "urlKey": "",
+      "slugKey": "amazon-web-services-aws-activate",
+      "domain": "",
+      "name": "AWS Activate",
+      "firstSeen": "2026-12-15T14:03:05.378Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "digitalocean",
+      "tags": [
+        "cloud",
+        "digitalocean",
+        "hatch",
+        "hosting",
+        "infrastructure"
+      ],
+      "provider": "DigitalOcean",
+      "nameKey": "digitalocean hatch",
+      "urlKey": "",
+      "slugKey": "digitalocean-digitalocean-hatch",
+      "domain": "",
+      "name": "DigitalOcean Hatch",
+      "firstSeen": "2026-12-15T14:03:05.379Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "github-copilot",
+      "tags": [
+        "coding",
+        "copilot",
+        "github",
+        "productivity",
+        "startups"
+      ],
+      "provider": "GitHub",
+      "nameKey": "github copilot startups",
+      "urlKey": "",
+      "slugKey": "github-github-copilot-for-startups",
+      "domain": "",
+      "name": "GitHub Copilot for Startups",
+      "firstSeen": "2026-12-15T14:03:05.379Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "github",
+      "tags": [
+        "control",
+        "devops",
+        "devtools",
+        "github",
+        "source",
+        "startups"
+      ],
+      "provider": "GitHub",
+      "nameKey": "github startups",
+      "urlKey": "",
+      "slugKey": "github-github-for-startups",
+      "domain": "",
+      "name": "GitHub for Startups",
+      "firstSeen": "2026-12-15T14:03:05.379Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "google-cloud",
+      "tags": [
+        "cloud",
+        "google",
+        "infrastructure",
+        "startups"
+      ],
+      "provider": "Google Cloud",
+      "nameKey": "google startups cloud",
+      "urlKey": "",
+      "slugKey": "google-cloud-google-for-startups-cloud",
+      "domain": "",
+      "name": "Google for Startups Cloud",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "openai",
+      "tags": [
+        "api",
+        "llm",
+        "openai",
+        "program",
+        "startup"
+      ],
+      "provider": "OpenAI",
+      "nameKey": "openai startup program",
+      "urlKey": "",
+      "slugKey": "openai-openai-startup-program",
+      "domain": "",
+      "name": "OpenAI Startup Program",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "render",
+      "tags": [
+        "cloud",
+        "hosting",
+        "paas",
+        "render",
+        "startups"
+      ],
+      "provider": "Render",
+      "nameKey": "render startups",
+      "urlKey": "",
+      "slugKey": "render-render-for-startups",
+      "domain": "",
+      "name": "Render for Startups",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "vercel-ai-gateway",
+      "tags": [
+        "credits",
+        "gateway",
+        "inference",
+        "llm",
+        "vercel"
+      ],
+      "provider": "Vercel",
+      "nameKey": "vercel gateway credits",
+      "urlKey": "",
+      "slugKey": "vercel-vercel-ai-gateway-credits",
+      "domain": "",
+      "name": "Vercel AI Gateway Credits",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "vultr",
+      "tags": [
+        "cloud",
+        "gpu",
+        "hosting",
+        "program",
+        "startup",
+        "vultr"
+      ],
+      "provider": "Vultr",
+      "nameKey": "vultr startup program",
+      "urlKey": "",
+      "slugKey": "vultr-vultr-startup-program",
+      "domain": "",
+      "name": "Vultr Startup Program",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "buying-window-signal-scorer",
+      "tags": [
+        "buying",
+        "prospecting",
+        "scorer",
+        "signal",
+        "signals",
+        "tool",
+        "window"
+      ],
+      "provider": "",
+      "nameKey": "buying window signal scorer",
+      "urlKey": "formanorden.com/open-source/buying-window-signal-scorer",
+      "slugKey": "buying-window-signal-scorer",
+      "domain": "formanorden.com",
+      "name": "Buying Window Signal Scorer",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "buying-window-signal-workflow",
+      "tags": [
+        "buying",
+        "routing",
+        "signal",
+        "signals",
+        "window",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "buying window signal workflow",
+      "urlKey": "formanorden.com/open-source/buying-window-signal-workflow",
+      "slugKey": "buying-window-signal-workflow",
+      "domain": "formanorden.com",
+      "name": "Buying Window Signal Workflow",
+      "firstSeen": "2026-12-15T14:03:05.380Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "claude-code-for-agentic-gtm",
+      "tags": [
+        "agentic",
+        "claude",
+        "code",
+        "gtm",
+        "pack",
+        "skill"
+      ],
+      "provider": "",
+      "nameKey": "claude code agentic gtm",
+      "urlKey": "formanorden.com/open-source/claude-code-for-agentic-gtm",
+      "slugKey": "claude-code-for-agentic-gtm",
+      "domain": "formanorden.com",
+      "name": "Claude Code for Agentic GTM",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "claude-code-gtm-operator-workflow",
+      "tags": [
+        "claude",
+        "code",
+        "gtm",
+        "operator",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "claude code gtm operator workflow",
+      "urlKey": "formanorden.com/open-source/claude-code-gtm-operator-workflow",
+      "slugKey": "claude-code-gtm-operator-workflow",
+      "domain": "formanorden.com",
+      "name": "Claude Code GTM Operator Workflow",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "clay-claude-code-skill-pack",
+      "tags": [
+        "claude",
+        "clay",
+        "code",
+        "pack",
+        "skill"
+      ],
+      "provider": "",
+      "nameKey": "clay claude code skill pack",
+      "urlKey": "formanorden.com/open-source/clay-claude-code-skill-pack",
+      "slugKey": "clay-claude-code-skill-pack",
+      "domain": "formanorden.com",
+      "name": "Clay Claude Code Skill Pack",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "cold-email-copy-playbook",
+      "tags": [
+        "cold",
+        "copy",
+        "email",
+        "outbound",
+        "playbook",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "cold email copy playbook",
+      "urlKey": "formanorden.com/open-source/cold-email-copy-playbook",
+      "slugKey": "cold-email-copy-playbook",
+      "domain": "formanorden.com",
+      "name": "Cold Email Copy Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "cold-email-deliverability-playbook",
+      "tags": [
+        "cold",
+        "deliverability",
+        "email",
+        "infrastructure",
+        "playbook",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "cold email deliverability playbook",
+      "urlKey": "formanorden.com/open-source/cold-email-deliverability-playbook",
+      "slugKey": "cold-email-deliverability-playbook",
+      "domain": "formanorden.com",
+      "name": "Cold Email Deliverability Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "gtm-plays-collection",
+      "tags": [
+        "collection",
+        "gtm",
+        "outbound",
+        "plays",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "gtm plays collection",
+      "urlKey": "formanorden.com/open-source/gtm-plays-collection",
+      "slugKey": "gtm-plays-collection",
+      "domain": "formanorden.com",
+      "name": "GTM Plays Collection",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "gtm-tool-database-framework",
+      "tags": [
+        "database",
+        "framework",
+        "gtm",
+        "tool",
+        "tooling"
+      ],
+      "provider": "",
+      "nameKey": "gtm tool database framework",
+      "urlKey": "formanorden.com/open-source/gtm-tool-database-framework",
+      "slugKey": "gtm-tool-database-framework",
+      "domain": "formanorden.com",
+      "name": "GTM Tool Database Framework",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "linkedin-ads-campaign-playbook",
+      "tags": [
+        "ads",
+        "campaign",
+        "campaigns",
+        "linkedin",
+        "playbook",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "linkedin ads campaign playbook",
+      "urlKey": "formanorden.com/open-source/linkedin-ads-campaign-playbook",
+      "slugKey": "linkedin-ads-campaign-playbook",
+      "domain": "formanorden.com",
+      "name": "LinkedIn Ads Campaign Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "linkedin-claude-code-workflow",
+      "tags": [
+        "claude",
+        "code",
+        "linkedin",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "linkedin claude code workflow",
+      "urlKey": "formanorden.com/open-source/linkedin-claude-code-workflow",
+      "slugKey": "linkedin-claude-code-workflow",
+      "domain": "formanorden.com",
+      "name": "LinkedIn Claude Code Workflow",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "linkedin-profile-dm-conversion-playbook",
+      "tags": [
+        "conversion",
+        "linkedin",
+        "playbook",
+        "profile",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "linkedin profile conversion playbook",
+      "urlKey": "formanorden.com/open-source/linkedin-profile-dm-conversion-playbook",
+      "slugKey": "linkedin-profile-dm-conversion-playbook",
+      "domain": "formanorden.com",
+      "name": "LinkedIn Profile DM Conversion Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "list-building-complete-playbook",
+      "tags": [
+        "building",
+        "complete",
+        "data",
+        "list",
+        "ops",
+        "playbook",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "list building complete playbook",
+      "urlKey": "formanorden.com/open-source/list-building-complete-playbook",
+      "slugKey": "list-building-complete-playbook",
+      "domain": "formanorden.com",
+      "name": "List Building Complete Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "n8n-gtm-workflow-pack",
+      "tags": [
+        "automation",
+        "gtm",
+        "n8n",
+        "pack",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "n8n gtm workflow pack",
+      "urlKey": "formanorden.com/open-source/n8n-gtm-workflow-pack",
+      "slugKey": "n8n-gtm-workflow-pack",
+      "domain": "formanorden.com",
+      "name": "n8n GTM Workflow Pack",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "outbound-personalization-playbook",
+      "tags": [
+        "outbound",
+        "personalization",
+        "playbook",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "outbound personalization playbook",
+      "urlKey": "formanorden.com/open-source/outbound-personalization-playbook",
+      "slugKey": "outbound-personalization-playbook",
+      "domain": "formanorden.com",
+      "name": "Outbound Personalization Playbook",
+      "firstSeen": "2026-12-15T14:03:05.381Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "sales-triggers-taxonomy",
+      "tags": [
+        "sales",
+        "taxonomy",
+        "timing",
+        "triggers",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "sales triggers taxonomy",
+      "urlKey": "formanorden.com/open-source/sales-triggers-taxonomy",
+      "slugKey": "sales-triggers-taxonomy",
+      "domain": "formanorden.com",
+      "name": "Sales Triggers Taxonomy",
+      "firstSeen": "2026-12-15T14:03:05.382Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "sdr-operations-playbook",
+      "tags": [
+        "operations",
+        "playbook",
+        "sdr",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "sdr operations playbook",
+      "urlKey": "formanorden.com/open-source/sdr-operations-playbook",
+      "slugKey": "sdr-operations-playbook",
+      "domain": "formanorden.com",
+      "name": "SDR Operations Playbook",
+      "firstSeen": "2026-12-15T14:03:05.382Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "signal-based-list-building-workflow",
+      "tags": [
+        "based",
+        "building",
+        "list",
+        "signal",
+        "signals",
+        "workflow"
+      ],
+      "provider": "",
+      "nameKey": "signal based list building workflow",
+      "urlKey": "formanorden.com/open-source/signal-based-list-building-workflow",
+      "slugKey": "signal-based-list-building-workflow",
+      "domain": "formanorden.com",
+      "name": "Signal-Based List Building Workflow",
+      "firstSeen": "2026-12-15T14:03:05.382Z",
+      "origin": "seed"
+    },
+    {
+      "slug": "mixpanel-for-startups",
+      "tags": [
+        "mixpanel",
+        "startups"
+      ],
+      "provider": "Mixpanel",
+      "nameKey": "mixpanel startups",
+      "urlKey": "mixpanel.com/startups",
+      "slugKey": "mixpanel-mixpanel-for-startups",
+      "domain": "mixpanel.com",
+      "name": "Mixpanel for Startups",
+      "firstSeen": "2026-12-15T14:03:05.707Z",
+      "origin": "fixtures/dedupe-cases.json"
+    },
+    {
+      "slug": "datadog-free-tier",
+      "tags": [
+        "datadog",
+        "free",
+        "tier"
+      ],
+      "provider": "Datadog",
+      "nameKey": "datadog free tier",
+      "urlKey": "datadoghq.com/free",
+      "slugKey": "datadog-datadog-free-tier",
+      "domain": "datadoghq.com",
+      "name": "Datadog Free Tier",
+      "firstSeen": "2026-12-15T14:03:05.707Z",
+      "origin": "fixtures/dedupe-cases.json"
+    },
+    {
+      "slug": "aws-free-tier",
+      "tags": [
+        "amazon",
+        "aws",
+        "free",
+        "services",
+        "tier",
+        "web"
+      ],
+      "provider": "Amazon Web Services",
+      "nameKey": "aws free tier",
+      "urlKey": "aws.amazon.com/free",
+      "slugKey": "amazon-web-services-aws-free-tier",
+      "domain": "aws.amazon.com",
+      "name": "AWS Free Tier",
+      "firstSeen": "2026-12-15T14:03:05.707Z",
+      "origin": "fixtures/dedupe-cases.json"
+    }
+  ]
+}

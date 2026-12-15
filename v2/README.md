@@ -153,6 +153,24 @@ confidence, and the reason). The classifier derives the cadence from your note;
 edit it by hand when it gets it wrong. Nothing in the store executes yet — it is
 the schedule an operator or cron consumes.
 
+## Dedupe
+
+Drop duplicates **before** anything is fetched or normalized:
+
+```bash
+node pipeline/dedupe.mjs --seed                       # rebuild the ledger from live content
+node pipeline/dedupe.mjs --in candidates.json         # report
+node pipeline/dedupe.mjs --in candidates.json --update   # print new only + extend the ledger
+```
+
+Every entry gets a tag signature — provider tokens, name tokens, category/type,
+explicit tags, and the link domain. An incoming entry is dropped when it shares a
+hard key (normalised URL, or `provider + name` slug) with something already seen,
+or when its tag signature overlaps ≥75% with an entry from the same provider. The
+tag rule is what catches the same program reached through a different aggregator
+URL. Duplicates within one batch collapse too, and `--seed` makes sure nothing
+already live is ever re-offered. The ledger is `v2/state/seen.json`.
+
 ## Data
 
 `asset content/deals.json` is the card/table index; `asset content/deals/<slug>.json`

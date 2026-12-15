@@ -1,0 +1,38 @@
+{
+  "$comment": "Dedupe fixtures. Expected: aws-activate -> duplicate (already live); mixpanel-for-startups -> new; mixpanel-via-aggregator -> duplicate of the mixpanel entry above it (same program, different listing URL); datadog-free-tier -> new; aws-free-tier -> new (different name, different provider tokens from aws-activate).",
+  "candidates": [
+    {
+      "name": "AWS Activate",
+      "provider": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/activate/",
+      "repository_description": "AWS credits for startups",
+      "category_hint": "Cloud"
+    },
+    {
+      "name": "Mixpanel for Startups",
+      "provider": "Mixpanel",
+      "source_url": "https://mixpanel.com/startups/",
+      "repository_description": "Product analytics credits",
+      "category_hint": "Analytics"
+    },
+    {
+      "name": "Mixpanel for Startups",
+      "provider": "Mixpanel",
+      "source_url": "https://some-aggregator.example/list?ref=mixpanel",
+      "repository_description": "Product analytics credits",
+      "category_hint": "Analytics"
+    },
+    {
+      "name": "Datadog Free Tier",
+      "provider": "Datadog",
+      "source_url": "https://datadoghq.com/free/",
+      "category_hint": "Monitoring"
+    },
+    {
+      "name": "AWS Free Tier",
+      "provider": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/free/",
+      "category_hint": "Cloud"
+    }
+  ]
+}
