@@ -482,16 +482,17 @@ def build():
                        detail_html(content, brand, e, kind), slots("")))
 
     # ---- staged blocks (approval view) ----
+    flag_index = load_flags()
     for e in staged:
         kind = e["kind"]
         if kind == "playbooks":
             write(f"{kind}/{e['slug']}/index.html",
                   page(f"[staged] {e.get('name','')} — {brand['name']}", e.get("description") or "",
-                       playbook_detail_html(content, brand, e, review=e.get("state") or {}), slots("")))
+                       playbook_detail_html(content, brand, e, review=e.get("state") or {}, flags=flag_index), slots("")))
             continue
         write(f"{kind}/{e['slug']}/index.html",
               page(f"[staged] {e.get('name','')} — {brand['name']}", e.get("headline") or "",
-                   detail_html(content, brand, e, kind, review=e.get("state") or {}),
+                   detail_html(content, brand, e, kind, review=e.get("state") or {}, flags=flag_index),
                    slots("")))
 
     # ---- aliases ----
@@ -575,9 +576,10 @@ def render_blocks(blocks):
     return "".join(out)
 
 
-def playbook_detail_html(content, brand, p, review=None):
+def playbook_detail_html(content, brand, p, review=None, flags=None):
     d = content["playbook_detail"]
     review_bar = review_bar_html(review) if review else ""
+    flags_bar = flags_html(p.get("slug") or "", flags or "")
     sections = "".join(
         f'<section class="detail-section"><p class="detail-section-label">{esc(s["title"])}</p>'
         f'{render_blocks([{"t": "p", "x": s.get("body", "")}])}</section>'
@@ -587,7 +589,7 @@ def playbook_detail_html(content, brand, p, review=None):
         "back": esc(d["back"]), "type": esc(p.get("type") or ""),
         "initial": esc((p.get("name") or "P")[:1]),
         "name": esc(p.get("name") or ""), "description": esc(p.get("description") or ""),
-        "tags": tags, "review_bar": review_bar,
+        "tags": tags, "review_bar": review_bar, "flags": flags_bar,
         "intro_label": "Overview", "intro": esc(p.get("intro") or p.get("description") or ""),
         "install_label": esc(d["install_label"]), "command": esc(p.get("command") or ""),
         "source_label": esc(d["source_label"]), "repo": esc(p.get("repoUrl") or ""),
@@ -595,6 +597,32 @@ def playbook_detail_html(content, brand, p, review=None):
         "repo_url": esc(p.get("repoUrl") or p.get("sourceUrl") or "#"),
         "imported_note": esc(d["imported_note"]), "sections": sections,
     })
+
+
+def load_flags():
+    """Advisory flags from pipeline/anomalies.mjs, keyed by slug."""
+    p = ROOT / "state" / "anomalies.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for f in data.get("flags", []):
+        for slug in f.get("slugs", []):
+            out.setdefault(slug, []).append(f)
+    return out
+
+
+def flags_html(slug, flags=None):
+    rows = (flags or {}).get(slug) or []
+    if not rows:
+        return ""
+    items = "".join(
+        f'<li><span class="flag flag-{esc(f["severity"])}">{esc(f["severity"])}</span>{md(f["detail"])}</li>'
+        for f in rows)
+    return f'<section class="review-flags"><h3>Review notes</h3><ul>{items}</ul></section>'
 
 
 def review_bar_html(state):
@@ -625,12 +653,13 @@ def review_bar_html(state):
     })
 
 
-def detail_html(content, brand, e, kind, review=None):
+def detail_html(content, brand, e, kind, review=None, flags=None):
     d = content["detail"]
     path = f"/{kind}/{e['slug']}/"
     back_href = "/deals/" if kind == "deals" else "/offers/"
     back_label = d["back_deals"] if kind == "deals" else d["back_offers"]
     review_bar = review_bar_html(review) if review else ""
+    flags_bar = flags_html(e["slug"], flags or {})
 
     raw_sections = e.get("sections") or []
     sections = {s.get("title", "").lower(): s for s in raw_sections}
@@ -679,7 +708,7 @@ def detail_html(content, brand, e, kind, review=None):
 
     return container("detail.html", {
         "back_href": esc(back_href), "back_label": esc(back_label),
-        "review_bar": review_bar,
+        "review_bar": review_bar, "flags": flags_bar,
         "kicker": esc(e.get("category") or ""), "mark": mark, "name": esc(e.get("name") or ""),
         "headline": esc(e.get("headline") or ""), "tags": tags_html,
         "about": md(about_text), "specs_title": esc(d["specs_title"]),
