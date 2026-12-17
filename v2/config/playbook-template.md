@@ -1,100 +1,66 @@
 # Playbook copy template
 
-Fluid by design — the shape stays, the length follows the material. One playbook =
-one block. **No emoji.** Sources are debranded in the prose; provenance is kept
-separately so nothing is hidden.
+Fluid inside, fixed outside. One playbook = one record.
 
----
+## Debranding rules (apply first)
 
-## 1. Title
+1. **Remove the publisher.** No brand, company or author names in display copy.
+   "ColdIQ built..." becomes "This playbook..." or "Build...".
+2. **Remove personal identity.** Founder names, headshots, "I built a $4M agency".
+3. **Strip results that belong to the author.** Revenue, follower counts, meeting
+   numbers, "we booked 62 meetings" — these are claims about their business, not
+   instructions for the reader.
+4. **Keep anything functional.** Tool names, step counts, prompts, commands,
+   thresholds and links stay verbatim — changing them would break the play.
+5. **Keep provenance out of the prose.** Source URL and retrieval date live in the
+   record, not in the copy.
+6. If a sentence cannot survive debranding, cut it rather than rewording it weakly.
 
-What the playbook achieves, not who wrote it. Plain noun phrase.
+## Structure
 
-- Good: `Identify anonymous website visitors and reach them with AI`
-- Avoid: `How ColdIQ Built a $4M/Year Agency`
+**1. Title** — what the reader ends up able to do. No author, no brand.
+Build a LinkedIn Content Hub with Claude Code
 
-## 2. Meta line
+**2. Summary — around 30 words**
+What it produces, for whom, in roughly how long.
 
-Format and effort, only what is true: `7 steps · ~9 min read` ·
-`Skill pack · 3 commands` · `Workflow · ~30 min setup`
+**3. Body — fluid length, sectioned**
+Use whichever sections the playbook actually needs:
+- What you need before starting (accounts, access, budget)
+- Steps, numbered, one action each
+- Pitfalls and checks that stop a silent failure
+- Prompts or code, in fenced blocks
+Do not pad to a word count. A 5-step play stays 5 steps.
 
-## 3. Summary — around 30 words
+**4. Stack** — tools named factually, with what each one does in this play.
 
-What the reader ends up able to do. Outcome, not hype.
+**5. Source** — link + date retrieved. Not part of the reader-facing copy.
 
-## 4. Details — fluid
+## Worked example (debranded from a ColdIQ guide)
 
-Whatever the playbook actually needs, in whatever order reads best:
-
-- **Prerequisites** — accounts, keys, installs
-- **Steps** — numbered, one action each
-- **Tools** — named with purpose ("Clay for enrichment"), linked
-- **Prompts / code** — in fenced blocks, verbatim
-- **Caveats** — cost, limits, what breaks
-
-Drop any section the playbook does not need. Long builds can run long.
-
-## 5. Source
-
-One line, always last:
-
-```
-Source: <original url>   (retrieved <date>)
-```
-
-Functional references stay in the prose (tool names, commands, links). Branding
-does not — it moves here.
-
----
-
-## Debranding rules
-
-Do:
-- Keep tool, product, model and command names — they are functional, and changing
-  them breaks the instructions.
-- Keep numbers that describe the method (`7 steps`, `$2 per listing`).
-- Write the prose so it works for any reader.
-
-Do not:
-- Name the source company, agency or author in the prose.
-- Carry first-person company claims (`we booked 62 meetings`) into the copy.
-  Restate as method, or drop it if it cannot be supported.
-- Carry revenue, follower or award boasts unless the playbook is specifically
-  about that result.
-- Invent metrics that the source did not state.
-
-Before → after:
-
-```
-Before  The exact playbook Michel Lieben would run if he had to restart
-        ColdIQ today: pick a wedge you can dominate, build trust in public,
-        and do one revenue-generating activity every single day.
-
-After   Pick a wedge you can dominate, build trust in public, and do one
-        revenue-generating activity every day.
-
-        Source: https://coldiq.com/guides/million-dollar-cold-email-agency-2026
-```
-
----
-
-## Worked example
-
-**Identify anonymous website visitors and reach them with AI**
-
-7 steps · ~9 min read
+**Identify Anonymous Website Visitors and Reach Them**
 
 Turn anonymous traffic into named prospects: identify visitors, filter for the
-people who matter, and send outreach tied to the page they actually read.
+people worth pursuing, and follow up with message shaped by the page they read.
 
-- Install a person-level identification pixel on the site
-- Pipe identified visitors into an enrichment table
-- Filter to decision makers by role, firm size and fit
-- Generate personalised copy from the specific page each person visited
-- Send through your outbound tool; keep sending under its rate limits
-- Watch cost per identified visitor — enrichment is the expensive step
-- Suppress existing customers and closed opportunities before sending
+**What you need**
+- A person-level identification pixel on your site
+- A data-enrichment workspace
+- An outbound sending tool
 
-Tools: identification pixel · Clay · Smartlead
+**Steps**
+1. Install the identification pixel and confirm it fires on a test page.
+2. Pipe identified visitors into your enrichment workspace.
+3. Filter for decision makers using firmographic and intent signals.
+4. Build a personalization column from the exact page each person visited.
+5. Send through your outbound tool, one sequence per page topic.
+6. Check the first ten sends manually before scaling volume.
 
-Source: https://coldiq.com/guides/identify-anonymous-website-visitors
+**Stack** — identification pixel · enrichment workspace · outbound sending tool
+
+## Notes
+
+- Verified on the earlier import: zero publisher-brand mentions in titles,
+  descriptions, intros or sections; commands and repository URLs left intact.
+- Never soften a working instruction to hide its origin. Debrand the wrapper,
+  not the mechanism.
